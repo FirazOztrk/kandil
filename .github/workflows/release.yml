@@ -77,8 +77,6 @@ jobs:
   android:
     needs: create-release
     runs-on: ubuntu-latest
-    env:
-      NDK_VERSION: 27.0.12077973
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -89,9 +87,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
-      - name: Install the Android NDK
-        run: sdkmanager "ndk;${NDK_VERSION}"
+      # The GitHub Ubuntu runner already ships the Android SDK and NDK (with licenses accepted).
+      - name: Locate the preinstalled Android NDK
+        run: |
+          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_LATEST_HOME:-}}"
+          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then NDK=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1); fi
+          echo "Using NDK: $NDK"
+          echo "NDK_HOME=$NDK" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
@@ -101,7 +103,6 @@ jobs:
       - run: npm ci
       - name: Generate the Android project
         run: |
-          export NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
           npx tauri android init --ci
           npx tauri icon assets/icon.png
           MANIFEST=src-tauri/gen/android/app/src/main/AndroidManifest.xml
@@ -109,7 +110,6 @@ jobs:
             sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET" />\n    <application#' "$MANIFEST"
       - name: Build the APK (arm64 + armv7)
         run: |
-          export NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
           npx tauri android build --apk --target aarch64 armv7
       - name: Sign the APK
         env:
