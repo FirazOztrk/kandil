@@ -1,0 +1,9 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+*.jks
+*.keystore
+keystore.properties
+.DS_Store
+Thumbs.db
+.claude/

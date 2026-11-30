@@ -1,0 +1,110 @@
+<p align="center"><img src="assets/icon.png" width="96" alt="Kandil simgesi"></p>
+
+<h1 align="center">Kandil</h1>
+
+<p align="center">
+  Kripto, hisse, altın ve döviz için ücretsiz, açık kaynak grafik uygulaması.<br>
+  Windows · macOS · Linux · Android · Web
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Türkçe</b> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.zh.md">中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/FirazOztrk/kandil/releases/latest"><b>⬇ İndir</b></a> ·
+  <a href="https://firazoztrk.github.io/kandil/"><b>▶ Tarayıcıda aç</b></a>
+</p>
+
+![Kandil masaüstünde](docs/screenshot.png)
+
+## Özellikler
+
+- **Canlı grafikler.** Kripto fiyatları doğrudan Binance'ten (spot ve vadeli) akar. ABD hisseleri, altın, gümüş, platin ve petrol Binance TradFi sürekli vadeli kontratlarından gelir. Gram altın ve gram gümüş (TL) canlı hesaplanır.
+- **16 zaman dilimi**, 1 saniyeden 1 aya kadar. Sık kullandıklarınızı yıldızlayıp üst çubuğa ekleyebilirsiniz.
+- **6 grafik tipi:** mum, içi boş mum, Heikin Ashi, çubuk, çizgi ve alan. Logaritmik, yüzde ve ters fiyat ölçeği de var.
+- **29 gösterge:**
+  - Ortalamalar: SMA, EMA, WMA, HMA, VWMA, VWAP.
+  - Trend: Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolik SAR, Pivot.
+  - Osilatörler: RSI, Stokastik, Stoch RSI, MACD, CCI, Williams %R, ROC, AO, Aroon, ADX/DMI.
+  - Hacim: Hacim, Hacim Profili, OBV, MFI, CMF, ATR.
+- **Çizim araçları:** trend, ışın, yatay ve dikey çizgi, paralel kanal, Fibonacci, dikdörtgen, elips, metin, risk/ödül gösteren uzun/kısa pozisyon, tarih/fiyat aralığı ve ölçüm. Mıknatıs, kilit, gizleme ve geri alma da var.
+- **Fiyat alarmları**, sesli ve masaüstü bildirimli.
+- **Bar tekrarı.** Herhangi bir bardan başlayıp geçmişi bar bar, 0,5×–10× hızla oynatın.
+- **Sanal işlem.** 100.000 $'lık sanal hesapla piyasa, limit ve stop emirleri verin, kaldıraç kullanın; pozisyonlar ve kâr/zarar çizgileri grafikte görünür. Gerçek para kullanılmaz.
+- **Piyasa tarayıcısı.** Tüm Binance USDT/TRY paritelerini hacme, yükselene veya düşene göre canlı sıralar.
+- **İzleme listeleri.** Sekmeli, birden fazla liste. Listelerinizi dışa/içe aktararak cihazlar arasında taşıyabilirsiniz.
+- **6 dil:** Türkçe, English, Deutsch, Español, Русский ve 中文. Üst çubuktaki 🌐 düğmesinden değiştirin.
+- **Açık ve koyu tema**, iki parmakla yakınlaştırmalı dokunmatik mobil düzen.
+- **Hesap yok, takip yok, reklam yok.** Her şey kendi cihazınızda saklanır.
+
+<p align="center"><img src="docs/screenshot-mobile.png" width="300" alt="Kandil telefonda"></p>
+
+## İndirme ve kurulum
+
+[**Releases**](https://github.com/FirazOztrk/kandil/releases/latest) sayfasından sisteminize uygun dosyayı indirin:
+
+| Sistem | Dosya | Not |
+|---|---|---|
+| **Windows 10/11** | `Kandil_x.y.z_x64-setup.exe` (ya da `.msi`) | SmartScreen "Windows bilgisayarınızı korudu" derse **Ek bilgi → Yine de çalıştır**'a tıklayın. Uygulamanın kod imzası yok. |
+| **macOS 10.15+** (Intel ve Apple Silicon) | `Kandil_x.y.z_universal.dmg` | DMG'yi açıp Kandil'i Uygulamalar klasörüne sürükleyin. İlk açılışta uygulamaya sağ tıklayıp **Aç**'ı seçin. macOS 15 ve sonrasında **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** yolunu izleyin. Uygulama Apple tarafından onaylı (notarized) değil. |
+| **Android 7+** | `Kandil_x.y.z_android.apk` | APK'yı telefona indirip açın. Sorulursa tarayıcınıza veya dosya yöneticinize **Bilinmeyen uygulamaları yükle** izni verin. |
+| **Linux** | `.AppImage`, `.deb` ya da `.rpm` | AppImage için önce `chmod +x Kandil_*.AppImage` çalıştırın, sonra uygulamayı başlatın. |
+| **Herhangi bir tarayıcı** | [Web sürümü](https://firazoztrk.github.io/kandil/) | Kurulum gerekmez. Masaüstü ve mobil tarayıcıda çalışır. |
+
+> **Neden uyarı çıkıyor?** Microsoft ve Apple imza sertifikaları her yıl ücretli olduğu için bu ücretsiz uygulama imzasız dağıtılıyor. Kaynak kodunun tamamı burada. Kurulum dosyaları da bu koddan, herkesin görebileceği şekilde [GitHub Actions](../../actions) ile üretiliyor.
+
+## Kullanım
+
+| İşlem | Nasıl |
+|---|---|
+| Sembol ara | Sembol kutusuna tıklayın ya da herhangi bir yerde yazmaya başlayın |
+| Yakınlaştır / kaydır | Fare tekerleği / sürükleme. Dokunmatikte iki parmak / kaydırma |
+| Fiyat ölçeğini esnet | Fiyat ekseninde sürükleyin. Çift tık otomatik ölçeğe döner |
+| Gösterge ekle | **Göstergeler** düğmesi. Ayarlar için göstergenin yanındaki dişliye tıklayın |
+| Çizim yap | Soldaki araçlar. `Alt+T` trend, `Alt+H` yatay çizgi, `Alt+F` Fibonacci |
+| Alarm kur | **Alarm** düğmesi, `Alt+A` ya da grafikte sağ tık |
+| Geçmişi oynat | **Tekrar** düğmesi, ardından başlangıç barına tıklayın |
+| Sanal işlem | Sağdaki çanta simgesi ya da grafikteki hızlı AL/SAT kutusu |
+| Listeleri başka cihaza taşı | Liste menüsü (⋯) → **Listeleri dışa aktar**, diğer cihazda **Listeleri içe aktar** |
+| Dili değiştir | Üst çubuktaki 🌐 düğmesi |
+
+Tüm klavye kısayolları üst çubuktaki `?` düğmesinde.
+
+## Veriler nereden geliyor?
+
+| Piyasa | Kaynak | Canlı mı? |
+|---|---|---|
+| Kripto (tüm Binance USDT/TRY pariteleri) | Binance herkese açık piyasa verisi (REST + WebSocket) | ✅ |
+| ABD hisseleri, altın, gümüş, platin, paladyum, petrol, bakır | Binance TradFi sürekli vadeli kontratları | ✅ (borsa fiyatından biraz sapabilir) |
+| Gram altın / gram gümüş (TL), EUR/TRY | Yukarıdaki canlı kaynaklardan hesaplanır | ✅ |
+| Borsa İstanbul hisseleri, dünya endeksleri, bazı dövizler | **Simülasyon.** Ücretsiz canlı kaynak olmadığı için gerçek bir fiyattan başlayan rastgele yürüyüş | ❌ "SİMÜLE" olarak işaretli |
+
+Kandil yalnızca herkese açık piyasa verisini okur. Giriş istemez, API anahtarı sormaz ve gerçek emir veremez.
+
+> ⚠️ **Yatırım tavsiyesi değildir.** Kandil eğitim ve kişisel kullanım için bir grafik aracıdır. Simüle semboller açıkça işaretlenmiştir ve asla karar için kullanılmamalıdır. Kandil'in Binance ya da herhangi bir borsa veya grafik platformuyla bağlantısı yoktur.
+
+## Kaynaktan derleme
+
+Uygulama [`web/`](web) klasöründeki sade bir HTML/CSS/JavaScript sayfasıdır; çatı (framework) ya da derleme adımı yoktur. Masaüstü ve Android uygulamaları onu [Tauri 2](https://tauri.app) ile sarar.
+
+```bash
+npm run serve                  # web sürümü: http://localhost:8765
+npm install && npm run dev     # masaüstü (Rust ve Tauri gereksinimleri gerekir)
+npm run build                  # kurulum dosyaları: src-tauri/target/release/bundle
+npx tauri android init && npm run android:build   # Android (SDK + NDK, Java 17)
+```
+
+`v1.0.1` gibi bir etiket gönderildiğinde [Release iş akışı](.github/workflows/release.yml) Windows, macOS, Linux ve Android sürümlerini otomatik derleyip Releases sayfasına ekler. Web sürümü ise `main` dalına yapılan her gönderimde GitHub Pages'e yayınlanır.
+
+## Çeviriler
+
+Tüm metinler [`tools/translations.tsv`](tools/translations.tsv) dosyasındadır: her metin bir satır, her dil bir sütundur. Bir çeviriyi düzeltmek ya da yeni dil eklemek için:
+
+1. `tools/translations.tsv` dosyasını düzenleyin. Yeni dil için bir sütun ekleyip dili `web/js/i18n.js` içine kaydedin.
+2. `npm run lang` ile `web/js/lang/*.js` dosyalarını yeniden üretin.
+3. Pull request açın.
+
+## Lisans
+
+[MIT](LICENSE). Özgürce kullanabilir, değiştirebilir ve paylaşabilirsiniz.

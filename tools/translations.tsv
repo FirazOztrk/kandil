@@ -1,0 +1,524 @@
+tr	en	de	es	ru	zh
+Metin {0}	Text {0}	Text {0}	Texto {0}	Текст {0}	文本 {0}
+1sn	1s	1s	1s	1с	1秒
+1 saniye	1 second	1 Sekunde	1 segundo	1 секунда	1秒
+Saniye	Seconds	Sekunden	Segundos	Секунды	秒
+1dk	1m	1m	1m	1м	1分
+1 dakika	1 minute	1 Minute	1 minuto	1 минута	1分钟
+Dakika	Minutes	Minuten	Minutos	Минуты	分钟
+3dk	3m	3m	3m	3м	3分
+3 dakika	3 minutes	3 Minuten	3 minutos	3 минуты	3分钟
+5dk	5m	5m	5m	5м	5分
+5 dakika	5 minutes	5 Minuten	5 minutos	5 минут	5分钟
+15dk	15m	15m	15m	15м	15分
+15 dakika	15 minutes	15 Minuten	15 minutos	15 минут	15分钟
+30dk	30m	30m	30m	30м	30分
+30 dakika	30 minutes	30 Minuten	30 minutos	30 минут	30分钟
+1s	1h	1h	1h	1ч	1时
+1 saat	1 hour	1 Stunde	1 hora	1 час	1小时
+Saat	Hours	Stunden	Horas	Часы	小时
+2s	2h	2h	2h	2ч	2时
+2 saat	2 hours	2 Stunden	2 horas	2 часа	2小时
+4s	4h	4h	4h	4ч	4时
+4 saat	4 hours	4 Stunden	4 horas	4 часа	4小时
+6s	6h	6h	6h	6ч	6时
+6 saat	6 hours	6 Stunden	6 horas	6 часов	6小时
+8s	8h	8h	8h	8ч	8时
+8 saat	8 hours	8 Stunden	8 horas	8 часов	8小时
+12s	12h	12h	12h	12ч	12时
+12 saat	12 hours	12 Stunden	12 horas	12 часов	12小时
+1G	1D	1T	1D	1Д	1日
+1 gün	1 day	1 Tag	1 día	1 день	1天
+Gün	Days	Tage	Días	Дни	天
+3G	3D	3T	3D	3Д	3日
+3 gün	3 days	3 Tage	3 días	3 дня	3天
+1H	1W	1W	1S	1Н	1周
+1 hafta	1 week	1 Woche	1 semana	1 неделя	1周
+1A	1M	1M	1M	1М	1月
+1 ay	1 month	1 Monat	1 mes	1 месяц	1个月
+g	d	T	d	д	天
+s	h	h	h	ч	时
+dk	m	m	m	м	分
+Kapanış	Close	Schluss	Cierre	Закрытие	收盘
+Açılış	Open	Eröffnung	Apertura	Открытие	开盘
+Yüksek	High	Hoch	Máximo	Максимум	最高
+Düşük	Low	Tief	Mínimo	Минимум	最低
+Hacim	Volume	Volumen	Volumen	Объём	成交量
+İşlem hacmi çubukları ve hacim ortalaması	Volume bars and volume moving average	Volumenbalken und gleitender Volumendurchschnitt	Barras de volumen y su media móvil	Столбцы объёма и средняя объёма	成交量柱与成交量均线
+MA uzunluğu (0 = kapalı)	MA length (0 = off)	MA-Länge (0 = aus)	Longitud de MA (0 = desactivada)	Длина MA (0 = выкл.)	均线长度（0 = 关闭）
+Yükselen renk	Up color	Farbe steigend	Color alcista	Цвет роста	上涨颜色
+Düşen renk	Down color	Farbe fallend	Color bajista	Цвет падения	下跌颜色
+MA rengi	MA color	MA-Farbe	Color de MA	Цвет MA	均线颜色
+Basit Hareketli Ortalama (SMA)	Simple Moving Average (SMA)	Einfacher gleitender Durchschnitt (SMA)	Media móvil simple (SMA)	Простая скользящая средняя (SMA)	简单移动平均线 (SMA)
+Son N kapanışın aritmetik ortalaması	Arithmetic mean of the last N closes	Arithmetisches Mittel der letzten N Schlusskurse	Media aritmética de los últimos N cierres	Среднее арифметическое последних N закрытий	最近 N 根收盘价的算术平均
+Uzunluk	Length	Länge	Longitud	Длина	长度
+Kaynak	Source	Quelle	Fuente	Источник	数据源
+Renk	Color	Farbe	Color	Цвет	颜色
+Kalınlık	Width	Stärke	Grosor	Толщина	线宽
+Üssel Hareketli Ortalama (EMA)	Exponential Moving Average (EMA)	Exponentieller gleitender Durchschnitt (EMA)	Media móvil exponencial (EMA)	Экспоненциальная скользящая средняя (EMA)	指数移动平均线 (EMA)
+Son fiyatlara daha fazla ağırlık veren ortalama	Average that gives more weight to recent prices	Durchschnitt mit stärkerer Gewichtung jüngerer Kurse	Media que da más peso a los precios recientes	Средняя с большим весом последних цен	对近期价格赋予更高权重的均线
+Bollinger Bantları	Bollinger Bands	Bollinger-Bänder	Bandas de Bollinger	Полосы Боллинджера	布林带
+Ortalama ± k standart sapma oynaklık bantları	Volatility bands at average ± k standard deviations	Volatilitätsbänder: Durchschnitt ± k Standardabweichungen	Bandas de volatilidad: media ± k desviaciones estándar	Полосы волатильности: средняя ± k стандартных отклонений	均线 ± k 倍标准差的波动带
+Standart sapma	Std. deviation	Standardabweichung	Desviación estándar	Стандартное отклонение	标准差
+Orta bant rengi	Basis color	Farbe Mittelband	Color de la banda media	Цвет средней линии	中轨颜色
+Bant rengi	Band color	Bandfarbe	Color de las bandas	Цвет полос	带颜色
+Orta	Basis	Mitte	Media	Средняя	中轨
+Üst	Upper	Oben	Superior	Верхняя	上轨
+Alt	Lower	Unten	Inferior	Нижняя	下轨
+Hacim Ağırlıklı Ortalama Fiyat (VWAP)	Volume Weighted Average Price (VWAP)	Volumengewichteter Durchschnittspreis (VWAP)	Precio medio ponderado por volumen (VWAP)	Средневзвешенная по объёму цена (VWAP)	成交量加权平均价 (VWAP)
+Günlük sıfırlanan hacim ağırlıklı ortalama	Volume-weighted average that resets daily	Täglich zurückgesetzter volumengewichteter Durchschnitt	Media ponderada por volumen que se reinicia cada día	Средневзвешенная по объёму, сбрасывается ежедневно	每日重置的成交量加权均价
+ATR tabanlı trend takip göstergesi	ATR-based trend-following indicator	ATR-basierter Trendfolgeindikator	Indicador de seguimiento de tendencia basado en ATR	Трендовый индикатор на основе ATR	基于 ATR 的趋势跟踪指标
+ATR uzunluğu	ATR length	ATR-Länge	Longitud de ATR	Длина ATR	ATR 长度
+Çarpan	Factor	Faktor	Factor	Множитель	乘数
+Yükseliş rengi	Uptrend color	Farbe Aufwärtstrend	Color de tendencia alcista	Цвет восходящего тренда	上升趋势颜色
+Düşüş rengi	Downtrend color	Farbe Abwärtstrend	Color de tendencia bajista	Цвет нисходящего тренда	下降趋势颜色
+Supertrend {0} {1}					
+Yükseliş	Up	Aufwärts	Alcista	Рост	上涨
+Düşüş	Down	Abwärts	Bajista	Падение	下跌
+Göreceli Güç Endeksi (RSI)	Relative Strength Index (RSI)	Relative-Stärke-Index (RSI)	Índice de fuerza relativa (RSI)	Индекс относительной силы (RSI)	相对强弱指数 (RSI)
+Aşırı alım / aşırı satım osilatörü	Overbought / oversold oscillator	Überkauft-/Überverkauft-Oszillator	Oscilador de sobrecompra / sobreventa	Осциллятор перекупленности / перепроданности	超买 / 超卖震荡指标
+Aşırı alım	Overbought	Überkauft	Sobrecompra	Перекупленность	超买
+Aşırı satım	Oversold	Überverkauft	Sobreventa	Перепроданность	超卖
+Hareketli ortalama yakınsama / ıraksama	Moving average convergence / divergence	Konvergenz / Divergenz gleitender Durchschnitte	Convergencia / divergencia de medias móviles	Схождение / расхождение скользящих средних	移动平均线收敛 / 发散
+Hızlı	Fast	Schnell	Rápida	Быстрая	快线
+Yavaş	Slow	Langsam	Lenta	Медленная	慢线
+Sinyal	Signal	Signal	Señal	Сигнал	信号
+MACD rengi	MACD color	MACD-Farbe	Color de MACD	Цвет MACD	MACD 颜色
+Sinyal rengi	Signal color	Signalfarbe	Color de señal	Цвет сигнала	信号线颜色
+Stokastik	Stochastic	Stochastik	Estocástico	Стохастик	随机指标
+Kapanışın son N bar aralığındaki konumu	Position of the close within the last N bars' range	Lage des Schlusskurses in der Spanne der letzten N Balken	Posición del cierre dentro del rango de las últimas N barras	Положение закрытия в диапазоне последних N баров	收盘价在最近 N 根 K 线区间中的位置
+%K uzunluğu	%K length	%K-Länge	Longitud de %K	Длина %K	%K 长度
+%K yumuşatma	%K smoothing	%K-Glättung	Suavizado de %K	Сглаживание %K	%K 平滑
+%D uzunluğu	%D length	%D-Länge	Longitud de %D	Длина %D	%D 长度
+%K rengi	%K color	%K-Farbe	Color de %K	Цвет %K	%K 颜色
+%D rengi	%D color	%D-Farbe	Color de %D	Цвет %D	%D 颜色
+Stoch {0} {1} {2}					
+Ortalama Gerçek Aralık (ATR)	Average True Range (ATR)	Average True Range (ATR)	Rango verdadero medio (ATR)	Средний истинный диапазон (ATR)	平均真实波幅 (ATR)
+Oynaklık ölçüsü	Volatility measure	Volatilitätsmaß	Medida de volatilidad	Мера волатильности	波动率度量
+Emtia Kanal Endeksi (CCI)	Commodity Channel Index (CCI)	Commodity Channel Index (CCI)	Índice de canal de materias primas (CCI)	Индекс товарного канала (CCI)	顺势指标 (CCI)
+Fiyatın ortalamadan sapması	Deviation of price from its average	Abweichung des Kurses vom Durchschnitt	Desviación del precio respecto a su media	Отклонение цены от средней	价格相对均值的偏离
+Ağırlıklı Hareketli Ortalama (WMA)	Weighted Moving Average (WMA)	Gewichteter gleitender Durchschnitt (WMA)	Media móvil ponderada (WMA)	Взвешенная скользящая средняя (WMA)	加权移动平均线 (WMA)
+Yakın barlara doğrusal artan ağırlık veren ortalama	Average with linearly increasing weight on recent bars	Durchschnitt mit linear steigender Gewichtung jüngerer Balken	Media con peso lineal creciente en las barras recientes	Средняя с линейно растущим весом последних баров	对近期 K 线线性加权的均线
+Hull Hareketli Ortalama (HMA)	Hull Moving Average (HMA)	Hull Moving Average (HMA)	Media móvil de Hull (HMA)	Скользящая средняя Халла (HMA)	赫尔移动平均线 (HMA)
+Gecikmesi azaltılmış, yumuşak hareketli ortalama	Smooth moving average with reduced lag	Glatter gleitender Durchschnitt mit geringer Verzögerung	Media móvil suave con menor retraso	Гладкая скользящая средняя с уменьшенным запаздыванием	低滞后的平滑移动平均线
+Hacim Ağırlıklı Hareketli Ortalama (VWMA)	Volume Weighted Moving Average (VWMA)	Volumengewichteter gleitender Durchschnitt (VWMA)	Media móvil ponderada por volumen (VWMA)	Скользящая средняя, взвешенная по объёму (VWMA)	成交量加权移动平均线 (VWMA)
+Hacmi yüksek barlara daha fazla ağırlık veren ortalama	Average that gives more weight to high-volume bars	Durchschnitt mit stärkerer Gewichtung volumenstarker Balken	Media que da más peso a las barras de mayor volumen	Средняя с большим весом баров с высоким объёмом	对高成交量 K 线赋予更高权重的均线
+Ichimoku Bulutu	Ichimoku Cloud	Ichimoku-Wolke	Nube de Ichimoku	Облако Ишимоку	一目均衡表
+Tenkan, Kijun, Chikou ve ileri kaydırılmış Kumo bulutu	Tenkan, Kijun, Chikou and the forward-shifted Kumo cloud	Tenkan, Kijun, Chikou und die nach vorn verschobene Kumo-Wolke	Tenkan, Kijun, Chikou y la nube Kumo desplazada hacia adelante	Тенкан, Киджун, Чикоу и смещённое вперёд облако Кумо	转换线、基准线、迟行线及前移的云带
+Dönüşüm (Tenkan)	Conversion (Tenkan)	Umwandlung (Tenkan)	Conversión (Tenkan)	Линия разворота (Тенкан)	转换线 (Tenkan)
+Taban (Kijun)	Base (Kijun)	Basis (Kijun)	Base (Kijun)	Базовая (Киджун)	基准线 (Kijun)
+Öncü B	Leading Span B	Vorlaufspanne B	Tramo adelantado B	Опережающая B	先行带 B
+Kaydırma	Displacement	Verschiebung	Desplazamiento	Смещение	位移
+Tenkan rengi	Tenkan color	Tenkan-Farbe	Color de Tenkan	Цвет Тенкан	转换线颜色
+Kijun rengi	Kijun color	Kijun-Farbe	Color de Kijun	Цвет Киджун	基准线颜色
+Chikou rengi	Chikou color	Chikou-Farbe	Color de Chikou	Цвет Чикоу	迟行线颜色
+Bulut (yükseliş)	Cloud (bullish)	Wolke (bullisch)	Nube (alcista)	Облако (рост)	云带（看涨）
+Bulut (düşüş)	Cloud (bearish)	Wolke (bärisch)	Nube (bajista)	Облако (падение)	云带（看跌）
+Ichimoku {0} {1} {2} {3}					
+Öncü A	Leading Span A	Vorlaufspanne A	Tramo adelantado A	Опережающая A	先行带 A
+Parabolik SAR	Parabolic SAR	Parabolic SAR	SAR parabólico	Параболик SAR	抛物线转向 (SAR)
+Trend yönünü ve takip eden stop seviyesini noktalarla gösterir	Shows trend direction and a trailing stop level as dots	Zeigt Trendrichtung und nachgezogenen Stopp als Punkte	Muestra la dirección de la tendencia y un stop dinámico con puntos	Показывает направление тренда и трейлинг-стоп точками	以圆点显示趋势方向与跟踪止损位
+Başlangıç	Start	Start	Inicio	Начало	起始值
+Artış	Increment	Schrittweite	Incremento	Шаг	步长
+Maksimum	Maximum	Maximum	Máximo	Максимум	最大值
+Keltner Kanalları	Keltner Channels	Keltner-Kanäle	Canales de Keltner	Каналы Кельтнера	肯特纳通道
+EMA ± ATR çarpanı ile oynaklık kanalı	Volatility channel at EMA ± ATR multiple	Volatilitätskanal: EMA ± ATR-Vielfaches	Canal de volatilidad: EMA ± múltiplo de ATR	Канал волатильности: EMA ± кратное ATR	EMA ± ATR 倍数构成的波动通道
+EMA uzunluğu	EMA length	EMA-Länge	Longitud de EMA	Длина EMA	EMA 长度
+Donchian Kanalları	Donchian Channels	Donchian-Kanäle	Canales de Donchian	Каналы Дончиана	唐奇安通道
+Son N barın en yüksek / en düşük seviyeleri	Highest high / lowest low of the last N bars	Höchstes Hoch / tiefstes Tief der letzten N Balken	Máximo más alto / mínimo más bajo de las últimas N barras	Максимум / минимум последних N баров	最近 N 根 K 线的最高 / 最低价
+Pivot Noktaları	Pivot Points	Pivotpunkte	Puntos pivote	Точки разворота (Pivot)	枢轴点
+Önceki dönemin Y/D/K değerlerinden destek-direnç seviyeleri	Support/resistance levels from the previous period's H/L/C	Unterstützungs-/Widerstandsniveaus aus H/T/S der Vorperiode	Soportes y resistencias a partir del máx./mín./cierre del periodo anterior	Уровни поддержки и сопротивления по H/L/C прошлого периода	根据上一周期高/低/收计算的支撑阻力位
+Tür	Type	Typ	Tipo	Тип	类型
+Klasik	Classic	Klassisch	Clásico	Классические	经典
+Dönem	Period	Periode	Periodo	Период	周期
+Otomatik	Auto	Automatisch	Automático	Авто	自动
+Günlük	Daily	Täglich	Diario	Дневные	日线
+Haftalık	Weekly	Wöchentlich	Semanal	Недельные	周线
+Aylık	Monthly	Monatlich	Mensual	Месячные	月线
+Pivot {0}					
+Hacim Profili (Görünür Aralık)	Volume Profile (Visible Range)	Volumenprofil (sichtbarer Bereich)	Perfil de volumen (rango visible)	Профиль объёма (видимый диапазон)	成交量分布（可见范围）
+Ekrandaki barların hacminin fiyat seviyelerine dağılımı; POC ve değer alanı	Volume of the visible bars distributed by price level; POC and value area	Volumen der sichtbaren Balken nach Preisniveau; POC und Value Area	Volumen de las barras visibles por nivel de precio; POC y área de valor	Распределение объёма видимых баров по ценам; POC и зона стоимости	可见 K 线成交量按价位分布；POC 与价值区
+Satır sayısı	Rows	Zeilen	Filas	Строки	行数
+Genişlik (%)	Width (%)	Breite (%)	Ancho (%)	Ширина (%)	宽度 (%)
+Değer alanı (%)	Value area (%)	Value Area (%)	Área de valor (%)	Зона стоимости (%)	价值区 (%)
+Yükseliş hacmi	Up volume	Aufwärtsvolumen	Volumen alcista	Объём роста	上涨成交量
+Düşüş hacmi	Down volume	Abwärtsvolumen	Volumen bajista	Объём падения	下跌成交量
+POC rengi	POC color	POC-Farbe	Color de POC	Цвет POC	POC 颜色
+Stokastik RSI	Stochastic RSI	Stochastischer RSI	RSI estocástico	Стохастический RSI	随机 RSI
+RSI değerine uygulanan stokastik osilatör	Stochastic oscillator applied to RSI	Auf den RSI angewandter Stochastik-Oszillator	Oscilador estocástico aplicado al RSI	Стохастик, применённый к RSI	应用于 RSI 的随机指标
+RSI uzunluğu	RSI length	RSI-Länge	Longitud de RSI	Длина RSI	RSI 长度
+Stokastik uzunluğu	Stochastic length	Stochastik-Länge	Longitud estocástica	Длина стохастика	随机指标长度
+Stoch RSI {0} {1} {2} {3}					
+Yön Hareketi (ADX / DMI)	Directional Movement (ADX / DMI)	Directional Movement (ADX / DMI)	Movimiento direccional (ADX / DMI)	Направленное движение (ADX / DMI)	趋向指标 (ADX / DMI)
+Trend gücü (ADX) ve yönü (+DI / −DI)	Trend strength (ADX) and direction (+DI / −DI)	Trendstärke (ADX) und Richtung (+DI / −DI)	Fuerza (ADX) y dirección (+DI / −DI) de la tendencia	Сила тренда (ADX) и направление (+DI / −DI)	趋势强度 (ADX) 与方向 (+DI / −DI)
+DI uzunluğu	DI length	DI-Länge	Longitud de DI	Длина DI	DI 长度
+ADX yumuşatma	ADX smoothing	ADX-Glättung	Suavizado de ADX	Сглаживание ADX	ADX 平滑
+Kapanışın son N bar aralığındaki konumu (−100…0)	Position of the close within the last N bars' range (−100…0)	Lage des Schlusskurses in der Spanne der letzten N Balken (−100…0)	Posición del cierre en el rango de las últimas N barras (−100…0)	Положение закрытия в диапазоне последних N баров (−100…0)	收盘价在最近 N 根 K 线区间中的位置（−100…0）
+Para Akışı Endeksi (MFI)	Money Flow Index (MFI)	Money Flow Index (MFI)	Índice de flujo de dinero (MFI)	Индекс денежного потока (MFI)	资金流量指数 (MFI)
+Hacim ağırlıklı RSI	Volume-weighted RSI	Volumengewichteter RSI	RSI ponderado por volumen	RSI, взвешенный по объёму	成交量加权的 RSI
+Denge Hacmi (OBV)	On-Balance Volume (OBV)	On-Balance-Volumen (OBV)	Volumen en balance (OBV)	Балансовый объём (OBV)	能量潮 (OBV)
+Yön ile işaretlenmiş kümülatif hacim	Cumulative volume signed by direction	Nach Richtung vorzeichenbehaftetes kumuliertes Volumen	Volumen acumulado con signo según la dirección	Накопленный объём со знаком направления	按方向累计的成交量
+Chaikin Para Akışı (CMF)	Chaikin Money Flow (CMF)	Chaikin Money Flow (CMF)	Flujo de dinero de Chaikin (CMF)	Денежный поток Чайкина (CMF)	蔡金资金流 (CMF)
+Birikim/dağıtım baskısı	Accumulation/distribution pressure	Akkumulations-/Distributionsdruck	Presión de acumulación/distribución	Давление накопления/распределения	累积/派发压力
+Awesome Osilatör (AO)	Awesome Oscillator (AO)	Awesome Oscillator (AO)	Oscilador asombroso (AO)	Чудесный осциллятор (AO)	动量震荡指标 (AO)
+hl2 üzerinde 5 ve 34 bar SMA farkı	Difference of 5- and 34-bar SMAs of hl2	Differenz der 5- und 34-Balken-SMA von hl2	Diferencia entre las SMA de 5 y 34 barras de hl2	Разница SMA 5 и 34 баров по hl2	hl2 的 5 与 34 周期 SMA 之差
+Değişim Oranı (ROC)	Rate of Change (ROC)	Änderungsrate (ROC)	Tasa de cambio (ROC)	Скорость изменения (ROC)	变动率 (ROC)
+Fiyatın N bar önceye göre yüzde değişimi	Percent change of price versus N bars ago	Prozentuale Kursänderung gegenüber vor N Balken	Variación porcentual del precio frente a hace N barras	Изменение цены в % относительно N баров назад	价格相对 N 根 K 线前的百分比变化
+Son zirve / dipten bu yana geçen süreye göre trend	Trend based on time since the latest high / low	Trend nach der Zeit seit dem letzten Hoch / Tief	Tendencia según el tiempo desde el último máximo / mínimo	Тренд по времени с последнего максимума / минимума	根据距最近高点 / 低点的时间判断趋势
+Aroon {0}					
+Yukarı	Up	Aufwärts	Arriba	Вверх	上
+Aşağı	Down	Abwärts	Abajo	Вниз	下
+HESAPLANAN	DERIVED	BERECHNET	CALCULADO	РАСЧЁТНЫЙ	计算
+Bitcoin / Türk Lirası	Bitcoin / Turkish Lira	Bitcoin / Türkische Lira	Bitcoin / Lira turca	Биткоин / Турецкая лира	比特币 / 土耳其里拉
+Ethereum / Türk Lirası	Ethereum / Turkish Lira	Ethereum / Türkische Lira	Ethereum / Lira turca	Эфириум / Турецкая лира	以太坊 / 土耳其里拉
+TetherUS / Türk Lirası	TetherUS / Turkish Lira	TetherUS / Türkische Lira	TetherUS / Lira turca	TetherUS / Турецкая лира	TetherUS / 土耳其里拉
+Altın / ABD Doları (ons)	Gold / US Dollar (oz)	Gold / US-Dollar (Unze)	Oro / Dólar estadounidense (onza)	Золото / Доллар США (унция)	黄金 / 美元（盎司）
+EMTIA	COMMODITY	ROHSTOFF	MATERIAS PRIMAS	СЫРЬЁ	大宗商品
+Gümüş / ABD Doları (ons)	Silver / US Dollar (oz)	Silber / US-Dollar (Unze)	Plata / Dólar estadounidense (onza)	Серебро / Доллар США (унция)	白银 / 美元（盎司）
+Platin / ABD Doları (ons)	Platinum / US Dollar (oz)	Platin / US-Dollar (Unze)	Platino / Dólar estadounidense (onza)	Платина / Доллар США (унция)	铂金 / 美元（盎司）
+Paladyum / ABD Doları (ons)	Palladium / US Dollar (oz)	Palladium / US-Dollar (Unze)	Paladio / Dólar estadounidense (onza)	Палладий / Доллар США (унция)	钯金 / 美元（盎司）
+WTI Ham Petrol	WTI Crude Oil	WTI-Rohöl	Petróleo crudo WTI	Нефть WTI	WTI 原油
+Brent Petrol	Brent Crude Oil	Brent-Rohöl	Petróleo Brent	Нефть Brent	布伦特原油
+Bakır	Copper	Kupfer	Cobre	Медь	铜
+Gram Altın / Türk Lirası	Gold per gram / Turkish Lira	Gold pro Gramm / Türkische Lira	Oro por gramo / Lira turca	Золото за грамм / Турецкая лира	每克黄金 / 土耳其里拉
+Gram Gümüş / Türk Lirası	Silver per gram / Turkish Lira	Silber pro Gramm / Türkische Lira	Plata por gramo / Lira turca	Серебро за грамм / Турецкая лира	每克白银 / 土耳其里拉
+Altın / Gümüş Oranı	Gold / Silver Ratio	Gold-Silber-Verhältnis	Ratio oro / plata	Соотношение золото / серебро	金银比
+Euro / Türk Lirası	Euro / Turkish Lira	Euro / Türkische Lira	Euro / Lira turca	Евро / Турецкая лира	欧元 / 土耳其里拉
+BIST 100 Endeksi	BIST 100 Index	BIST-100-Index	Índice BIST 100	Индекс BIST 100	BIST 100 指数
+BIST 100 Endeksi (USD bazlı)	BIST 100 Index (in USD)	BIST-100-Index (in USD)	Índice BIST 100 (en USD)	Индекс BIST 100 (в USD)	BIST 100 指数（美元计价）
+BIST 30 Vadeli Kontrat (VİOP)	BIST 30 Futures (VIOP)	BIST-30-Future (VIOP)	Futuro BIST 30 (VIOP)	Фьючерс BIST 30 (VIOP)	BIST 30 期货 (VIOP)
+S&P 500 Endeksi	S&P 500 Index	S&P-500-Index	Índice S&P 500	Индекс S&P 500	标普 500 指数
+Nasdaq 100 Endeksi	Nasdaq 100 Index	Nasdaq-100-Index	Índice Nasdaq 100	Индекс Nasdaq 100	纳斯达克 100 指数
+Dow Jones Sanayi Ortalaması	Dow Jones Industrial Average	Dow Jones Industrial Average	Promedio industrial Dow Jones	Промышленный индекс Доу-Джонса	道琼斯工业平均指数
+Nikkei 225 Endeksi	Nikkei 225 Index	Nikkei-225-Index	Índice Nikkei 225	Индекс Nikkei 225	日经 225 指数
+CBOE Volatilite Endeksi	CBOE Volatility Index	CBOE-Volatilitätsindex	Índice de volatilidad CBOE	Индекс волатильности CBOE	CBOE 波动率指数
+ABD Doları Endeksi	US Dollar Index	US-Dollar-Index	Índice del dólar estadounidense	Индекс доллара США	美元指数
+ABD 10 Yıllık Tahvil	US 10-Year Treasury	US-Staatsanleihe 10 Jahre	Bono del Tesoro de EE. UU. a 10 años	10-летние облигации США	美国 10 年期国债
+İngiliz Sterlini / ABD Doları	British Pound / US Dollar	Britisches Pfund / US-Dollar	Libra esterlina / Dólar estadounidense	Британский фунт / Доллар США	英镑 / 美元
+ABD Doları / Japon Yeni	US Dollar / Japanese Yen	US-Dollar / Japanischer Yen	Dólar estadounidense / Yen japonés	Доллар США / Японская иена	美元 / 日元
+Kripto	Crypto	Krypto	Cripto	Крипто	加密货币
+ABD Hisse	US Stocks	US-Aktien	Acciones EE. UU.	Акции США	美股
+Endeks	Index	Index	Índice	Индекс	指数
+Döviz	Forex	Devisen	Divisas	Валюта	外汇
+Emtia	Commodity	Rohstoffe	Materias primas	Сырьё	大宗商品
+ / Türk Lirası	 / Turkish Lira	 / Türkische Lira	 / Lira turca	 / Турецкая лира	 / 土耳其里拉
+Hesaplanan: 	Derived: 	Berechnet: 	Calculado: 	Расчётный: 	计算：
+Binance TradFi vadeli (perp)	Binance TradFi futures (perp)	Binance-TradFi-Futures (Perp)	Futuros TradFi de Binance (perp)	Фьючерсы Binance TradFi (perp)	币安 TradFi 永续合约
+Binance vadeli (perp)	Binance futures (perp)	Binance-Futures (Perp)	Futuros de Binance (perp)	Фьючерсы Binance (perp)	币安永续合约
+Simülasyon	Simulation	Simulation	Simulación	Симуляция	模拟
+Borsa TR	Turkey Stocks	Börse Türkei	Bolsa de Turquía	Биржа Турции	土耳其股市
+Borsa Global	Global Markets	Weltmärkte	Mercados globales	Мировые рынки	全球市场
+Altın	Gold	Gold	Oro	Золото	黄金
+Gümüş	Silver	Silber	Plata	Серебро	白银
+Döviz & Emtia	FX & Commodities	Devisen & Rohstoffe	Divisas y materias primas	Валюты и сырьё	外汇与大宗商品
+Hedef {0} ({1})	Target {0} ({1})	Ziel {0} ({1})	Objetivo {0} ({1})	Цель {0} ({1})	目标 {0} ({1})
+Stop {0} ({1})	Stop {0} ({1})	Stopp {0} ({1})	Stop {0} ({1})	Стоп {0} ({1})	止损 {0} ({1})
+{0} · Giriş {1} · R/K {2}	{0} · Entry {1} · R/R {2}	{0} · Einstieg {1} · CRV {2}	{0} · Entrada {1} · R/B {2}	{0} · Вход {1} · R/P {2}	{0} · 入场 {1} · 盈亏比 {2}
+Uzun	Long	Long	Largo	Лонг	多头
+Kısa	Short	Short	Corto	Шорт	空头
+{0} bar, {1}	{0} bars, {1}	{0} Balken, {1}	{0} barras, {1}	{0} баров, {1}	{0} 根K线, {1}
+Sembol değiştir	Change symbol	Symbol wechseln	Cambiar símbolo	Сменить символ	更换品种
+CANLI	LIVE	LIVE	EN VIVO	LIVE	实时
+SİMÜLE	SIMULATED	SIMULIERT	SIMULADO	СИМУЛЯЦИЯ	模拟
+Gizle	Hide	Ausblenden	Ocultar	Скрыть	隐藏
+Göster	Show	Einblenden	Mostrar	Показать	显示
+Ayarlar	Settings	Einstellungen	Ajustes	Настройки	设置
+Kaldır	Remove	Entfernen	Quitar	Удалить	移除
+ (simüle)	 (simulated)	 (simuliert)	 (simulado)	 (симуляция)	（模拟）
+A	O	O	A	О	开
+Y	H	H	Máx	Макс	高
+D	L	T	Mín	Мин	低
+K	C	S	C	З	收
+Mum çubukları	Candles	Kerzen	Velas	Свечи	K线
+İçi boş mumlar	Hollow candles	Hohle Kerzen	Velas huecas	Полые свечи	空心K线
+Çubuklar (OHLC)	Bars (OHLC)	Balken (OHLC)	Barras (OHLC)	Бары (OHLC)	美国线 (OHLC)
+Çizgi	Line	Linie	Línea	Линия	折线
+Alan	Area	Fläche	Área	Область	面积图
+Artı imleç (Esc)	Crosshair (Esc)	Fadenkreuz (Esc)	Cursor en cruz (Esc)	Перекрестие (Esc)	十字光标 (Esc)
+Trend çizgisi (Alt+T)	Trend line (Alt+T)	Trendlinie (Alt+T)	Línea de tendencia (Alt+T)	Линия тренда (Alt+T)	趋势线 (Alt+T)
+Işın	Ray	Strahl	Rayo	Луч	射线
+Uzatılmış çizgi	Extended line	Verlängerte Linie	Línea extendida	Продлённая линия	延长线
+Yatay çizgi (Alt+H)	Horizontal line (Alt+H)	Horizontale Linie (Alt+H)	Línea horizontal (Alt+H)	Горизонтальная линия (Alt+H)	水平线 (Alt+H)
+Yatay ışın (Alt+J)	Horizontal ray (Alt+J)	Horizontaler Strahl (Alt+J)	Rayo horizontal (Alt+J)	Горизонтальный луч (Alt+J)	水平射线 (Alt+J)
+Dikey çizgi (Alt+V)	Vertical line (Alt+V)	Vertikale Linie (Alt+V)	Línea vertical (Alt+V)	Вертикальная линия (Alt+V)	垂直线 (Alt+V)
+Ok	Arrow	Pfeil	Flecha	Стрелка	箭头
+Paralel kanal (Alt+C)	Parallel channel (Alt+C)	Paralleler Kanal (Alt+C)	Canal paralelo (Alt+C)	Параллельный канал (Alt+C)	平行通道 (Alt+C)
+Fibonacci düzeltmesi (Alt+F)	Fibonacci retracement (Alt+F)	Fibonacci-Retracement (Alt+F)	Retroceso de Fibonacci (Alt+F)	Коррекция Фибоначчи (Alt+F)	斐波那契回撤 (Alt+F)
+Dikdörtgen (Alt+R)	Rectangle (Alt+R)	Rechteck (Alt+R)	Rectángulo (Alt+R)	Прямоугольник (Alt+R)	矩形 (Alt+R)
+Elips	Ellipse	Ellipse	Elipse	Эллипс	椭圆
+Metin	Text	Text	Texto	Текст	文本
+Uzun pozisyon (hedef / stop)	Long position (target / stop)	Long-Position (Ziel / Stopp)	Posición larga (objetivo / stop)	Длинная позиция (цель / стоп)	多头仓位（目标 / 止损）
+Kısa pozisyon (hedef / stop)	Short position (target / stop)	Short-Position (Ziel / Stopp)	Posición corta (objetivo / stop)	Короткая позиция (цель / стоп)	空头仓位（目标 / 止损）
+Tarih ve fiyat aralığı	Date and price range	Datums- und Preisbereich	Rango de fecha y precio	Диапазон дат и цен	日期与价格范围
+Ölçüm (Shift + tıkla)	Measure (Shift + click)	Messen (Shift + Klick)	Medir (Mayús + clic)	Измерение (Shift + клик)	测量（Shift + 点击）
+Mıknatıs modu (OHLC değerlerine yapışır)	Magnet mode (snaps to OHLC values)	Magnetmodus (rastet an OHLC-Werten ein)	Modo imán (se ajusta a valores OHLC)	Режим магнита (привязка к OHLC)	磁吸模式（吸附到 OHLC）
+Çizimleri kilitle	Lock drawings	Zeichnungen sperren	Bloquear dibujos	Заблокировать рисунки	锁定绘图
+Çizimleri gizle	Hide drawings	Zeichnungen ausblenden	Ocultar dibujos	Скрыть рисунки	隐藏绘图
+Tüm çizimleri kaldır	Remove all drawings	Alle Zeichnungen entfernen	Quitar todos los dibujos	Удалить все рисунки	移除全部绘图
+Trend çizgisi	Trend line	Trendlinie	Línea de tendencia	Линия тренда	趋势线
+Yatay çizgi	Horizontal line	Horizontale Linie	Línea horizontal	Горизонтальная линия	水平线
+Yatay ışın	Horizontal ray	Horizontaler Strahl	Rayo horizontal	Горизонтальный луч	水平射线
+Dikey çizgi	Vertical line	Vertikale Linie	Línea vertical	Вертикальная линия	垂直线
+Paralel kanal	Parallel channel	Paralleler Kanal	Canal paralelo	Параллельный канал	平行通道
+Dikdörtgen	Rectangle	Rechteck	Rectángulo	Прямоугольник	矩形
+Uzun pozisyon	Long position	Long-Position	Posición larga	Длинная позиция	多头仓位
+Kısa pozisyon	Short position	Short-Position	Posición corta	Короткая позиция	空头仓位
+Tarih/fiyat aralığı	Date/price range	Datums-/Preisbereich	Rango fecha/precio	Диапазон дат/цен	日期/价格范围
+1 gün (5dk)	1 day (5m)	1 Tag (5m)	1 día (5m)	1 день (5м)	1天 (5分)
+5G	5D	5T	5D	5Д	5日
+5 gün (15dk)	5 days (15m)	5 Tage (15m)	5 días (15m)	5 дней (15м)	5天 (15分)
+1 ay (1s)	1 month (1h)	1 Monat (1h)	1 mes (1h)	1 месяц (1ч)	1个月 (1时)
+3A	3M	3M	3M	3М	3月
+3 ay (4s)	3 months (4h)	3 Monate (4h)	3 meses (4h)	3 месяца (4ч)	3个月 (4时)
+6A	6M	6M	6M	6М	6月
+6 ay (4s)	6 months (4h)	6 Monate (4h)	6 meses (4h)	6 месяцев (4ч)	6个月 (4时)
+YB	YTD	YTD	YTD	YTD	年初至今
+Yılbaşından beri (1G)	Year to date (1D)	Seit Jahresbeginn (1T)	En lo que va de año (1D)	С начала года (1Д)	年初至今 (1日)
+1Y	1Y	1J	1A	1Г	1年
+1 yıl (1G)	1 year (1D)	1 Jahr (1T)	1 año (1D)	1 год (1Д)	1年 (1日)
+5Y	5Y	5J	5A	5Л	5年
+5 yıl (1H)	5 years (1W)	5 Jahre (1W)	5 años (1S)	5 лет (1Н)	5年 (1周)
+Tümü	All	Alle	Todo	Все	全部
+Tüm geçmiş (1A)	All history (1M)	Gesamte Historie (1M)	Todo el historial (1M)	Вся история (1М)	全部历史 (1月)
+yukarı keserse	crosses up	kreuzt aufwärts	cruza al alza	пересекает вверх	向上穿越
+aşağı keserse	crosses down	kreuzt abwärts	cruza a la baja	пересекает вниз	向下穿越
+keserse	crosses	kreuzt	cruza	пересекает	穿越
+ bu sembolde yok	 is not available for this symbol	 ist für dieses Symbol nicht verfügbar	 no está disponible para este símbolo	 недоступен для этого символа	 不适用于该品种
+Saniyelik veri yalnızca Binance spot sembollerinde var; 1 dakikaya geçildi.	Second data exists only for Binance spot symbols; switched to 1 minute.	Sekundendaten gibt es nur für Binance-Spot-Symbole; auf 1 Minute umgestellt.	Los datos por segundo solo existen para símbolos spot de Binance; se cambió a 1 minuto.	Секундные данные есть только для спотовых символов Binance; включена 1 минута.	秒级数据仅适用于币安现货品种，已切换到 1 分钟。
+Veri alınamadı	Could not load data	Daten konnten nicht geladen werden	No se pudieron cargar los datos	Не удалось загрузить данные	无法获取数据
+ için veri bulunamadı.	: no data found.	: keine Daten gefunden.	: no se encontraron datos.	: данные не найдены.	：未找到数据。
+{0} {1}{2} — Kandil					
+{0} {1} {2} · şu an {3}	{0} {1} {2} · now {3}	{0} {1} {2} · jetzt {3}	{0} {1} {2} · ahora {3}	{0} {1} {2} · сейчас {3}	{0} {1} {2} · 当前 {3}
+⏰ Alarm tetiklendi	⏰ Alert triggered	⏰ Alarm ausgelöst	⏰ Alerta activada	⏰ Оповещение сработало	⏰ 警报已触发
+Kandil alarmı: 	Kandil alert: 	Kandil-Alarm: 	Alerta de Kandil: 	Оповещение Kandil: 	Kandil 警报：
+Henüz alarm yok.<br>Grafikte sağ tıklayıp <b>Alarm ekle</b> seçebilir ya da üstteki <b>Alarm</b> düğmesini kullanabilirsiniz.	No alerts yet.<br>Right-click the chart and choose <b>Add alert</b>, or use the <b>Alert</b> button at the top.	Noch keine Alarme.<br>Klicken Sie mit der rechten Maustaste in den Chart und wählen Sie <b>Alarm hinzufügen</b> oder nutzen Sie oben die Schaltfläche <b>Alarm</b>.	Aún no hay alertas.<br>Haz clic derecho en el gráfico y elige <b>Añadir alerta</b>, o usa el botón <b>Alerta</b> de arriba.	Оповещений пока нет.<br>Щёлкните правой кнопкой по графику и выберите <b>Добавить оповещение</b> или нажмите кнопку <b>Оповещение</b> вверху.	暂无警报。<br>在图表上右键选择<b>添加警报</b>，或使用顶部的<b>警报</b>按钮。
+Aktif	Active	Aktiv	Activa	Активно	生效中
+Tetiklendi	Triggered	Ausgelöst	Activada	Сработало	已触发
+Sil	Delete	Löschen	Eliminar	Удалить	删除
+Sembol	Symbol	Symbol	Símbolo	Символ	品种
+şu an	now	jetzt	ahora	сейчас	当前
+Koşul	Condition	Bedingung	Condición	Условие	条件
+Yukarı keserse	Crosses up	Kreuzt aufwärts	Cruza al alza	Пересекает вверх	向上穿越
+Aşağı keserse	Crosses down	Kreuzt abwärts	Cruza a la baja	Пересекает вниз	向下穿越
+Keserse (iki yön)	Crosses (either way)	Kreuzt (beide Richtungen)	Cruza (cualquier sentido)	Пересекает (в любую сторону)	穿越（任一方向）
+Fiyat	Price	Preis	Precio	Цена	价格
+Mesaj (isteğe bağlı)	Message (optional)	Nachricht (optional)	Mensaje (opcional)	Сообщение (необязательно)	消息（可选）
+ör. Direnç kırıldı	e.g. Resistance broken	z. B. Widerstand gebrochen	p. ej. Resistencia rota	напр. Пробито сопротивление	例如：突破阻力位
+Geçersiz fiyat	Invalid price	Ungültiger Preis	Precio no válido	Неверная цена	价格无效
+Alarm oluşturuldu	Alert created	Alarm erstellt	Alerta creada	Оповещение создано	警报已创建
+Fiyat alarmı oluştur	Create price alert	Preisalarm erstellen	Crear alerta de precio	Создать ценовое оповещение	创建价格警报
+İptal	Cancel	Abbrechen	Cancelar	Отмена	取消
+Oluştur	Create	Erstellen	Crear	Создать	创建
+Bu liste boş.<br><b>+</b> düğmesiyle sembol ekleyin.	This list is empty.<br>Add symbols with the <b>+</b> button.	Diese Liste ist leer.<br>Fügen Sie Symbole mit der Schaltfläche <b>+</b> hinzu.	Esta lista está vacía.<br>Añade símbolos con el botón <b>+</b>.	Список пуст.<br>Добавьте символы кнопкой <b>+</b>.	此列表为空。<br>使用 <b>+</b> 按钮添加品种。
+Yeni liste oluştur	Create new list	Neue Liste erstellen	Crear nueva lista	Создать новый список	新建列表
+Liste adı	List name	Listenname	Nombre de la lista	Название списка	列表名称
+Vazgeç	Cancel	Abbrechen	Cancelar	Отмена	取消
+Yeni izleme listesi	New watchlist	Neue Watchlist	Nueva lista de seguimiento	Новый список наблюдения	新建自选列表
+" listesi oluşturuldu	" list created	" erstellt	" creada	" создан	" 已创建
+Sembol eklemek için + düğmesini kullanın.	Use the + button to add symbols.	Verwenden Sie die Schaltfläche +, um Symbole hinzuzufügen.	Usa el botón + para añadir símbolos.	Добавляйте символы кнопкой +.	使用 + 按钮添加品种。
+Sembol ekle…	Add symbol…	Symbol hinzufügen…	Añadir símbolo…	Добавить символ…	添加品种…
+Yeni liste oluştur…	Create new list…	Neue Liste erstellen…	Crear nueva lista…	Создать новый список…	新建列表…
+Listeyi yeniden adlandır…	Rename list…	Liste umbenennen…	Renombrar lista…	Переименовать список…	重命名列表…
+Listeyi yeniden adlandır	Rename list	Liste umbenennen	Renombrar lista	Переименовать список	重命名列表
+Kaydet	Save	Speichern	Guardar	Сохранить	保存
+Listeyi sil	Delete list	Liste löschen	Eliminar lista	Удалить список	删除列表
+Son liste silinemez	The last list cannot be deleted	Die letzte Liste kann nicht gelöscht werden	No se puede eliminar la última lista	Нельзя удалить последний список	无法删除最后一个列表
+<b>{0}</b> listesi ({1} sembol) silinsin mi?	Delete the <b>{0}</b> list ({1} symbols)?	Liste <b>{0}</b> ({1} Symbole) löschen?	¿Eliminar la lista <b>{0}</b> ({1} símbolos)?	Удалить список <b>{0}</b> ({1} символов)?	删除列表 <b>{0}</b>（{1} 个品种）？
+Liste silindi	List deleted	Liste gelöscht	Lista eliminada	Список удалён	列表已删除
+Listeleri dışa aktar…	Export lists…	Listen exportieren…	Exportar listas…	Экспорт списков…	导出列表…
+Listeleri içe aktar…	Import lists…	Listen importieren…	Importar listas…	Импорт списков…	导入列表…
+Varsayılan listeleri geri yükle	Restore default lists	Standardlisten wiederherstellen	Restaurar listas predeterminadas	Восстановить списки по умолчанию	恢复默认列表
+Varsayılan listeler	Default lists	Standardlisten	Listas predeterminadas	Списки по умолчанию	默认列表
+Tüm listeler varsayılan hâline döner. Sonradan yaptığınız liste değişiklikleri silinir.	All lists return to their defaults. Any changes you made to lists will be lost.	Alle Listen werden auf den Standard zurückgesetzt. Ihre Änderungen an Listen gehen verloren.	Todas las listas vuelven a su estado predeterminado. Se perderán tus cambios.	Все списки вернутся к исходному виду. Ваши изменения будут удалены.	所有列表将恢复默认，你对列表所做的更改将丢失。
+Geri yükle	Restore	Wiederherstellen	Restaurar	Восстановить	恢复
+Bu metni kopyalayıp başka bir cihazda Listeleri içe aktar penceresine yapıştırın.	Copy this text and paste it into the Import lists window on another device.	Kopieren Sie diesen Text und fügen Sie ihn auf einem anderen Gerät im Fenster „Listen importieren“ ein.	Copia este texto y pégalo en la ventana Importar listas de otro dispositivo.	Скопируйте этот текст и вставьте его в окно «Импорт списков» на другом устройстве.	复制此文本，并在另一台设备的“导入列表”窗口中粘贴。
+Kopyalandı	Copied	Kopiert	Copiado	Скопировано	已复制
+{0} liste panoya kopyalandı.	Lists copied to the clipboard: {0}.	In die Zwischenablage kopierte Listen: {0}.	Listas copiadas al portapapeles: {0}.	Списков скопировано в буфер: {0}.	已将 {0} 个列表复制到剪贴板。
+Listeleri dışa aktar	Export lists	Listen exportieren	Exportar listas	Экспорт списков	导出列表
+Dosya olarak kaydet	Save as file	Als Datei speichern	Guardar como archivo	Сохранить в файл	保存为文件
+Kopyala	Copy	Kopieren	Copiar	Копировать	复制
+Kapat	Close	Schließen	Cerrar	Закрыть	关闭
+İçe aktarılan	Imported	Importiert	Importada	Импортированный	已导入
+Dışa aktarılan metni ya da sembolleri yapıştırın (ör. BTCUSDT, ETHUSDT, AAPL)	Paste exported text or symbols (e.g. BTCUSDT, ETHUSDT, AAPL)	Exportierten Text oder Symbole einfügen (z. B. BTCUSDT, ETHUSDT, AAPL)	Pega el texto exportado o símbolos (p. ej. BTCUSDT, ETHUSDT, AAPL)	Вставьте экспортированный текст или символы (напр. BTCUSDT, ETHUSDT, AAPL)	粘贴导出的文本或品种代码（如 BTCUSDT, ETHUSDT, AAPL）
+Aynı adlı listeler güncellenir, diğerleri yeni liste olarak eklenir.	Lists with the same name are updated; others are added as new lists.	Listen mit gleichem Namen werden aktualisiert, andere als neue Listen hinzugefügt.	Las listas con el mismo nombre se actualizan; las demás se añaden como nuevas.	Списки с тем же названием обновятся, остальные будут добавлены как новые.	同名列表将被更新，其余作为新列表添加。
+İçe aktarılacak liste bulunamadı	No lists found to import	Keine Listen zum Importieren gefunden	No se encontraron listas para importar	Списки для импорта не найдены	未找到可导入的列表
+Listeler içe aktarıldı	Lists imported	Listen importiert	Listas importadas	Списки импортированы	列表已导入
+{0} liste, {1} sembol	Lists: {0} · symbols: {1}	Listen: {0} · Symbole: {1}	Listas: {0} · símbolos: {1}	списков: {0}, символов: {1}	{0} 个列表，{1} 个品种
+{0} sembol tanınmadı	not recognized: {0}	nicht erkannt: {0}	no reconocidos: {0}	не распознано символов: {0}	{0} 个品种无法识别
+Listeleri içe aktar	Import lists	Listen importieren	Importar listas	Импорт списков	导入列表
+Dosya seç…	Choose file…	Datei wählen…	Elegir archivo…	Выбрать файл…	选择文件…
+İçe aktar	Import	Importieren	Importar	Импортировать	导入
+Canlı veri	Live data	Live-Daten	Datos en vivo	Живые данные	实时数据
+Simüle veri	Simulated data	Simulierte Daten	Datos simulados	Симулированные данные	模拟数据
+Listeden çıkar	Remove from list	Aus Liste entfernen	Quitar de la lista	Убрать из списка	从列表移除
+● Canlı · 	● Live · 	● Live · 	● En vivo · 	● Онлайн · 	● 实时 ·
+● Simüle veri — gerçek fiyat değildir	● Simulated data — not real prices	● Simulierte Daten — keine echten Kurse	● Datos simulados — no son precios reales	● Симуляция — не реальные цены	● 模拟数据 — 非真实价格
+Günlük aralık	Day's range	Tagesspanne	Rango diario	Дневной диапазон	日内区间
+Açılış (24s)	Open (24h)	Eröffnung (24h)	Apertura (24h)	Открытие (24ч)	开盘 (24时)
+Hacim (24s)	Volume (24h)	Volumen (24h)	Volumen (24h)	Объём (24ч)	成交量 (24时)
+Para birimi	Currency	Währung	Moneda	Валюта	货币
+Fiyat bekleniyor…	Waiting for price…	Warte auf Kurs…	Esperando precio…	Ожидание цены…	等待价格…
+Bu sembol için ücretsiz canlı veri kaynağı olmadığından fiyatlar, gerçek bir başlangıç fiyatından rastgele yürüyüş modeliyle üretilir. Yatırım kararında kullanmayın.	There is no free live data source for this symbol, so prices are generated by a random-walk model starting from a real price. Do not use them for investment decisions.	Für dieses Symbol gibt es keine kostenlose Live-Datenquelle; die Kurse werden ab einem echten Startkurs per Random-Walk-Modell erzeugt. Nicht für Anlageentscheidungen verwenden.	No hay una fuente gratuita de datos en vivo para este símbolo, así que los precios se generan con un modelo de paseo aleatorio a partir de un precio real. No los uses para decisiones de inversión.	Для этого символа нет бесплатного источника живых данных, поэтому цены генерируются моделью случайного блуждания от реальной начальной цены. Не используйте их для инвестиционных решений.	该品种没有免费的实时数据源，价格由随机游走模型从真实起始价生成。请勿用于投资决策。
+Fiyat, Binance TradFi sürekli vadeli kontratından gelir. Borsa kapalıyken de işlem gördüğü için spot hisse/emtia fiyatından biraz sapabilir.	The price comes from a Binance TradFi perpetual futures contract. Because it also trades while the exchange is closed, it may differ slightly from the spot stock/commodity price.	Der Kurs stammt aus einem Binance-TradFi-Perpetual-Future. Da er auch bei geschlossener Börse gehandelt wird, kann er leicht vom Spotkurs abweichen.	El precio procede de un contrato perpetuo TradFi de Binance. Como también cotiza con la bolsa cerrada, puede diferir ligeramente del precio spot.	Цена берётся из бессрочного фьючерса Binance TradFi. Он торгуется и при закрытой бирже, поэтому цена может немного отличаться от спотовой.	价格来自币安 TradFi 永续合约。由于在交易所休市时也会交易，可能与现货股票/商品价格略有偏差。
+ ÷ 31,1035 (ons → gram)	 ÷ 31.1035 (oz → gram)	 ÷ 31,1035 (Unze → Gramm)	 ÷ 31,1035 (onza → gramo)	 ÷ 31,1035 (унция → грамм)	 ÷ 31.1035（盎司 → 克）
+ ile anlık hesaplanır.	 in real time.	 in Echtzeit berechnet.	 en tiempo real.	 в реальном времени.	 实时计算。
+Sembol veya isim ara… (ör. BTC, THYAO, altın)	Search symbol or name… (e.g. BTC, AAPL, gold)	Symbol oder Name suchen… (z. B. BTC, AAPL, Gold)	Buscar símbolo o nombre… (p. ej. BTC, AAPL, oro)	Поиск символа или названия… (напр. BTC, AAPL, золото)	搜索代码或名称…（如 BTC、AAPL、黄金）
+" listesine sembol ekle	": add symbol	": Symbol hinzufügen	": añadir símbolo	": добавить символ	"：添加品种
+Sembol ara	Search symbol	Symbol suchen	Buscar símbolo	Поиск символа	搜索品种
+Binance spot paritesi	Binance spot pair	Binance-Spot-Paar	Par spot de Binance	Спотовая пара Binance	币安现货交易对
+Sonuç bulunamadı	No results	Keine Ergebnisse	Sin resultados	Ничего не найдено	无结果
+✓ listede	✓ in list	✓ in Liste	✓ en la lista	✓ в списке	✓ 已在列表
+Listeye eklendi	Added to list	Zur Liste hinzugefügt	Añadido a la lista	Добавлено в список	已添加到列表
+Ortalamalar	Moving averages	Durchschnitte	Medias móviles	Средние	均线
+Trend & Kanallar	Trend & channels	Trend & Kanäle	Tendencia y canales	Тренд и каналы	趋势与通道
+Osilatörler	Oscillators	Oszillatoren	Osciladores	Осцилляторы	震荡指标
+Hacim & Oynaklık	Volume & volatility	Volumen & Volatilität	Volumen y volatilidad	Объём и волатильность	成交量与波动率
+Ekli olanlar	Added	Hinzugefügt	Añadidos	Добавленные	已添加
+Gösterge ara… ({0} gösterge)	Search indicators… ({0} indicators)	Indikatoren suchen… ({0} Indikatoren)	Buscar indicadores… ({0} indicadores)	Поиск индикаторов… ({0})	搜索指标…（共 {0} 个）
+Göstergeler	Indicators	Indikatoren	Indicadores	Индикаторы	指标
+{0} aktif	{0} active	{0} aktiv	{0} activos	активно: {0}	{0} 个已启用
+Grafik üzerinde	On chart	Im Chart	En el gráfico	На графике	主图
+Ayrı panel	Separate pane	Eigener Bereich	Panel aparte	Отдельная панель	副图
+ zaten ekli	 is already added	 ist bereits hinzugefügt	 ya está añadido	 уже добавлен	 已添加
+Varsayılan	Defaults	Standard	Predeterminado	По умолчанию	默认
+Tamam	OK	OK	Aceptar	ОК	确定
+Herhangi bir harf	Any letter	Beliebiger Buchstabe	Cualquier letra	Любая буква	任意字母
+Yakınlaştır / uzaklaştır	Zoom in / out	Vergrößern / verkleinern	Acercar / alejar	Приблизить / отдалить	放大 / 缩小
+Fare tekerleği · ↑ ↓	Mouse wheel · ↑ ↓	Mausrad · ↑ ↓	Rueda del ratón · ↑ ↓	Колесо мыши · ↑ ↓	鼠标滚轮 · ↑ ↓
+Kaydır	Scroll	Verschieben	Desplazar	Прокрутка	平移
+Sürükle · ← → · Shift+tekerlek	Drag · ← → · Shift+wheel	Ziehen · ← → · Shift+Mausrad	Arrastrar · ← → · Mayús+rueda	Перетащить · ← → · Shift+колесо	拖动 · ← → · Shift+滚轮
+Fiyat ölçeğini esnet	Stretch price scale	Preisskala strecken	Estirar escala de precios	Растянуть шкалу цен	拉伸价格坐标
+Fiyat ekseninde sürükle	Drag on the price axis	Auf der Preisachse ziehen	Arrastrar en el eje de precios	Тянуть по шкале цен	在价格轴上拖动
+Otomatik ölçek	Auto scale	Automatische Skalierung	Escala automática	Автомасштаб	自动缩放
+Fiyat eksenine çift tıkla	Double-click the price axis	Doppelklick auf die Preisachse	Doble clic en el eje de precios	Двойной клик по шкале цен	双击价格轴
+Görünümü sıfırla	Reset view	Ansicht zurücksetzen	Restablecer vista	Сбросить вид	重置视图
+Zaman eksenine çift tıkla	Double-click the time axis	Doppelklick auf die Zeitachse	Doble clic en el eje de tiempo	Двойной клик по шкале времени	双击时间轴
+Ölçüm	Measure	Messen	Medir	Измерение	测量
+Shift + tıkla	Shift + click	Shift + Klick	Mayús + clic	Shift + клик	Shift + 点击
+Alarm oluştur	Create alert	Alarm erstellen	Crear alerta	Создать оповещение	创建警报
+Seçili çizimi sil	Delete selected drawing	Ausgewählte Zeichnung löschen	Eliminar dibujo seleccionado	Удалить выбранный рисунок	删除选中的绘图
+Geri al	Undo	Rückgängig	Deshacer	Отменить	撤销
+Aracı bırak / seçimi kaldır	Drop tool / clear selection	Werkzeug ablegen / Auswahl aufheben	Soltar herramienta / quitar selección	Сбросить инструмент / снять выделение	退出工具 / 取消选择
+Klavye kısayolları	Keyboard shortcuts	Tastenkürzel	Atajos de teclado	Сочетания клавиш	键盘快捷键
+Metin yazın…	Type text…	Text eingeben…	Escribe un texto…	Введите текст…	输入文本…
+Çizim	Drawing	Zeichnung	Dibujo	Рисунок	绘图
+Metni düzenle	Edit text	Text bearbeiten	Editar texto	Изменить текст	编辑文本
+Sil (Delete)	Delete (Del)	Löschen (Entf)	Eliminar (Supr)	Удалить (Delete)	删除 (Delete)
+Çizimi sil	Delete drawing	Zeichnung löschen	Eliminar dibujo	Удалить рисунок	删除绘图
+Çizimi kopyala	Duplicate drawing	Zeichnung duplizieren	Duplicar dibujo	Дублировать рисунок	复制绘图
+Alarm ekle: {0}	Add alert: {0}	Alarm hinzufügen: {0}	Añadir alerta: {0}	Добавить оповещение: {0}	添加警报：{0}
+Yatay çizgi çiz: {0}	Draw horizontal line: {0}	Horizontale Linie zeichnen: {0}	Dibujar línea horizontal: {0}	Горизонтальная линия: {0}	绘制水平线：{0}
+Sanal limit AL: {0}	Paper limit BUY: {0}	Papier-Limit KAUFEN: {0}	Límite simulado COMPRAR: {0}	Виртуальный лимит КУПИТЬ: {0}	模拟限价买入：{0}
+Önce miktar girin	Enter a quantity first	Zuerst Menge eingeben	Introduce primero una cantidad	Сначала введите количество	请先输入数量
+Sanal İşlem panelindeki Miktar alanını doldurun.	Fill in the Quantity field in the Paper Trading panel.	Füllen Sie im Bereich Papierhandel das Feld Menge aus.	Rellena el campo Cantidad en el panel de operativa simulada.	Заполните поле «Количество» на панели виртуальной торговли.	请在模拟交易面板中填写数量。
+Sanal limit SAT: {0}	Paper limit SELL: {0}	Papier-Limit VERKAUFEN: {0}	Límite simulado VENDER: {0}	Виртуальный лимит ПРОДАТЬ: {0}	模拟限价卖出：{0}
+Bu bardan tekrar oynat	Replay from this bar	Ab diesem Balken wiedergeben	Reproducir desde esta barra	Воспроизвести с этого бара	从此 K 线回放
+Grafiği sıfırla	Reset chart	Chart zurücksetzen	Restablecer gráfico	Сбросить график	重置图表
+Ölçeği normale çevir	Normal scale	Normale Skala	Escala normal	Обычная шкала	恢复正常坐标
+Ölçeği ters çevir	Invert scale	Skala umkehren	Invertir escala	Перевернуть шкалу	反转坐标
+Göstergeler…	Indicators…	Indikatoren…	Indicadores…	Индикаторы…	指标…
+Tüm zaman dilimleri	All timeframes	Alle Zeiteinheiten	Todos los intervalos	Все таймфреймы	全部周期
+Favorilerden çıkar	Remove from favorites	Aus Favoriten entfernen	Quitar de favoritos	Убрать из избранного	从收藏移除
+Üst çubuğa ekle	Add to top bar	Zur oberen Leiste hinzufügen	Añadir a la barra superior	Добавить на верхнюю панель	添加到顶部栏
+Grafik tipi	Chart type	Charttyp	Tipo de gráfico	Тип графика	图表类型
+Grafik tipi: 	Chart type: 	Charttyp: 	Tipo de gráfico: 	Тип графика: 	图表类型：
+Çizimler kaldırıldı	Drawings removed	Zeichnungen entfernt	Dibujos eliminados	Рисунки удалены	绘图已移除
+Geri almak için Ctrl+Z	Press Ctrl+Z to undo	Mit Strg+Z rückgängig machen	Pulsa Ctrl+Z para deshacer	Ctrl+Z — отменить	按 Ctrl+Z 撤销
+Bağlanıyor…	Connecting…	Verbinde…	Conectando…	Подключение…	连接中…
+Canlı veriye ulaşılamadı · simülasyon	Live data unavailable · simulation	Live-Daten nicht erreichbar · Simulation	Datos en vivo no disponibles · simulación	Живые данные недоступны · симуляция	无法获取实时数据 · 模拟
+Canlı · 	Live · 	Live · 	En vivo · 	Онлайн · 	实时 ·
+Dil	Language	Sprache	Idioma	Язык	语言
+Geri alınacak çizim işlemi yok	Nothing to undo	Nichts rückgängig zu machen	Nada que deshacer	Нечего отменять	没有可撤销的操作
+Ekran görüntüsü kaydedildi	Screenshot saved	Screenshot gespeichert	Captura guardada	Снимок сохранён	截图已保存
+Gerçek zamana ulaşıldı	Reached real time	Echtzeit erreicht	Se alcanzó el tiempo real	Достигнуто текущее время	已到达实时
+Tekrar sona erdi; çıkmak için Çık düğmesine basın.	Replay finished; press Exit to leave.	Wiedergabe beendet; zum Verlassen auf Beenden klicken.	Reproducción terminada; pulsa Salir para salir.	Воспроизведение завершено; нажмите «Выход».	回放结束，点击“退出”离开。
+Tekrarın başlayacağı barı seçmek için grafiğe tıklayın	Click the chart to choose the bar where replay starts	Klicken Sie in den Chart, um den Startbalken der Wiedergabe zu wählen	Haz clic en el gráfico para elegir la barra de inicio	Щёлкните по графику, чтобы выбрать начальный бар	点击图表选择回放起始 K 线
+Yeni başlangıç noktası seç	Choose a new starting point	Neuen Startpunkt wählen	Elegir nuevo punto de inicio	Выбрать новую точку начала	选择新的起点
+Oynat / duraklat	Play / pause	Abspielen / Pause	Reproducir / pausar	Воспроизвести / пауза	播放 / 暂停
+Bir bar ileri (Shift + →)	One bar forward (Shift + →)	Einen Balken vor (Shift + →)	Una barra adelante (Mayús + →)	На один бар вперёд (Shift + →)	前进一根 K 线 (Shift + →)
+Hız	Speed	Geschwindigkeit	Velocidad	Скорость	速度
+Gerçek zamana dön	Back to real time	Zurück zur Echtzeit	Volver al tiempo real	Вернуться к текущему времени	返回实时
+Çık	Exit	Beenden	Salir	Выход	退出
+{0} gerçekleşti ({1})	{0} filled ({1})	{0} ausgeführt ({1})	{0} ejecutada ({1})	{0} исполнена ({1})	{0}已成交（{1}）
+Alış	Buy	Kauf	Compra	Покупка	买入
+Satış	Sell	Verkauf	Venta	Продажа	卖出
+K/Z	P/L	G/V	G/P	П/У	盈亏
+Geçersiz miktar	Invalid quantity	Ungültige Menge	Cantidad no válida	Неверное количество	数量无效
+Miktar 0’dan büyük olmalı.	Quantity must be greater than 0.	Die Menge muss größer als 0 sein.	La cantidad debe ser mayor que 0.	Количество должно быть больше 0.	数量必须大于 0。
+Fiyat bekleniyor	Waiting for price	Warte auf Kurs	Esperando precio	Ожидание цены	等待价格
+Bu sembol için henüz fiyat gelmedi.	No price has arrived for this symbol yet.	Für dieses Symbol liegt noch kein Kurs vor.	Aún no hay precio para este símbolo.	Цена для этого символа ещё не получена.	该品种尚未收到价格。
+Emir girildi	Order placed	Order aufgegeben	Orden colocada	Ордер выставлен	委托已提交
+AL	BUY	KAUFEN	COMPRAR	КУПИТЬ	买入
+SAT	SELL	VERKAUFEN	VENDER	ПРОДАТЬ	卖出
+Limit			Límite	Лимит	限价
+Stop		Stopp		Стоп	止损
+Yetersiz bakiye	Insufficient balance	Unzureichendes Guthaben	Saldo insuficiente	Недостаточно средств	余额不足
+Gereken pozisyon büyüklüğü {0}, kullanılabilir {1} ({2}x).	Required position size {0}, available {1} ({2}x).	Benötigte Positionsgröße {0}, verfügbar {1} ({2}x).	Tamaño de posición necesario {0}, disponible {1} ({2}x).	Нужный размер позиции {0}, доступно {1} ({2}x).	所需仓位 {0}，可用 {1}（{2}x）。
+Piyasa	Market	Markt	Mercado	Рынок	市价
+Miktar	Quantity	Menge	Cantidad	Количество	数量
+Tutar ≈ {0}{1}	Value ≈ {0}{1}	Wert ≈ {0}{1}	Importe ≈ {0}{1}	Сумма ≈ {0}{1}	金额 ≈ {0}{1}
+Tutar —	Value —	Wert —	Importe —	Сумма —	金额 —
+Sanal İşlem	Paper Trading	Papierhandel	Operativa simulada	Виртуальная торговля	模拟交易
+Hesabı sıfırla	Reset account	Konto zurücksetzen	Restablecer cuenta	Сбросить счёт	重置账户
+Kaldıraç	Leverage	Hebel	Apalancamiento	Плечо	杠杆
+Pozisyonlar	Positions	Positionen	Posiciones	Позиции	持仓
+Bekleyen emirler	Pending orders	Offene Orders	Órdenes pendientes	Отложенные ордера	挂单
+İşlem geçmişi	Trade history	Handelshistorie	Historial de operaciones	История сделок	成交记录
+Bu sanal bir hesaptır: gerçek para ya da gerçek emir yoktur. Fiyatlar uygulamadaki canlı veya simüle veriden alınır.	This is a paper account: no real money and no real orders. Prices come from the app's live or simulated data.	Dies ist ein Papierkonto: kein echtes Geld, keine echten Orders. Die Kurse stammen aus den Live- oder simulierten Daten der App.	Esta es una cuenta simulada: no hay dinero ni órdenes reales. Los precios proceden de los datos en vivo o simulados de la app.	Это виртуальный счёт: никаких реальных денег и ордеров. Цены берутся из живых или симулированных данных приложения.	这是模拟账户：没有真实资金和真实委托。价格来自应用内的实时或模拟数据。
+Sanal hesabı sıfırla	Reset paper account	Papierkonto zurücksetzen	Restablecer cuenta simulada	Сбросить виртуальный счёт	重置模拟账户
+Tüm sanal pozisyonlar, emirler ve geçmiş silinir; bakiye $100,000’a döner.	All paper positions, orders and history are deleted; the balance returns to $100,000.	Alle Papierpositionen, Orders und die Historie werden gelöscht; das Guthaben wird auf 100.000 $ zurückgesetzt.	Se eliminan todas las posiciones, órdenes e historial simulados; el saldo vuelve a 100.000 $.	Все виртуальные позиции, ордера и история будут удалены; баланс вернётся к $100 000.	将删除所有模拟持仓、委托和记录，余额恢复为 $100,000。
+Sıfırla	Reset	Zurücksetzen	Restablecer	Сбросить	重置
+Özsermaye	Equity	Eigenkapital	Patrimonio	Капитал	权益
+Toplam K/Z	Total P/L	Gesamt G/V	G/P total	Итого П/У	总盈亏
+Nakit	Cash	Bargeld	Efectivo	Денежные средства	现金
+Açık K/Z	Open P/L	Offene G/V	G/P abierta	Открытая П/У	浮动盈亏
+{0} · {1}					
+Açık pozisyon yok	No open positions	Keine offenen Positionen	Sin posiciones abiertas	Нет открытых позиций	暂无持仓
+Pozisyonu piyasa fiyatından kapat	Close position at market	Position zum Marktpreis schließen	Cerrar posición a mercado	Закрыть позицию по рынку	以市价平仓
+Bekleyen emir yok	No pending orders	Keine offenen Orders	Sin órdenes pendientes	Нет отложенных ордеров	暂无挂单
+Henüz işlem yok	No trades yet	Noch keine Trades	Aún no hay operaciones	Сделок пока нет	暂无成交
+Değişim %	Change %	Änderung %	Cambio %	Изм. %	涨跌幅 %
+24s Yüksek	24h High	24h Hoch	Máx. 24h	Макс. 24ч	24时最高
+24s Düşük	24h Low	24h Tief	Mín. 24h	Мин. 24ч	24时最低
+Coin ara… (ör. PEPE, SUI)	Search coin… (e.g. PEPE, SUI)	Coin suchen… (z. B. PEPE, SUI)	Buscar moneda… (p. ej. PEPE, SUI)	Поиск монеты… (напр. PEPE, SUI)	搜索币种…（如 PEPE、SUI）
+Binance piyasası yükleniyor…	Loading Binance market…	Binance-Markt wird geladen…	Cargando mercado de Binance…	Загрузка рынка Binance…	正在加载币安市场…
+Kripto Piyasa Tarayıcısı · Binance spot	Crypto Market Scanner · Binance spot	Krypto-Marktscanner · Binance Spot	Escáner del mercado cripto · Binance spot	Сканер крипторынка · Binance спот	加密市场扫描器 · 币安现货
+En yüksek hacim	Top volume	Höchstes Volumen	Mayor volumen	Наибольший объём	成交量最高
+En çok yükselen	Top gainers	Top-Gewinner	Mayores subidas	Лидеры роста	涨幅榜
+En çok düşen	Top losers	Top-Verlierer	Mayores caídas	Лидеры падения	跌幅榜
+USDT pariteleri	USDT pairs	USDT-Paare	Pares USDT	Пары USDT	USDT 交易对
+TRY pariteleri	TRY pairs	TRY-Paare	Pares TRY	Пары TRY	TRY 交易对
+Sonuç yok	No results	Keine Ergebnisse	Sin resultados	Нет результатов	无结果
+“{0}” listesine ekle	Add to “{0}”	Zu „{0}“ hinzufügen	Añadir a «{0}»	Добавить в «{0}»	添加到“{0}”
+Grafiği açmak için tıklayın	Click to open the chart	Klicken, um den Chart zu öffnen	Haz clic para abrir el gráfico	Нажмите, чтобы открыть график	点击打开图表
+{0} paritenin ilk {1} tanesi gösteriliyor — aramayı daraltın.	Showing the first {1} of {0} pairs — narrow your search.	Die ersten {1} von {0} Paaren werden angezeigt — Suche eingrenzen.	Se muestran los primeros {1} de {0} pares — acota la búsqueda.	Показаны первые {1} из {0} пар — уточните поиск.	显示 {0} 个交易对中的前 {1} 个 — 请缩小搜索范围。
+Binance’e ulaşılamadığı için tarayıcı kullanılamıyor.	The scanner is unavailable because Binance cannot be reached.	Der Scanner ist nicht verfügbar, da Binance nicht erreichbar ist.	El escáner no está disponible porque no se puede acceder a Binance.	Сканер недоступен: нет связи с Binance.	无法连接币安，扫描器不可用。
+Piyasa verisi alınamadı.	Could not load market data.	Marktdaten konnten nicht geladen werden.	No se pudieron cargar los datos del mercado.	Не удалось загрузить рыночные данные.	无法获取市场数据。
+Kandil — Grafik ve Piyasa Takibi	Kandil — Charts and Market Tracking	Kandil — Charts und Marktbeobachtung	Kandil — Gráficos y seguimiento de mercados	Kandil — графики и отслеживание рынков	Kandil — 图表与行情跟踪
+Kandil					
+Sembol ara (herhangi bir harfe basın)	Search symbol (press any letter)	Symbol suchen (beliebige Taste drücken)	Buscar símbolo (pulsa cualquier letra)	Поиск символа (нажмите любую букву)	搜索品种（按任意字母键）
+Bar tekrarı (replay): geçmişi bar bar oynat	Bar replay: play history bar by bar	Bar-Replay: Historie Balken für Balken abspielen	Repetición de barras: reproduce el historial barra a barra	Повтор баров: воспроизведение истории по барам	K 线回放：逐根回放历史
+Kripto piyasa tarayıcısı	Crypto market scanner	Krypto-Marktscanner	Escáner del mercado cripto	Сканер крипторынка	加密市场扫描器
+Geri al (Ctrl+Z)	Undo (Ctrl+Z)	Rückgängig (Strg+Z)	Deshacer (Ctrl+Z)	Отменить (Ctrl+Z)	撤销 (Ctrl+Z)
+Ekran görüntüsü al	Take screenshot	Screenshot aufnehmen	Hacer captura	Сделать снимок	截图
+Açık / koyu tema	Light / dark theme	Helles / dunkles Design	Tema claro / oscuro	Светлая / тёмная тема	浅色 / 深色主题
+Tam ekran	Fullscreen	Vollbild	Pantalla completa	Полный экран	全屏
+Yüzde ölçeği (ilk görünür bara göre)	Percent scale (relative to the first visible bar)	Prozentskala (relativ zum ersten sichtbaren Balken)	Escala porcentual (respecto a la primera barra visible)	Процентная шкала (от первого видимого бара)	百分比坐标（相对首根可见 K 线）
+Logaritmik ölçek	Logarithmic scale	Logarithmische Skala	Escala logarítmica	Логарифмическая шкала	对数坐标
+Bu listeye sembol ekle	Add symbol to this list	Symbol zu dieser Liste hinzufügen	Añadir símbolo a esta lista	Добавить символ в этот список	向此列表添加品种
+Liste işlemleri	List actions	Listenaktionen	Acciones de lista	Действия со списком	列表操作
+Tetiklenenleri temizle	Clear triggered	Ausgelöste löschen	Borrar activadas	Очистить сработавшие	清除已触发
+İzleme listesi ve detaylar	Watchlist and details	Watchlist und Details	Lista de seguimiento y detalles	Список наблюдения и детали	自选列表与详情
+Alarmlar	Alerts	Alarme	Alertas	Оповещения	警报
+Sanal işlem (paper trading)	Paper trading	Papierhandel	Operativa simulada	Виртуальная торговля	模拟交易
+Alarm	Alert	Alarm	Alerta	Оповещение	警报
+Tekrar	Replay	Replay	Repetición	Повтор	回放
+Tarayıcı	Scanner	Scanner	Escáner	Сканер	扫描器
+Veri yükleniyor…	Loading data…	Daten werden geladen…	Cargando datos…	Загрузка данных…	正在加载数据…
+log					对数
+oto	auto	auto	auto	авто	自动
+İzleme Listesi	Watchlist	Watchlist	Lista de seguimiento	Список наблюдения	自选列表
+Son	Last	Letzter	Último	Посл.	最新
+Değ	Chg	Änd.	Var.	Изм.	涨跌
+Değ%	Chg%	Änd.%	Var.%	Изм.%	涨跌%
+24 saat	24h	24 Std.	24 h	24 ч	24小时

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131722">
+<meta name="description" content="Kandil — free, open-source charting app: live crypto, stocks, gold and FX charts, 29 indicators, drawing tools, alerts, bar replay and paper trading.">
+<title>Kandil — Grafik ve Piyasa Takibi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0C9 6.5 10 5 12 2z' fill='%23f5a524'/%3E%3Crect x='9' y='12' width='6' height='10' rx='1.5' fill='%2326a69a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+<div id="app" class="theme-dark">
+  <header id="topbar">
+    <div class="brand" title="Kandil">
+      <svg viewBox="0 0 24 24" class="logo"><path d="M12 1.5c2.2 3.1 3.3 4.8 3.3 6.9a3.3 3.3 0 0 1-6.6 0c0-2.1 1.1-3.8 3.3-6.9z" fill="#f5a524"/><path d="M12 5.5c.9 1.4 1.4 2.2 1.4 3.1a1.4 1.4 0 0 1-2.8 0c0-.9.5-1.7 1.4-3.1z" fill="#ffe08a"/><rect x="8.6" y="12.5" width="6.8" height="10" rx="1.6" fill="#26a69a"/><path d="M12 10.8v1.7" stroke="#8b93a5" stroke-width="1.2"/></svg>
+      <span>Kandil</span>
+    </div>
+    <button class="tb-btn sym-btn" id="symBtn" title="Sembol ara (herhangi bir harfe basın)">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span id="symText">—</span>
+    </button>
+    <div class="tb-sep"></div>
+    <div class="tf-group" id="tfGroup"></div>
+    <div class="tb-sep"></div>
+    <div class="dd" id="typeDD">
+      <button class="tb-btn icon" id="typeBtn" title="Grafik tipi"></button>
+      <div class="dd-menu hidden" id="typeMenu"></div>
+    </div>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" id="indBtn" title="Göstergeler"><svg viewBox="0 0 24 24"><path d="M10 19c-2 0-2.5-1.5-2-4l1.6-8C10.1 4.6 11 4 13 4M7 10h6M14.5 12l5 6M19.5 12l-5 6"/></svg><span>Göstergeler</span></button>
+    <button class="tb-btn" id="alertBtn" title="Alarm oluştur"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.8M5 4.5L2.5 7M19 4.5L21.5 7"/></svg><span>Alarm</span></button>
+    <button class="tb-btn" id="replayBtn" title="Bar tekrarı (replay): geçmişi bar bar oynat"><svg viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M19 5L8 12l11 7z"/></svg><span>Tekrar</span></button>
+    <button class="tb-btn" id="scanBtn" title="Kripto piyasa tarayıcısı"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span>Tarayıcı</span></button>
+    <div class="tb-spacer"></div>
+    <button class="tb-btn icon" id="undoBtn" title="Geri al (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -5)"/></svg></button>
+    <button class="tb-btn icon" id="shotBtn" title="Ekran görüntüsü al"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <div class="dd" id="langDD">
+      <button class="tb-btn" id="langBtn" title="Dil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="langText"></span></button>
+      <div class="dd-menu right hidden" id="langMenu"></div>
+    </div>
+    <button class="tb-btn icon" id="themeBtn" title="Açık / koyu tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <button class="tb-btn icon" id="fsBtn" title="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button class="tb-btn icon" id="helpBtn" title="Klavye kısayolları"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 16.5v.5"/></svg></button>
+  </header>
+
+  <aside id="lefttools"></aside>
+
+  <main id="center">
+    <div id="chart">
+      <div id="drawbar" class="drawbar hidden"></div>
+      <div id="replaybar" class="drawbar replaybar hidden"></div>
+      <div id="tradebox" class="tradebox hidden"></div>
+      <div id="chartLoading" class="chart-loading"><div class="spinner"></div><span>Veri yükleniyor…</span></div>
+    </div>
+    <footer id="bottombar">
+      <div class="ranges" id="ranges"></div>
+      <div class="bb-spacer"></div>
+      <div id="dataStatus" class="status"></div>
+      <div class="bb-sep"></div>
+      <div id="clock" class="clock"></div>
+      <div class="bb-sep"></div>
+      <button class="bb-btn" id="pctBtn" title="Yüzde ölçeği (ilk görünür bara göre)">%</button>
+      <button class="bb-btn" id="logBtn" title="Logaritmik ölçek">log</button>
+      <button class="bb-btn" id="autoBtn" title="Otomatik ölçek">oto</button>
+    </footer>
+  </main>
+
+  <section id="rightpanel">
+    <div class="panel" id="wlPanel">
+      <div class="panel-head">
+        <span class="panel-title" id="wlTitle">İzleme Listesi</span>
+        <div class="panel-actions">
+          <button class="icon-btn" id="wlAdd" title="Bu listeye sembol ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="dd">
+            <button class="icon-btn" id="wlMenuBtn" title="Liste işlemleri"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
+            <div class="dd-menu right hidden" id="wlMenu"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wl-tabs" id="wlTabs"></div>
+      <div class="wl-cols"><span>Sembol</span><span>Son</span><span>Değ</span><span>Değ%</span></div>
+      <div class="wl-list" id="wlList"></div>
+      <div class="details" id="details"></div>
+    </div>
+    <div class="panel hidden" id="alPanel">
+      <div class="panel-head">
+        <span class="panel-title">Alarmlar</span>
+        <div class="panel-actions">
+          <button class="icon-btn" id="alAdd" title="Alarm oluştur"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="icon-btn" id="alClear" title="Tetiklenenleri temizle"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+        </div>
+      </div>
+      <div class="al-list" id="alList"></div>
+    </div>
+    <div class="panel hidden" id="trPanel"></div>
+  </section>
+
+  <nav id="rightstrip">
+    <button class="rs-btn" data-panel="watchlist" title="İzleme listesi ve detaylar"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button class="rs-btn" data-panel="alerts" title="Alarmlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.8M5 4.5L2.5 7M19 4.5L21.5 7"/></svg><span class="rs-badge hidden" id="alBadge">0</span></button>
+    <button class="rs-btn" data-panel="trade" title="Sanal işlem (paper trading)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></button>
+  </nav>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<div id="ctxMenu" class="ctx hidden"></div>
+
+<script src="js/i18n.js?v=5"></script>
+<script src="js/util.js?v=5"></script>
+<script src="js/indicators.js?v=5"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/drawings.js?v=5"></script>
+<script src="js/chart.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>
