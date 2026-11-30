@@ -512,5 +512,14 @@ K.I18N.de = {
  "Son": "Letzter",
  "Değ": "Änd.",
  "Değ%": "Änd.%",
- "24 saat": "24 Std."
+ "24 saat": "24 Std.",
+ "Kripto Toplam Piyasa Değeri": "Krypto-Gesamtmarktkapitalisierung",
+ "Kripto Piyasa Değeri (BTC hariç)": "Krypto-Marktkapitalisierung (ohne BTC)",
+ "Kripto Piyasa Değeri (BTC ve ETH hariç)": "Krypto-Marktkapitalisierung (ohne BTC und ETH)",
+ "Bitcoin Dominansı (%)": "Bitcoin-Dominanz (%)",
+ "Ethereum Dominansı (%)": "Ethereum-Dominanz (%)",
+ "Tether (USDT) Dominansı (%)": "Tether-(USDT)-Dominanz (%)",
+ "Hesaplanan: CoinGecko + Binance (yaklaşık)": "Berechnet: CoinGecko + Binance (ungefähr)",
+ "Kripto Piyasa": "Kryptomarkt",
+ "Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.": "Näherungswert: berechnet aus der Gesamtmarktkapitalisierung und den Umlaufmengen von CoinGecko sowie den Binance-Kursen der größten Coins. Stablecoin-Werte gelten als konstant; über lange Zeiträume kann es Abweichungen geben."
 };

@@ -68,6 +68,12 @@
   let lists = K.store.get('lists', null);
   if (!Array.isArray(lists) || !lists.length) lists = defaultLists();
   lists.forEach((l) => { l.symbols = cleanSyms(l.symbols); });
+  if (!K.store.get('mig.piyasa', false)) {
+    const pl = defaultLists().find((l) => l.id === 'piyasa');
+    if (pl && !lists.some((l) => l.id === 'piyasa')) lists.splice(1, 0, pl);
+    K.store.set('mig.piyasa', true);
+    K.store.set('lists', lists);
+  }
   let activeId = K.store.get('activeList', lists[0].id);
   if (!lists.some((l) => l.id === activeId)) activeId = lists[0].id;
   const activeList = () => lists.find((l) => l.id === activeId) || lists[0];
@@ -257,7 +263,7 @@
     const body = K.h('div', null,
       `<div class="form-row"><label>${K.t('Sembol')}</label><div><b>${sym.s}</b> <span style="color:var(--muted)">· ${K.t('şu an')} ${K.fmt(cur, prec)}</span></div></div>` +
       `<div class="form-row"><label>${K.t('Koşul')}</label><select class="inp" data-f="cond"><option value="${p0 >= cur ? 'up' : 'down'}" selected>${p0 >= cur ? K.t('Yukarı keserse') : K.t('Aşağı keserse')}</option><option value="${p0 >= cur ? 'down' : 'up'}">${p0 >= cur ? K.t('Aşağı keserse') : K.t('Yukarı keserse')}</option><option value="cross">${K.t('Keserse (iki yön)')}</option></select></div>` +
-      `<div class="form-row"><label>${K.t('Fiyat')}</label><input class="inp" data-f="price" type="number" step="${Math.pow(10, -prec)}" value="${K.fmt(p0, prec)}"></div>` +
+      `<div class="form-row"><label>${K.t('Fiyat')}</label><input class="inp" data-f="price" type="number" step="${prec < 0 ? 1e8 : Math.pow(10, -prec)}" value="${K.fmtInput(p0, prec)}"></div>` +
       `<div class="form-row"><label>${K.t('Mesaj (isteğe bağlı)')}</label><input class="inp" data-f="msg" placeholder="${K.t('ör. Direnç kırıldı')}"></div>`);
     const create = () => {
       const pr = parseFloat($('[data-f=price]', body).value);
@@ -498,6 +504,7 @@
     } else html += ('<div class="det-note">' + K.t('Fiyat bekleniyor…') + '</div>');
     if (!live) html += ('<div class="det-note">' + K.t('Bu sembol için ücretsiz canlı veri kaynağı olmadığından fiyatlar, gerçek bir başlangıç fiyatından rastgele yürüyüş modeliyle üretilir. Yatırım kararında kullanmayın.') + '</div>');
     else if (sym.perp) html += ('<div class="det-note">' + K.t('Fiyat, Binance TradFi sürekli vadeli kontratından gelir. Borsa kapalıyken de işlem gördüğü için spot hisse/emtia fiyatından biraz sapabilir.') + '</div>');
+    else if (sym.src === 'mcap') html += '<div class="det-note">' + K.t('Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance\'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.') + '</div>';
     else if (sym.src === 'derived') html += '<div class="det-note">' + K.esc(sym.legs.join(sym.op === 'div' ? ' ÷ ' : ' × ')) + (sym.k && sym.k !== 1 ? K.t(' ÷ 31,1035 (ons → gram)') : '') + (K.t(' ile anlık hesaplanır.') + '</div>');
     $('#details').innerHTML = html;
   }
@@ -1235,7 +1242,7 @@
         '<div class="det-note" style="padding:0 14px 14px">' + K.t('Bu sanal bir hesaptır: gerçek para ya da gerçek emir yoktur. Fiyatlar uygulamadaki canlı veya simüle veriden alınır.') + '</div></div>';
       el.dataset.built = '1';
       $$('.tr-side', el).forEach((b) => { b.onclick = () => { ticket.side = b.dataset.side; renderPaper(); }; });
-      $$('.tr-types button', el).forEach((b) => { b.onclick = () => { ticket.type = b.dataset.type; if (ticket.type !== 'market' && curSym && !$('#trPrice').value) { const px = priceOf(curSym.s); if (px) $('#trPrice').value = K.fmt(px, precOf(curSym, px)); } renderPaper(); }; });
+      $$('.tr-types button', el).forEach((b) => { b.onclick = () => { ticket.type = b.dataset.type; if (ticket.type !== 'market' && curSym && !$('#trPrice').value) { const px = priceOf(curSym.s); if (px) $('#trPrice').value = K.fmtInput(px, precOf(curSym, px)); } renderPaper(); }; });
       $$('.tr-pcts button', el).forEach((b) => { b.onclick = () => { $('#trQty').value = ticketQtyFor(+b.dataset.pct); const t = $('#tradebox .tbx-qty'); if (t) t.value = $('#trQty').value; updateTicketEst(); }; });
       $('#trQty').oninput = () => { const t = $('#tradebox .tbx-qty'); if (t) t.value = $('#trQty').value; updateTicketEst(); };
       $('#trPrice').oninput = updateTicketEst;

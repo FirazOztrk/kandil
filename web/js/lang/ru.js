@@ -513,5 +513,14 @@ K.I18N.ru = {
  "Son": "Посл.",
  "Değ": "Изм.",
  "Değ%": "Изм.%",
- "24 saat": "24 ч"
+ "24 saat": "24 ч",
+ "Kripto Toplam Piyasa Değeri": "Общая капитализация криптовалют",
+ "Kripto Piyasa Değeri (BTC hariç)": "Капитализация криптовалют (без BTC)",
+ "Kripto Piyasa Değeri (BTC ve ETH hariç)": "Капитализация криптовалют (без BTC и ETH)",
+ "Bitcoin Dominansı (%)": "Доминирование биткоина (%)",
+ "Ethereum Dominansı (%)": "Доминирование эфириума (%)",
+ "Tether (USDT) Dominansı (%)": "Доминирование Tether (USDT) (%)",
+ "Hesaplanan: CoinGecko + Binance (yaklaşık)": "Расчётный: CoinGecko + Binance (приблизительно)",
+ "Kripto Piyasa": "Крипторынок",
+ "Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.": "Приблизительное значение: рассчитывается по общей капитализации и предложению из CoinGecko и ценам крупнейших монет на Binance. Стоимость стейблкоинов считается постоянной, поэтому на длинной истории возможны отклонения."
 };

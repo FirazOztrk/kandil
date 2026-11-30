@@ -58,11 +58,22 @@ window.K = window.K || {};
     const sig = String(Math.round(a * Math.pow(10, zeros + 4))).replace(/0+$/, '') || '0';
     return sign + '0.0' + String(zeros).split('').map((d) => SUB[+d]).join('') + sig;
   };
+  // Piyasa değeri gibi çok büyük değerler: hassasiyet < 0 ise 2.045T / 612.5B / 45.20M biçimi
+  K.fmtBig = function (v) {
+    if (v == null || !isFinite(v)) return '—';
+    const a = Math.abs(v);
+    if (a >= 1e12) return (v / 1e12).toFixed(3) + 'T';
+    if (a >= 1e9) return (v / 1e9).toFixed(a >= 1e11 ? 1 : 2) + 'B';
+    if (a >= 1e6) return (v / 1e6).toFixed(2) + 'M';
+    return v.toFixed(0);
+  };
   K.fmt = function (v, prec) {
     if (v == null || !isFinite(v)) return '—';
-    return v.toFixed(prec);
+    return prec < 0 || Math.abs(v) >= 1e9 ? K.fmtBig(v) : v.toFixed(prec);
   };
-  K.fmtSigned = (v, prec) => (!isFinite(v) ? '—' : (v > 0 ? '+' : '') + v.toFixed(prec));
+  K.fmtSigned = (v, prec) => (!isFinite(v) ? '—' : (v > 0 ? '+' : '') + (prec < 0 || Math.abs(v) >= 1e9 ? K.fmtBig(v) : v.toFixed(prec)));
+  // <input type="number"> için: büyük değerlerde kısaltma kullanma
+  K.fmtInput = (v, prec) => (prec < 0 ? String(Math.round(v)) : K.fmt(v, prec));
   K.fmtPct = (v) => (!isFinite(v) ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + '%');
   K.fmtVol = function (v) {
     if (v == null || !isFinite(v)) return '—';

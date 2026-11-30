@@ -512,5 +512,14 @@ K.I18N.es = {
  "Son": "Último",
  "Değ": "Var.",
  "Değ%": "Var.%",
- "24 saat": "24 h"
+ "24 saat": "24 h",
+ "Kripto Toplam Piyasa Değeri": "Capitalización total del mercado cripto",
+ "Kripto Piyasa Değeri (BTC hariç)": "Capitalización cripto (sin BTC)",
+ "Kripto Piyasa Değeri (BTC ve ETH hariç)": "Capitalización cripto (sin BTC ni ETH)",
+ "Bitcoin Dominansı (%)": "Dominancia de Bitcoin (%)",
+ "Ethereum Dominansı (%)": "Dominancia de Ethereum (%)",
+ "Tether (USDT) Dominansı (%)": "Dominancia de Tether (USDT) (%)",
+ "Hesaplanan: CoinGecko + Binance (yaklaşık)": "Calculado: CoinGecko + Binance (aproximado)",
+ "Kripto Piyasa": "Mercado cripto",
+ "Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.": "Valor aproximado: se calcula con la capitalización total y la oferta de CoinGecko y los precios de Binance de las mayores monedas. Las stablecoins se consideran constantes; en historiales largos puede haber desviaciones."
 };

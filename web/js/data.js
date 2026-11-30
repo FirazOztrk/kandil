@@ -108,6 +108,15 @@
   sim('GBPUSD', K.t('İngiliz Sterlini / ABD Doları'), 'FX', 'forex', 'USD', 1.31002, 0.006, 1.5e5, 5);
   sim('USDJPY', K.t('ABD Doları / Japon Yeni'), 'FX', 'forex', 'JPY', 159.471, 0.006, 1.5e5, 3);
 
+  // Kripto piyasa değeri endeksleri ve dominanslar (yaklaşık; CoinGecko + Binance'ten hesaplanır)
+  const mcs = (s, name, kind, cur, prec, base) => add({ s, name, kind, ex: K.t('HESAPLANAN'), type: 'endeks', src: 'mcap', cur, prec, base, dv: 0.03, bv: 1e11 });
+  mcs('TOTAL', K.t('Kripto Toplam Piyasa Değeri'), 'total', 'USD', -1, 2.0e12);
+  mcs('TOTAL2', K.t('Kripto Piyasa Değeri (BTC hariç)'), 'total2', 'USD', -1, 8.5e11);
+  mcs('TOTAL3', K.t('Kripto Piyasa Değeri (BTC ve ETH hariç)'), 'total3', 'USD', -1, 6.5e11);
+  mcs('BTC.D', K.t('Bitcoin Dominansı (%)'), 'btcd', '%', 2, 58);
+  mcs('ETH.D', K.t('Ethereum Dominansı (%)'), 'ethd', '%', 2, 10);
+  mcs('USDT.D', K.t('Tether (USDT) Dominansı (%)'), 'usdtd', '%', 2, 8.5);
+
   K.SYMBOLS = SYMBOLS;
   K.TYPES = [['kripto', K.t('Kripto')], ['bist', 'BIST'], ['abd', K.t('ABD Hisse')], ['endeks', K.t('Endeks')], ['forex', K.t('Döviz')], ['emtia', K.t('Emtia')]];
   const bySym = new Map(SYMBOLS.map((x) => [x.s, x]));
@@ -126,6 +135,7 @@
   };
   (K.store.get('extraSyms', []) || []).forEach((x) => { if (Array.isArray(x)) K.ensureCoin(x[0], x[1]); });
   K.sourceLabel = function (sym) {
+    if (sym.src === 'mcap') return K.t('Hesaplanan: CoinGecko + Binance (yaklaşık)');
     if (sym.src === 'derived') return K.t('Hesaplanan: ') + sym.legs.join(sym.op === 'div' ? ' ÷ ' : ' × ');
     if (sym.src === 'binance') return sym.m === 'fut' ? (sym.perp ? K.t('Binance TradFi vadeli (perp)') : K.t('Binance vadeli (perp)')) : 'Binance spot';
     return K.t('Simülasyon');
@@ -346,6 +356,7 @@
     if (!sym) return false;
     if (sym.src === 'binance') return !down[mOf(sym)];
     if (sym.src === 'derived') return sym.legs.every((l) => feed.isLive(K.findSymbol(l)));
+    if (sym.src === 'mcap') return !down.spot && !mcFailed;
     return false;
   };
   function setDown(m, v) { down[m] = v; feed.binanceDown = down.spot; status(); }
@@ -381,10 +392,182 @@
     return { bars, live: true };
   }
 
+
+  // ---------- Kripto piyasa değeri endeksleri: TOTAL, TOTAL2, TOTAL3, BTC.D, ETH.D, USDT.D ----------
+  // Yöntem (yaklaşık): CoinGecko'dan toplam piyasa değeri ve en büyük coinlerin dolaşımdaki arzı alınır.
+  // Binance'te işlem gören en büyük ~25 coinin fiyat geçmişi × arz = sepet. Sepet dışındaki coinlerin
+  // değeri altcoin sepetiyle orantılı hareket eder, stablecoin değeri sabit kabul edilir.
+  const CG = 'https://api.coingecko.com/api/v3/';
+  const STABLE = new Set(['usdt', 'usdc', 'usds', 'usde', 'dai', 'fdusd', 'pyusd', 'rlusd', 'usdg', 'usd1', 'usdy', 'usyc', 'tusd',
+    'usdd', 'usdtb', 'buidl', 'usd0', 'gusd', 'usdp', 'frax', 'susds', 'susde', 'bfusd', 'usdf', 'lusd', 'eurc', 'crvusd', 'gho', 'usdx', 'syrupusdc', 'ousg']);
+  const WRAPPED = new Set(['wbtc', 'weth', 'steth', 'wsteth', 'weeth', 'cbbtc', 'wbeth', 'reth', 'meth', 'lbtc', 'solvbtc', 'jitosol',
+    'bnsol', 'msol', 'ezeth', 'rseth', 'tbtc', 'figr_heloc', 'wbt', 'leo', 'bgb', 'okb', 'gt', 'cro', 'kcs', 'ht']);
+  let mcSnap = null, mcT = 0, mcPending = null, mcFailed = false;
+  async function getJSON(url, timeout) {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), timeout || 12000);
+    try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+    finally { clearTimeout(tm); }
+  }
+  function mcapBase() {
+    if (mcSnap && Date.now() - mcT < 15 * 60e3) return Promise.resolve(mcSnap);
+    if (mcPending) return mcPending;
+    mcPending = (async () => {
+      try {
+        const [g, mk] = await Promise.all([getJSON(CG + 'global'), getJSON(CG + 'coins/markets?vs_currency=usd&order=market_cap_desc&per_page=120&page=1')]);
+        const total = g && g.data && g.data.total_market_cap && +g.data.total_market_cap.usd;
+        if (!total || !Array.isArray(mk) || !mk.length) throw new Error('CoinGecko: unexpected data');
+        let uni = null;
+        try { uni = new Map((await feed.universe()).map((u) => [u.s, u.price])); } catch (e) { /* katalog */ }
+        let stable = 0, usdt = 0;
+        const comps = [];
+        for (const c of mk) {
+          const id = String(c.symbol || '').toLowerCase(), cap = +c.market_cap || 0, price = +c.current_price || 0;
+          if (STABLE.has(id)) { stable += cap; if (id === 'usdt') usdt = cap; continue; }
+          if (WRAPPED.has(id) || WRAPPED.has(c.id) || !(c.circulating_supply > 0) || !(price > 0) || comps.length >= 25) continue;
+          const api = id.toUpperCase() + 'USDT';
+          const bp = uni ? uni.get(api) : (K.findSymbol(api) ? price : null);
+          if (!bp || Math.abs(bp / price - 1) > 0.1) continue; // farklı coin / eşleşmeyen sembol
+          comps.push({ api, id, supply: +c.circulating_supply, cap, price });
+        }
+        const bi = comps.findIndex((c) => c.id === 'btc'), ei = comps.findIndex((c) => c.id === 'eth');
+        if (bi !== 0 || ei < 0) throw new Error('BTC/ETH missing');
+        const basket = comps.reduce((a, c) => a + c.cap, 0);
+        const r = Math.max(0, (total - stable - basket) / (basket - comps[0].cap));
+        mcSnap = { t: Date.now(), total, stable, usdt, r, ei, comps };
+        mcT = Date.now(); mcFailed = false;
+        K.store.set('mcapSnap', mcSnap);
+        return mcSnap;
+      } catch (e) {
+        console.warn('Market cap data unavailable (CoinGecko)', e);
+        const cached = K.store.get('mcapSnap', null);
+        if (cached && cached.comps && cached.comps.length) { mcSnap = cached; mcT = Date.now() - 10 * 60e3; return mcSnap; }
+        mcFailed = true;
+        throw e;
+      } finally { mcPending = null; }
+    })();
+    return mcPending;
+  }
+  const compSym = (c) => ({ s: c.api, api: c.api, m: 'spot', src: 'binance', type: 'kripto', cur: 'USDT', base: c.price, dv: 0.04, bv: 1e8 });
+  const flat = (p) => ({ o: p, h: p, l: p, c: p, v: 0 });
+  // row[i] = i. coinun barı; tüm endeks değerlerini hesaplar
+  function mcBar(snap, kind, t, row) {
+    const k1 = 1 + snap.r, S = snap.stable, U = snap.usdt, comps = snap.comps;
+    const F = {};
+    let vol = 0;
+    for (const f of ['o', 'h', 'l', 'c']) {
+      let A = 0;
+      for (let i = 1; i < comps.length; i++) A += comps[i].supply * row[i][f];
+      const B = comps[0].supply * row[0][f], E = comps[snap.ei].supply * row[snap.ei][f];
+      F[f] = { B, E, T: B + A * k1 + S, T2: A * k1 + S, T3: A * k1 + S - E };
+    }
+    for (let i = 0; i < comps.length; i++) vol += row[i].q != null ? row[i].q : (row[i].v || 0) * row[i].c;
+    const box = (o, c, h, l) => ({ t, o, h: Math.max(o, c, h), l: Math.min(o, c, l), c, v: vol });
+    if (kind === 'total' || kind === 'total2' || kind === 'total3') {
+      const key = kind === 'total' ? 'T' : kind === 'total2' ? 'T2' : 'T3';
+      return box(F.o[key], F.c[key], F.h[key], F.l[key]);
+    }
+    if (kind === 'usdtd') return box(100 * U / F.o.T, 100 * U / F.c.T, 100 * U / F.l.T, 100 * U / F.h.T);
+    const X = kind === 'btcd' ? 'B' : 'E';
+    const d = (x, rest) => 100 * x / (x + rest);
+    const rest = (f) => F[f].T - F[f][X];
+    const cand = [d(F.h[X], rest('c')), d(F.l[X], rest('c')), d(F.c[X], rest('h')), d(F.c[X], rest('l'))];
+    return box(d(F.o[X], rest('o')), d(F.c[X], rest('c')), Math.max(...cand), Math.min(...cand));
+  }
+  const mcHist = new Map();
+  function compHistory(c, tf, opt) {
+    const key = c.api + '|' + tf + '|' + (opt.endTime || '') + '|' + (opt.count || 1000);
+    const hit = mcHist.get(key);
+    if (hit && Date.now() - hit.t < 30e3) return hit.p;
+    const p = feed.history(compSym(c), tf, opt).then((r) => (r.live ? r.bars : []), () => []);
+    mcHist.set(key, { t: Date.now(), p });
+    if (mcHist.size > 300) mcHist.delete(mcHist.keys().next().value);
+    return p;
+  }
+  async function mcapHistory(sym, tf, opt) {
+    const snap = await mcapBase();
+    const lists = await Promise.all(snap.comps.map((c) => compHistory(c, tf, opt)));
+    const base = lists[0];
+    if (!base.length) return null;
+    const maps = lists.map((arr) => new Map(arr.map((b) => [b.t, b])));
+    const last = lists.map((arr, i) => (arr.length ? flat(arr[0].o) : flat(snap.comps[i].price)));
+    const bars = [];
+    for (const b0 of base) {
+      const row = lists.map((_, i) => {
+        const b = maps[i].get(b0.t);
+        if (b) { last[i] = flat(b.c); return b; }
+        return last[i];
+      });
+      bars.push(mcBar(snap, sym.kind, b0.t, row));
+    }
+    return { bars, live: true };
+  }
+  function mcapBars(sym, tf, cb) {
+    let alive = true, timer = null, cur = null;
+    const uns = [], lastB = [];
+    mcapBase().then((snap) => {
+      if (!alive) return;
+      const emit = () => {
+        timer = null;
+        const b0 = lastB[0];
+        if (!b0 || !alive) return;
+        const row = snap.comps.map((c, i) => { const b = lastB[i]; return !b ? flat(c.price) : b.t === b0.t ? b : flat(b.c); });
+        const x = mcBar(snap, sym.kind, b0.t, row);
+        if (!cur || cur.t !== x.t) cur = x;
+        else cur = { t: x.t, o: cur.o, h: Math.max(cur.h, x.h), l: Math.min(cur.l, x.l), c: x.c, v: x.v };
+        cb(Object.assign({}, cur));
+      };
+      snap.comps.forEach((c, i) => uns.push(feed.subscribeBars(compSym(c), tf, (b) => { lastB[i] = b; if (!timer) timer = setTimeout(emit, 400); })));
+    }).catch(() => {});
+    return () => { alive = false; clearTimeout(timer); uns.forEach((u) => u()); };
+  }
+  // Ticker: tüm endeksler tek bir abonelik grubunu paylaşır
+  const mcTick = { subs: new Set(), uns: null, last: [], timer: null, out: null, gen: 0 };
+  function mcapTicker(sym, cb) {
+    const sub = { kind: sym.kind, cb };
+    mcTick.subs.add(sub);
+    if (!mcTick.uns) {
+      mcTick.uns = [];
+      const gen = ++mcTick.gen;
+      mcapBase().then((snap) => {
+        if (gen !== mcTick.gen) return;
+        const emit = () => {
+          mcTick.timer = null;
+          const row = snap.comps.map((c, i) => {
+            const d = mcTick.last[i];
+            return d ? { o: d.open, h: d.high, l: d.low, c: d.price, q: d.vol } : Object.assign(flat(c.price), { q: 0 });
+          });
+          const out = {};
+          ['total', 'total2', 'total3', 'btcd', 'ethd', 'usdtd'].forEach((k) => {
+            const b = mcBar(snap, k, 0, row);
+            out[k] = { price: b.c, open: b.o, chg: b.c - b.o, chgPct: b.o ? ((b.c - b.o) / b.o) * 100 : 0, high: b.h, low: b.l, vol: b.v };
+          });
+          mcTick.out = out;
+          mcTick.subs.forEach((s) => s.cb(out[s.kind]));
+        };
+        snap.comps.forEach((c, i) => mcTick.uns.push(feed.subscribeTicker(compSym(c), (d) => {
+          mcTick.last[i] = d;
+          if (!mcTick.timer) mcTick.timer = setTimeout(emit, 600);
+        })));
+      }).catch(() => {});
+    } else if (mcTick.out) setTimeout(() => { if (mcTick.subs.has(sub)) cb(mcTick.out[sub.kind]); }, 0);
+    return () => {
+      mcTick.subs.delete(sub);
+      if (!mcTick.subs.size && mcTick.uns) {
+        mcTick.uns.forEach((u) => u()); clearTimeout(mcTick.timer);
+        Object.assign(mcTick, { uns: null, last: [], timer: null, out: null, gen: mcTick.gen + 1 });
+      }
+    };
+  }
+  feed.mcapInfo = () => mcSnap;
+
   feed.history = async function (sym, tf, opt) {
     opt = opt || {};
     const count = opt.count || 1000;
-    if (sym.src === 'derived' && feed.isLive(sym)) {
+    if (sym.src === 'mcap' && feed.isLive(sym)) {
+      try { const r = await mcapHistory(sym, tf, opt); if (r) return r; } catch (e) { console.warn(e); }
+      if (opt.endTime != null) return { bars: [], live: true };
+    } else if (sym.src === 'derived' && feed.isLive(sym)) {
       try { const r = await derivedHistory(sym, tf, opt); if (r) return r; } catch (e) { console.warn(e); }
       if (opt.endTime != null) return { bars: [], live: true };
     } else if (sym.src === 'binance' && feed.isLive(sym)) {
@@ -423,6 +606,7 @@
 
   feed.subscribeBars = function (sym, tf, cb) {
     if (!feed.isLive(sym)) return simm.subBars(sym, tf, cb);
+    if (sym.src === 'mcap') return mcapBars(sym, tf, cb);
     if (sym.src === 'derived') {
       const [A, B] = legsOf(sym);
       let la = null, lb = null, cur = null;
@@ -463,6 +647,7 @@
 
   feed.subscribeTicker = function (sym, cb) {
     if (!feed.isLive(sym)) return simm.subTicker(sym, cb);
+    if (sym.src === 'mcap') return mcapTicker(sym, cb);
     if (sym.src === 'derived') {
       const [A, B] = legsOf(sym);
       let ta = null, tb = null;
@@ -511,6 +696,7 @@
       'AAVE', 'XLM', 'HBAR', 'ICP', 'ETC', 'APT', 'FIL', 'ATOM', 'ARB', 'OP', 'INJ', 'RENDER', 'FET', 'TAO', 'HYPE', 'ENA', 'ONDO',
       'TIA', 'SEI', 'POL', 'PEPE', 'SHIB', 'BONK', 'WIF',
     ].map((b) => b + 'USDT') },
+    { id: 'piyasa', name: K.t('Kripto Piyasa'), symbols: ['TOTAL', 'TOTAL2', 'TOTAL3', 'BTC.D', 'ETH.D', 'USDT.D', 'BTCUSDT', 'ETHUSDT'] },
     { id: 'tr', name: K.t('Borsa TR'), symbols: ['XU100', 'XU100USD', 'XU030D1', 'THYAO', 'ASELS', 'GARAN', 'AKBNK', 'BIMAS', 'KCHOL', 'SISE', 'EREGL', 'TUPRS', 'PGSUS', 'TTKOM', 'TAVHL'] },
     { id: 'global', name: K.t('Borsa Global'), symbols: ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'AMD', 'NFLX', 'PLTR', 'COIN', 'SPY', 'QQQ', 'SPX', 'NDX', 'DJI', 'NIKKEI', 'VIX', 'DXY', 'US10'] },
     { id: 'altin', name: K.t('Altın'), symbols: ['XAUUSD', 'GRAMALTIN', 'PAXGUSDT', 'XAUTUSDT', 'GOLDSILVER'] },

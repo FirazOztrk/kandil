@@ -514,5 +514,14 @@ K.I18N.zh = {
  "Son": "最新",
  "Değ": "涨跌",
  "Değ%": "涨跌%",
- "24 saat": "24小时"
+ "24 saat": "24小时",
+ "Kripto Toplam Piyasa Değeri": "加密货币总市值",
+ "Kripto Piyasa Değeri (BTC hariç)": "加密货币市值（不含 BTC）",
+ "Kripto Piyasa Değeri (BTC ve ETH hariç)": "加密货币市值（不含 BTC 和 ETH）",
+ "Bitcoin Dominansı (%)": "比特币市值占比 (%)",
+ "Ethereum Dominansı (%)": "以太坊市值占比 (%)",
+ "Tether (USDT) Dominansı (%)": "泰达币 (USDT) 市值占比 (%)",
+ "Hesaplanan: CoinGecko + Binance (yaklaşık)": "计算：CoinGecko + 币安（近似值）",
+ "Kripto Piyasa": "加密市场",
+ "Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.": "近似值：根据 CoinGecko 的总市值与流通量数据，以及币安上最大几种币的价格计算。稳定币市值视为不变，长期历史可能存在偏差。"
 };

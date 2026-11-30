@@ -511,5 +511,14 @@ K.I18N.en = {
  "Son": "Last",
  "Değ": "Chg",
  "Değ%": "Chg%",
- "24 saat": "24h"
+ "24 saat": "24h",
+ "Kripto Toplam Piyasa Değeri": "Crypto Total Market Cap",
+ "Kripto Piyasa Değeri (BTC hariç)": "Crypto Market Cap (excluding BTC)",
+ "Kripto Piyasa Değeri (BTC ve ETH hariç)": "Crypto Market Cap (excluding BTC and ETH)",
+ "Bitcoin Dominansı (%)": "Bitcoin Dominance (%)",
+ "Ethereum Dominansı (%)": "Ethereum Dominance (%)",
+ "Tether (USDT) Dominansı (%)": "Tether (USDT) Dominance (%)",
+ "Hesaplanan: CoinGecko + Binance (yaklaşık)": "Derived: CoinGecko + Binance (approximate)",
+ "Kripto Piyasa": "Crypto Market",
+ "Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.": "Approximate value: calculated from CoinGecko's total market cap and supply data plus Binance prices of the largest coins. Stablecoin values are held constant, so long histories may drift."
 };

@@ -21,6 +21,7 @@
 ## Özellikler
 
 - **Canlı grafikler.** Kripto fiyatları doğrudan Binance'ten (spot ve vadeli) akar. ABD hisseleri, altın, gümüş, platin ve petrol Binance TradFi sürekli vadeli kontratlarından gelir. Gram altın ve gram gümüş (TL) canlı hesaplanır.
+- **Kripto piyasa grafikleri:** toplam piyasa değeri (TOTAL, TOTAL2, TOTAL3) ve dominanslar (BTC.D, ETH.D, USDT.D), canlı hesaplanır.
 - **16 zaman dilimi**, 1 saniyeden 1 aya kadar. Sık kullandıklarınızı yıldızlayıp üst çubuğa ekleyebilirsiniz.
 - **6 grafik tipi:** mum, içi boş mum, Heikin Ashi, çubuk, çizgi ve alan. Logaritmik, yüzde ve ters fiyat ölçeği de var.
 - **29 gösterge:**
@@ -78,6 +79,7 @@ Tüm klavye kısayolları üst çubuktaki `?` düğmesinde.
 | Kripto (tüm Binance USDT/TRY pariteleri) | Binance herkese açık piyasa verisi (REST + WebSocket) | ✅ |
 | ABD hisseleri, altın, gümüş, platin, paladyum, petrol, bakır | Binance TradFi sürekli vadeli kontratları | ✅ (borsa fiyatından biraz sapabilir) |
 | Gram altın / gram gümüş (TL), EUR/TRY | Yukarıdaki canlı kaynaklardan hesaplanır | ✅ |
+| TOTAL, TOTAL2, TOTAL3, BTC.D, ETH.D, USDT.D | Yaklaşık: CoinGecko piyasa değeri ve arz verisi + en büyük ~25 coinin Binance fiyatları | ✅ (yaklaşık) |
 | Borsa İstanbul hisseleri, dünya endeksleri, bazı dövizler | **Simülasyon.** Ücretsiz canlı kaynak olmadığı için gerçek bir fiyattan başlayan rastgele yürüyüş | ❌ "SİMÜLE" olarak işaretli |
 
 Kandil yalnızca herkese açık piyasa verisini okur. Giriş istemez, API anahtarı sormaz ve gerçek emir veremez.

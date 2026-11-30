@@ -21,6 +21,7 @@
 ## Features
 
 - **Live charts.** Crypto prices stream directly from Binance (spot and futures). US stocks, gold, silver, platinum and oil come from Binance TradFi perpetual contracts. Gram gold and gram silver in TRY are calculated live.
+- **Crypto market charts:** total market cap (TOTAL, TOTAL2, TOTAL3) and dominance (BTC.D, ETH.D, USDT.D), calculated live.
 - **16 timeframes** from 1 second to 1 month. Star your favourites to keep them on the top bar.
 - **6 chart types:** candles, hollow candles, Heikin Ashi, bars, line and area. Log, percent and inverted price scales are available.
 - **29 indicators:**
@@ -78,6 +79,7 @@ Press `?` on the top bar for all keyboard shortcuts.
 | Crypto (all Binance USDT/TRY pairs) | Binance public market data (REST + WebSocket) | ✅ |
 | US stocks, gold, silver, platinum, palladium, oil, copper | Binance TradFi perpetual futures | ✅ (may differ slightly from the exchange price) |
 | Gram gold / gram silver (TRY), EUR/TRY | Calculated from the live sources above | ✅ |
+| TOTAL, TOTAL2, TOTAL3, BTC.D, ETH.D, USDT.D | Approximate: CoinGecko market cap and supply data plus Binance prices of the ~25 largest coins | ✅ (approximate) |
 | Borsa Istanbul stocks, global indices, some FX | **Simulated.** A random walk starting from a real price, because no free live source exists | ❌ marked "SIMULATED" |
 
 Kandil only reads public market data. It has no login, never asks for API keys and cannot place real orders.
