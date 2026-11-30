@@ -80,7 +80,7 @@ Press `?` on the top bar for all keyboard shortcuts.
 | Market | Source | Live? |
 |---|---|---|
 | Crypto (all Binance USDT/TRY pairs) | Binance public market data (REST + WebSocket) | ✅ |
-| US stocks, gold, silver, platinum, palladium, oil, copper | Binance TradFi perpetual futures | ✅ (may differ slightly from the exchange price) |
+| US and Asian stocks, gold, silver, platinum, palladium, oil, copper | Binance TradFi perpetual futures | ✅ (may differ slightly from the exchange price) |
 | History before those contracts were listed (2025–2026) | Yahoo Finance daily/hourly data, joined by ratio, **desktop and Android apps only** | ✅ (decades of daily history) |
 | Gram gold / gram silver (TRY), EUR/TRY | Calculated from the live sources above | ✅ |
 | TOTAL, TOTAL2, TOTAL3, BTC.D, ETH.D, USDT.D | Approximate: CoinGecko market cap and supply data plus Binance prices of the ~25 largest coins | ✅ (approximate) |

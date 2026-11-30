@@ -170,8 +170,12 @@
   // Yahoo Finance karşılıkları: yalnızca masaüstü/Android uygulamasında kullanılır (tarayıcı CORS engeli)
   const YF = { XAUUSD: 'GC=F', XAGUSD: 'SI=F', XPTUSD: 'PL=F', XPDUSD: 'PA=F', USOIL: 'CL=F', BRENT: 'BZ=F', COPPER: 'HG=F', NATGAS: 'NG=F',
     XU100: 'XU100.IS', SPX: '^GSPC', NDX: '^NDX', DJI: '^DJI', NIKKEI: '^N225', VIX: '^VIX', DXY: 'DX-Y.NYB', GBPUSD: 'GBPUSD=X', USDJPY: 'JPY=X' };
+  // Asya hisseleri: Yahoo fiyatı yerel para birimindedir (KRW/HKD); yfx kuruyla USD'ye çevrilir
+  const YFA = { SAMSUNG: ['005930.KS', 'KRW=X'], SKHYNIX: ['000660.KS', 'KRW=X'], HYUNDAI: ['005380.KS', 'KRW=X'], KODEX200: ['069500.KS', 'KRW=X'],
+    TENCENT: ['0700.HK', 'HKD=X'], XIAOMI: ['1810.HK', 'HKD=X'], BYD: ['1211.HK', 'HKD=X'] };
   SYMBOLS.forEach((o) => {
     if (YF[o.s]) o.yf = YF[o.s];
+    else if (YFA[o.s]) { o.yf = YFA[o.s][0]; o.yfx = YFA[o.s][1]; }
     else if (o.type === 'bist' && o.src === 'sim') o.yf = o.s + '.IS';
   });
 
@@ -679,7 +683,18 @@
   async function yahooBars(sym, tf, recent) {
     const plan = yfPlan(tf, recent);
     if (!plan) return [];
-    const { bars } = await yahooRaw(sym.yf, plan[0], plan[1]);
+    let { bars } = await yahooRaw(sym.yf, plan[0], plan[1]);
+    // Yerel para birimindeki fiyatı (KRW/HKD) o anki kurla USD'ye çevir; kur verisinden önceki barlar atılır
+    if (sym.yfx) {
+      const fx = (await yahooRaw(sym.yfx, plan[0], plan[1])).bars, conv = [];
+      let j = -1;
+      for (const b of bars) {
+        while (j + 1 < fx.length && fx[j + 1].t <= b.t) j++;
+        const r = j >= 0 ? fx[j].c : 0;
+        if (r > 0) conv.push({ t: b.t, o: b.o / r, h: b.h / r, l: b.l / r, c: b.c / r, v: b.v });
+      }
+      bars = conv;
+    }
     const out = aggregate(bars, tf);
     return out.length > 10000 ? out.slice(-10000) : out;
   }
