@@ -787,8 +787,24 @@
     m.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 8)) + 'px';
   }
   function hideCtx() { $('#ctxMenu').classList.add('hidden'); }
-  function toggleMenu(menu) { const open = menu.classList.contains('hidden'); closeMenus(); if (open) menu.classList.remove('hidden'); }
+  // Açılır menüler sabit (fixed) konumda açılır: üst çubuk / panel taşmayı kırptığı için menü grafiğin arkasında kalmasın.
+  function toggleMenu(menu) {
+    const open = menu.classList.contains('hidden');
+    closeMenus();
+    if (!open) return;
+    menu.classList.remove('hidden');
+    const a = (menu.parentElement || menu).getBoundingClientRect();
+    const w = menu.offsetWidth;
+    let left = menu.classList.contains('right') ? a.right - w : a.left;
+    left = Math.max(4, Math.min(left, innerWidth - w - 4));
+    Object.assign(menu.style, {
+      position: 'fixed', top: Math.round(a.bottom + 4) + 'px', left: Math.round(left) + 'px', right: 'auto',
+      maxHeight: Math.max(160, innerHeight - a.bottom - 12) + 'px', overflowY: 'auto',
+    });
+  }
   function closeMenus() { $$('.dd-menu').forEach((m) => m.classList.add('hidden')); }
+  window.addEventListener('resize', closeMenus);
+  $('#topbar').addEventListener('scroll', closeMenus, { passive: true });
   document.addEventListener('pointerdown', (e) => {
     if (!e.target.closest('.dd')) closeMenus();
     if (!e.target.closest('#ctxMenu')) hideCtx();

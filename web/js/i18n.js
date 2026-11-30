@@ -16,7 +16,7 @@ window.K = window.K || {};
   K.locale = K.LOCALES[K.lang];
   document.documentElement.lang = K.lang;
   // Sözlüğü senkron yükle: sonraki betikler (göstergeler, katalog) yüklenirken çeviriler hazır olmalı.
-  if (K.lang !== 'tr') document.write('<script src="js/lang/' + K.lang + '.js?v=5"><\/script>');
+  if (K.lang !== 'tr') document.write('<script src="js/lang/' + K.lang + '.js?v=6"><\/script>');
 
   K.t = function (s) {
     const d = K.I18N[K.lang];

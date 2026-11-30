@@ -59,7 +59,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .tf-btn.active { color: var(--accent); background: var(--accent-weak); }
 .dd { position: relative; }
 .dd-menu {
-  position: absolute; top: 38px; left: 0; z-index: 50; min-width: 190px; padding: 6px;
+  position: absolute; top: 38px; left: 0; z-index: 90; min-width: 190px; padding: 6px;
   background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
 }
 .dd-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; border-radius: 5px; background: none; cursor: pointer; text-align: left; color: var(--text); }
