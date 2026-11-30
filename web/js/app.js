@@ -68,6 +68,20 @@
   let lists = K.store.get('lists', null);
   if (!Array.isArray(lists) || !lists.length) lists = defaultLists();
   lists.forEach((l) => { l.symbols = cleanSyms(l.symbols); });
+  if (!K.store.get('mig.v102', false)) {
+    const defs = defaultLists();
+    ['piyasa', 'altin', 'global', 'doviz'].forEach((id) => {
+      const mine = lists.find((l) => l.id === id), def = defs.find((l) => l.id === id);
+      if (mine && def) def.symbols.forEach((s) => { if (!mine.symbols.includes(s)) mine.symbols.push(s); });
+    });
+    ['oranlar', 'asya'].forEach((id) => {
+      if (lists.some((l) => l.id === id)) return;
+      const def = defs.find((l) => l.id === id), at = lists.findIndex((l) => l.id === 'gumus');
+      if (def) lists.splice(at >= 0 ? at + 1 : lists.length, 0, def);
+    });
+    K.store.set('mig.v102', true);
+    K.store.set('lists', lists);
+  }
   if (!K.store.get('mig.piyasa', false)) {
     const pl = defaultLists().find((l) => l.id === 'piyasa');
     if (pl && !lists.some((l) => l.id === 'piyasa')) lists.splice(1, 0, pl);
@@ -117,7 +131,10 @@
   async function load(s, tf, opts) {
     opts = opts || {};
     const sym = K.findSymbol(s) || K.findSymbol('BTCUSDT');
-    if (!tfOk(sym, tf)) { toast(K.TF[tf].name + K.t(' bu sembolde yok'), K.t('Saniyelik veri yalnızca Binance spot sembollerinde var; 1 dakikaya geçildi.'), '', 3500); tf = '1m'; }
+    if (!tfOk(sym, tf)) {
+      if (sym.dailyOnly) { toast(K.TF[tf].name + K.t(' bu sembolde yok'), K.t('Bu gösterge yalnızca günlük veriye sahip; 1 güne geçildi.'), '', 3500); tf = '1d'; }
+      else { toast(K.TF[tf].name + K.t(' bu sembolde yok'), K.t('Saniyelik veri yalnızca Binance spot sembollerinde var; 1 dakikaya geçildi.'), '', 3500); tf = '1m'; }
+    }
     const changed = !curSym || curSym.s !== sym.s;
     curSym = sym; state.symbol = sym.s; state.tf = tf; saveState();
     const seq = ++loadSeq;
@@ -505,7 +522,8 @@
     if (!live) html += ('<div class="det-note">' + K.t('Bu sembol için ücretsiz canlı veri kaynağı olmadığından fiyatlar, gerçek bir başlangıç fiyatından rastgele yürüyüş modeliyle üretilir. Yatırım kararında kullanmayın.') + '</div>');
     else if (sym.perp) html += ('<div class="det-note">' + K.t('Fiyat, Binance TradFi sürekli vadeli kontratından gelir. Borsa kapalıyken de işlem gördüğü için spot hisse/emtia fiyatından biraz sapabilir.') + '</div>');
     else if (sym.src === 'mcap') html += '<div class="det-note">' + K.t('Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance\'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.') + '</div>';
-    else if (sym.src === 'derived') html += '<div class="det-note">' + K.esc(sym.legs.join(sym.op === 'div' ? ' ÷ ' : ' × ')) + (sym.k && sym.k !== 1 ? K.t(' ÷ 31,1035 (ons → gram)') : '') + (K.t(' ile anlık hesaplanır.') + '</div>');
+    else if (sym.src === 'derived') html += '<div class="det-note">' + (sym.note ? K.esc(sym.note) : K.esc(sym.legs.join(sym.op === 'div' ? ' ÷ ' : ' × ')) + (sym.gram ? K.t(' ÷ 31,1035 (ons → gram)') : sym.k && sym.k !== 1 ? ' × ' + sym.k : '') + K.t(' ile anlık hesaplanır.')) + '</div>';
+    else if (sym.src === 'fng') { const fi = K.feed.fngInfo(); html += '<div class="det-note">' + (fi ? '<b>' + K.esc(({ 'Extreme Fear': K.t('Aşırı korku'), Fear: K.t('Korku'), Neutral: K.t('Nötr'), Greed: K.t('Açgözlülük'), 'Extreme Greed': K.t('Aşırı açgözlülük') })[fi.cls] || fi.cls || '') + '</b> · ' : '') + K.t('Kaynak: alternative.me Crypto Fear & Greed Index. 0–24 aşırı korku, 25–44 korku, 45–55 nötr, 56–75 açgözlülük, 76–100 aşırı açgözlülük. Günde bir kez güncellenir.') + '</div>'; }
     $('#details').innerHTML = html;
   }
 
@@ -818,7 +836,7 @@
   });
 
   // ---------- üst çubuk ----------
-  const tfOk = (sym, tf) => !(K.TF[tf].spotOnly && sym && (sym.src === 'derived' || (sym.src === 'binance' && sym.m === 'fut')));
+  const tfOk = (sym, tf) => !(K.TF[tf].spotOnly && sym && (sym.src === 'derived' || sym.src === 'mcap' || (sym.src === 'binance' && sym.m === 'fut'))) && !(sym && sym.dailyOnly && K.isIntraday(tf));
   function setTF(tf) { if (curSym) load(curSym.s, tf); }
   function buildTF() {
     const g = $('#tfGroup');
@@ -1101,7 +1119,15 @@
   const tradeSubs = {};
   let paperTimer = null;
   const savePaper = () => K.store.set('paper', paper);
-  const fxOf = (sym) => (sym && sym.cur === 'TRY' ? lastPrice.USDTTRY || 50.7 : sym && sym.cur === 'JPY' ? lastPrice.USDJPY || 159 : 1);
+  // İşlem değerini USD'ye çevirmek için kur sembolü (fiyat = 1 USD kaç birim)
+  const FX_SYM = { TRY: 'USDTTRY', JPY: 'USDJPY', BRL: 'USDBRL', MXN: 'USDMXN', ZAR: 'USDZAR', ARS: 'USDARS', COP: 'USDCOP' };
+  const fxOf = (sym) => {
+    if (!sym) return 1;
+    if (sym.cur === 'BTC') return 1 / (lastPrice.BTCUSDT || 60000);
+    if (sym.cur === 'ETH') return 1 / (lastPrice.ETHUSDT || 1700);
+    const fs = FX_SYM[sym.cur];
+    return fs ? lastPrice[fs] || (K.findSymbol(fs) || {}).base || 1 : 1;
+  };
   const money = (v) => (v < 0 ? '-' : '') + '$' + Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const fmtQty = (q) => (Math.abs(q) >= 100000 ? K.fmtVol(q) : String(+(+q).toPrecision(6)));
   const priceOf = (s) => (lastPrice[s] != null ? lastPrice[s] : curSym && curSym.s === s && chart.bars.length ? (chart.full || chart.bars)[(chart.full || chart.bars).length - 1].c : null);
@@ -1115,7 +1141,10 @@
   }
   function syncTradeSubs() {
     const need = new Set(Object.keys(paper.pos).concat(paper.orders.map((o) => o.sym)));
-    if (need.size) need.add('USDTTRY');
+    if (need.size) {
+      [...need].forEach((s) => { const sym = K.findSymbol(s); const fs = sym && (FX_SYM[sym.cur] || (sym.cur === 'BTC' ? 'BTCUSDT' : sym.cur === 'ETH' ? 'ETHUSDT' : null)); if (fs) need.add(fs); });
+      need.add('USDTTRY');
+    }
     for (const s of Object.keys(tradeSubs)) if (!need.has(s)) { tradeSubs[s](); delete tradeSubs[s]; }
     for (const s of need) {
       const sym = K.findSymbol(s);

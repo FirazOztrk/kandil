@@ -21,7 +21,10 @@
 ## Özellikler
 
 - **Canlı grafikler.** Kripto fiyatları doğrudan Binance'ten (spot ve vadeli) akar. ABD hisseleri, altın, gümüş, platin ve petrol Binance TradFi sürekli vadeli kontratlarından gelir. Gram altın ve gram gümüş (TL) canlı hesaplanır.
-- **Kripto piyasa grafikleri:** toplam piyasa değeri (TOTAL, TOTAL2, TOTAL3) ve dominanslar (BTC.D, ETH.D, USDT.D), canlı hesaplanır.
+- **Kripto piyasa grafikleri:** TOTAL, TOTAL2, TOTAL3, OTHERS, dominanslar (BTC.D, ETH.D, USDT.D, USDC.D, STABLE.C.D, OTHERS.D, BNB.D, SOL.D, XRP.D), Kripto Korku ve Açgözlülük Endeksi ([alternative.me](https://alternative.me/crypto/fear-and-greed-index/)) ve ETH/BTC gibi pariteler.
+- **Daha fazla canlı piyasa:** 100'ü aşkın ABD hissesi ve ETF (IWM, SMH, IBIT, GDX…), Asya hisseleri (Samsung, SK Hynix, Tencent, Xiaomi, BYD), doğal gaz ve gelişen piyasa kurları (BRL, MXN, ZAR, ARS).
+- **Popüler oranlar:** altın/gümüş, altın/petrol, bakır/altın, altın/platin, BTC/altın, S&P 500/altın, QQQ/SPY ve IWM/SPY.
+- **Türk altınları:** gram, çeyrek, yarım, tam ve Cumhuriyet altını, 22/18/14 ayar ve ons altın TL (teorik has değer).
 - **16 zaman dilimi**, 1 saniyeden 1 aya kadar. Sık kullandıklarınızı yıldızlayıp üst çubuğa ekleyebilirsiniz.
 - **6 grafik tipi:** mum, içi boş mum, Heikin Ashi, çubuk, çizgi ve alan. Logaritmik, yüzde ve ters fiyat ölçeği de var.
 - **29 gösterge:**

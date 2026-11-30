@@ -79,12 +79,53 @@
   fut('USOIL', K.t('WTI Ham Petrol'), 'CLUSDT', K.t('EMTIA'), 'emtia', 83.34, { dv: 0.022, prec: 2 });
   fut('BRENT', K.t('Brent Petrol'), 'BZUSDT', K.t('EMTIA'), 'emtia', 90.71, { dv: 0.02, prec: 2 });
   fut('COPPER', K.t('Bakır'), 'COPPERUSDT', K.t('EMTIA'), 'emtia', 5.633, { dv: 0.015, prec: 4 });
+
+  // Daha fazla ABD hissesi, ETF ve Asya hissesi — Binance TradFi perpetual (canlı)
+  [
+    'JPM|JPMorgan Chase|325.12', 'V|Visa Inc.|429.79', 'BRKB|Berkshire Hathaway (B)|582.3', 'WMT|Walmart|132.9', 'COST|Costco|1094.98', 'KO|Coca-Cola|97.22', 'MCD|McDonald’s|281.71', 'NKE|Nike|37.36', 'DIS|Walt Disney|127.57', 'BAC|Bank of America|49.41', 'GS|Goldman Sachs|821.49', 'XOM|Exxon Mobil|161.26', 'OXY|Occidental Petroleum|54.61', 'CAT|Caterpillar|574.7', 'LLY|Eli Lilly|1395.09', 'NVO|Novo Nordisk|40.99', 'UNH|UnitedHealth Group|351.83', 'JNJ|Johnson & Johnson|274.67', 'PFE|Pfizer|28.49', 'MRK|Merck & Co.|141.42', 'ABBV|AbbVie|291.6', 'INTC|Intel|58.85', 'MU|Micron Technology|680.3', 'AVGO|Broadcom|319.32', 'TSM|TSMC|367.42', 'QCOM|Qualcomm|182.21', 'ARM|Arm Holdings|176.81', 'ASML|ASML Holding|1344', 'AMAT|Applied Materials|330.23', 'ORCL|Oracle|109.64', 'CRM|Salesforce|199.56', 'ADBE|Adobe|235.5', 'NOW|ServiceNow|94.1', 'IBM|IBM|249.18', 'CSCO|Cisco Systems|97.84', 'DELL|Dell Technologies|326.5', 'SMCI|Super Micro Computer|24.4', 'SNOW|Snowflake|282.48', 'PANW|Palo Alto Networks|376.99', 'CRWD|CrowdStrike|221.91', 'NET|Cloudflare|307.38', 'SHOP|Shopify|141.75', 'UBER|Uber Technologies|67.25', 'PYPL|PayPal|59.23', 'SOFI|SoFi Technologies|13.66', 'HOOD|Robinhood Markets|69.06', 'RDDT|Reddit|95.74', 'RIVN|Rivian Automotive|12.36', 'NIO|NIO Inc.|2.856', 'BABA|Alibaba Group|91', 'PDD|PDD Holdings|88.89', 'SONY|Sony Group|28.24', 'MELI|MercadoLibre|1545.43', 'GME|GameStop|26.43', 'MARA|MARA Holdings|5.704', 'RKLB|Rocket Lab|52.12', 'IONQ|IonQ|25.78', 'OKLO|Oklo|21.46', 'CRCL|Circle Internet Group|50.06', 'APP|AppLovin|404.9', 'CEG|Constellation Energy|241.45',
+  ].forEach((r) => { const [s, n, p] = r.split('|'); fut(s, n, s + 'USDT', 'US', 'abd', +p, { dv: 0.025 }); });
+  [
+    'IWM|iShares Russell 2000 ETF|275.88', 'SMH|VanEck Semiconductor ETF|450.01', 'XLE|Energy Select Sector SPDR ETF|62.15', 'GDX|VanEck Gold Miners ETF|79.8', 'IBIT|iShares Bitcoin Trust ETF|33.78', 'UVXY|ProShares Ultra VIX Short-Term Futures ETF|22.22', 'TQQQ|ProShares UltraPro QQQ (3x)|50.54', 'SQQQ|ProShares UltraPro Short QQQ (-3x)|44.23', 'TMF|Direxion 20+ Year Treasury Bull 3x|29.38', 'EWJ|iShares MSCI Japan ETF|90.5', 'EWZ|iShares MSCI Brazil ETF|33.22', 'EWY|iShares MSCI South Korea ETF|144.06', 'EWT|iShares MSCI Taiwan ETF|91.03', 'URNM|Sprott Uranium Miners ETF|37.62', 'XBI|SPDR S&P Biotech ETF|159.17',
+  ].forEach((r) => { const [s, n, p] = r.split('|'); fut(s, n, s + 'USDT', 'ETF', 'abd', +p, { dv: 0.02 }); });
+  [
+    'SAMSUNG|Samsung Electronics|143.54|KRX', 'SKHYNIX|SK Hynix|924.19|KRX', 'HYUNDAI|Hyundai Motor|211.69|KRX', 'KODEX200|KODEX 200 (KOSPI 200 ETF)|61.49|KRX', 'TENCENT|Tencent Holdings|45.93|HKEX', 'XIAOMI|Xiaomi|3.403|HKEX', 'BYD|BYD Company|7.608|HKEX',
+  ].forEach((r) => { const [s, n, p, ex] = r.split('|'); fut(s, n, s + 'USDT', ex, 'asya', +p, { dv: 0.025 }); });
+  fut('NATGAS', K.t('Doğal Gaz'), 'NATGASUSDT', K.t('EMTIA'), 'emtia', 3.452, { dv: 0.035, prec: 3 });
+  fut('BTCDOM', K.t('Binance BTC Dominans Endeksi (vadeli)'), 'BTCDOMUSDT', 'BINANCE', 'endeks', 5767.1, { dv: 0.01, prec: 1, perp: false });
+  // Gelişen piyasa kurları — Binance spot USDT pariteleri (≈ USD)
+  [['USDBRL', 'USDTBRL', K.t('ABD Doları / Brezilya Reali'), 'BRL', 5.6016, 4], ['USDMXN', 'USDTMXN', K.t('ABD Doları / Meksika Pesosu'), 'MXN', 19.65, 4],
+    ['USDZAR', 'USDTZAR', K.t('ABD Doları / Güney Afrika Randı'), 'ZAR', 17.4568, 4], ['USDARS', 'USDTARS', K.t('ABD Doları / Arjantin Pesosu'), 'ARS', 1734.3, 1],
+    ['USDCOP', 'USDTCOP', K.t('ABD Doları / Kolombiya Pesosu'), 'COP', 3474, 0]]
+    .forEach(([s, api, n, cur, p, prec]) => coin(api, '', p, { s, api, name: n, type: 'forex', cur, dv: 0.006, prec }));
+  // Kripto/kripto pariteleri — Binance spot (canlı)
+  const pair = (s, name, cur, base, prec) => add({ s, api: s, m: 'spot', name, ex: 'BINANCE', type: 'kripto', src: 'binance', cur, base, dv: 0.03, bv: 1e6, prec });
+  pair('ETHBTC', 'Ethereum / Bitcoin', 'BTC', 0.02785, 5);
+  pair('SOLBTC', 'Solana / Bitcoin', 'BTC', 0.0012012, 7);
+  pair('BNBBTC', 'BNB / Bitcoin', 'BTC', 0.00929, 6);
+  pair('XRPBTC', 'XRP / Bitcoin', 'BTC', 0.00001581, 8);
+  pair('SOLETH', 'Solana / Ethereum', 'ETH', 0.04311, 5);
   // Türetilmiş (iki canlı kaynaktan hesaplanır)
   const OZ = 31.1034768;
-  der('GRAMALTIN', K.t('Gram Altın / Türk Lirası'), ['XAUUSD', 'USDTTRY'], 'mul', 1 / OZ, 5975, 2);
-  der('GRAMGUMUS', K.t('Gram Gümüş / Türk Lirası'), ['XAGUSD', 'USDTTRY'], 'mul', 1 / OZ, 71.5, 3, { dv: 0.02 });
+  der('GRAMALTIN', K.t('Gram Altın / Türk Lirası'), ['XAUUSD', 'USDTTRY'], 'mul', 1 / OZ, 5975, 2, { gram: true });
+  der('GRAMGUMUS', K.t('Gram Gümüş / Türk Lirası'), ['XAGUSD', 'USDTTRY'], 'mul', 1 / OZ, 71.5, 3, { dv: 0.02, gram: true });
   der('GOLDSILVER', K.t('Altın / Gümüş Oranı'), ['XAUUSD', 'XAGUSD'], 'div', 1, 83.5, 3, { cur: '', dv: 0.012 });
   der('EURTRY', K.t('Euro / Türk Lirası'), ['EURUSD', 'USDTTRY'], 'mul', 1, 55.57, 4, { type: 'forex', dv: 0.005 });
+
+  // Türk altınları: teorik has değer (22 ayar = 916 milyem). Kuyumcu fiyatı işçilik/makas nedeniyle farklıdır.
+  const hasNote = (g) => K.t('Teorik has değer: {0} gram saf altın × anlık gram altın fiyatı (ons altın × USD/TRY ÷ 31,1035). Kuyumcu fiyatları işçilik ve alış-satış farkı nedeniyle farklıdır.', g.toLocaleString(K.locale));
+  [['CEYREK', K.t('Çeyrek Altın'), 1.603, 9570], ['YARIM', K.t('Yarım Altın'), 3.206, 19140], ['TAMALTIN', K.t('Tam Altın'), 6.412, 38280],
+    ['CUMHURIYET', K.t('Cumhuriyet Altını'), 6.610, 39460], ['ALTIN22', K.t('22 Ayar Gram Altın'), 0.916, 5470], ['ALTIN18', K.t('18 Ayar Gram Altın'), 0.750, 4480],
+    ['ALTIN14', K.t('14 Ayar Gram Altın'), 0.585, 3490]]
+    .forEach(([s, n, g, base]) => der(s, n, ['XAUUSD', 'USDTTRY'], 'mul', g / OZ, base, 2, { note: hasNote(g) }));
+  der('ONSTL', K.t('Ons Altın / Türk Lirası'), ['XAUUSD', 'USDTTRY'], 'mul', 1, 185600, 0);
+  // Popüler oranlar (iki canlı kaynağın oranı)
+  der('GOLDOIL', K.t('Altın / Petrol Oranı (WTI)'), ['XAUUSD', 'USOIL'], 'div', 1, 44, 2, { cur: '' });
+  der('COPPERGOLD', K.t('Bakır / Altın Oranı (×1000)'), ['COPPER', 'XAUUSD'], 'div', 1000, 1.54, 4, { cur: '' });
+  der('GOLDPLAT', K.t('Altın / Platin Oranı'), ['XAUUSD', 'XPTUSD'], 'div', 1, 2.74, 3, { cur: '' });
+  der('BTCGOLD', K.t('Bitcoin / Altın Oranı (ons)'), ['BTCUSDT', 'XAUUSD'], 'div', 1, 16.3, 3, { cur: '', type: 'kripto' });
+  der('SPYGOLD', K.t('S&P 500 (SPY) / Altın Oranı'), ['SPY', 'XAUUSD'], 'div', 1, 0.2, 4, { cur: '', type: 'endeks' });
+  der('QQQSPY', K.t('Nasdaq 100 / S&P 500 (QQQ ÷ SPY)'), ['QQQ', 'SPY'], 'div', 1, 0.89, 4, { cur: '', type: 'endeks' });
+  der('IWMSPY', K.t('Russell 2000 / S&P 500 (IWM ÷ SPY)'), ['IWM', 'SPY'], 'div', 1, 0.377, 4, { cur: '', type: 'endeks' });
 
   // BIST (simülasyon — ücretsiz canlı kaynak yok; başlangıç fiyatları gerçek kapanışlardan)
   sim('XU100', K.t('BIST 100 Endeksi'), 'BIST', 'endeks', 'TRY', 10977, 0.013, 9e10, 2);
@@ -116,9 +157,17 @@
   mcs('BTC.D', K.t('Bitcoin Dominansı (%)'), 'btcd', '%', 2, 58);
   mcs('ETH.D', K.t('Ethereum Dominansı (%)'), 'ethd', '%', 2, 10);
   mcs('USDT.D', K.t('Tether (USDT) Dominansı (%)'), 'usdtd', '%', 2, 8.5);
+  mcs('OTHERS', K.t('Kripto Piyasa Değeri (ilk 10 hariç)'), 'others', 'USD', -1, 2.5e11);
+  mcs('OTHERS.D', K.t('Diğer Altcoin Dominansı (ilk 10 hariç, %)'), 'othersd', '%', 2, 12);
+  mcs('USDC.D', K.t('USD Coin (USDC) Dominansı (%)'), 'usdcd', '%', 2, 3.4);
+  mcs('STABLE.C.D', K.t('Stablecoin Dominansı (%)'), 'stabled', '%', 2, 13.8);
+  [['BNB.D', 'BNB', 'bnb', 3.5], ['SOL.D', 'Solana', 'sol', 2], ['XRP.D', 'XRP', 'xrp', 2.9]]
+    .forEach(([s, n, id, b]) => mcs(s, K.t('{0} Dominansı (%)', n), 'd:' + id, '%', 2, b));
+  // Kripto Korku ve Açgözlülük Endeksi (alternative.me, günlük; kaynak gösterilerek kullanılır)
+  add({ s: 'FNG', name: K.t('Kripto Korku ve Açgözlülük Endeksi'), ex: 'ALTERNATIVE.ME', type: 'endeks', src: 'fng', cur: '', prec: 0, base: 50, dv: 0.08, bv: 0, dailyOnly: true });
 
   K.SYMBOLS = SYMBOLS;
-  K.TYPES = [['kripto', K.t('Kripto')], ['bist', 'BIST'], ['abd', K.t('ABD Hisse')], ['endeks', K.t('Endeks')], ['forex', K.t('Döviz')], ['emtia', K.t('Emtia')]];
+  K.TYPES = [['kripto', K.t('Kripto')], ['bist', 'BIST'], ['abd', K.t('ABD Hisse')], ['endeks', K.t('Endeks')], ['forex', K.t('Döviz')], ['emtia', K.t('Emtia')], ['asya', K.t('Asya Hisse')]];
   const bySym = new Map(SYMBOLS.map((x) => [x.s, x]));
   K.findSymbol = (s) => bySym.get(String(s || '').toUpperCase()) || null;
   // Katalogda olmayan herhangi bir Binance spot paritesini sonradan ekle (tarayıcı / arama)
@@ -357,6 +406,7 @@
     if (sym.src === 'binance') return !down[mOf(sym)];
     if (sym.src === 'derived') return sym.legs.every((l) => feed.isLive(K.findSymbol(l)));
     if (sym.src === 'mcap') return !down.spot && !mcFailed;
+    if (sym.src === 'fng') return !fngFailed;
     return false;
   };
   function setDown(m, v) { down[m] = v; feed.binanceDown = down.spot; status(); }
@@ -419,11 +469,11 @@
         if (!total || !Array.isArray(mk) || !mk.length) throw new Error('CoinGecko: unexpected data');
         let uni = null;
         try { uni = new Map((await feed.universe()).map((u) => [u.s, u.price])); } catch (e) { /* katalog */ }
-        let stable = 0, usdt = 0;
+        let stable = 0, usdt = 0, usdc = 0;
         const comps = [];
         for (const c of mk) {
           const id = String(c.symbol || '').toLowerCase(), cap = +c.market_cap || 0, price = +c.current_price || 0;
-          if (STABLE.has(id)) { stable += cap; if (id === 'usdt') usdt = cap; continue; }
+          if (STABLE.has(id)) { stable += cap; if (id === 'usdt') usdt = cap; if (id === 'usdc') usdc = cap; continue; }
           if (WRAPPED.has(id) || WRAPPED.has(c.id) || !(c.circulating_supply > 0) || !(price > 0) || comps.length >= 25) continue;
           const api = id.toUpperCase() + 'USDT';
           const bp = uni ? uni.get(api) : (K.findSymbol(api) ? price : null);
@@ -434,7 +484,8 @@
         if (bi !== 0 || ei < 0) throw new Error('BTC/ETH missing');
         const basket = comps.reduce((a, c) => a + c.cap, 0);
         const r = Math.max(0, (total - stable - basket) / (basket - comps[0].cap));
-        mcSnap = { t: Date.now(), total, stable, usdt, r, ei, comps };
+        const top10 = mk.slice(0, 10).map((c) => { const id = String(c.symbol || '').toLowerCase(); const i = comps.findIndex((x) => x.id === id); return i >= 0 ? { i } : { k: +c.market_cap || 0 }; });
+        mcSnap = { t: Date.now(), total, stable, usdt, usdc, r, ei, comps, top10 };
         mcT = Date.now(); mcFailed = false;
         K.store.set('mcapSnap', mcSnap);
         return mcSnap;
@@ -452,27 +503,34 @@
   const flat = (p) => ({ o: p, h: p, l: p, c: p, v: 0 });
   // row[i] = i. coinun barı; tüm endeks değerlerini hesaplar
   function mcBar(snap, kind, t, row) {
-    const k1 = 1 + snap.r, S = snap.stable, U = snap.usdt, comps = snap.comps;
+    const k1 = 1 + snap.r, S = snap.stable, comps = snap.comps;
     const F = {};
     let vol = 0;
     for (const f of ['o', 'h', 'l', 'c']) {
-      let A = 0;
+      let A = 0, top = 0;
       for (let i = 1; i < comps.length; i++) A += comps[i].supply * row[i][f];
-      const B = comps[0].supply * row[0][f], E = comps[snap.ei].supply * row[snap.ei][f];
-      F[f] = { B, E, T: B + A * k1 + S, T2: A * k1 + S, T3: A * k1 + S - E };
+      const T = comps[0].supply * row[0][f] + A * k1 + S;
+      for (const x of snap.top10 || []) top += x.i != null ? comps[x.i].supply * row[x.i][f] : x.k;
+      F[f] = { T, T2: A * k1 + S, T3: A * k1 + S - comps[snap.ei].supply * row[snap.ei][f], O: T - top };
     }
     for (let i = 0; i < comps.length; i++) vol += row[i].q != null ? row[i].q : (row[i].v || 0) * row[i].c;
     const box = (o, c, h, l) => ({ t, o, h: Math.max(o, c, h), l: Math.min(o, c, l), c, v: vol });
-    if (kind === 'total' || kind === 'total2' || kind === 'total3') {
-      const key = kind === 'total' ? 'T' : kind === 'total2' ? 'T2' : 'T3';
-      return box(F.o[key], F.c[key], F.h[key], F.l[key]);
+    const key = { total: 'T', total2: 'T2', total3: 'T3', others: 'O' }[kind];
+    if (key) return box(F.o[key], F.c[key], F.h[key], F.l[key]);
+    const C = kind === 'usdtd' ? snap.usdt : kind === 'usdcd' ? snap.usdc || 0 : kind === 'stabled' ? S : null;
+    if (C != null) return box(100 * C / F.o.T, 100 * C / F.c.T, 100 * C / F.l.T, 100 * C / F.h.T);
+    if (kind === 'othersd') {
+      const d = (f) => 100 * F[f].O / F[f].T;
+      return box(d('o'), d('c'), Math.max(d('h'), d('l')), Math.min(d('h'), d('l')));
     }
-    if (kind === 'usdtd') return box(100 * U / F.o.T, 100 * U / F.c.T, 100 * U / F.l.T, 100 * U / F.h.T);
-    const X = kind === 'btcd' ? 'B' : 'E';
-    const d = (x, rest) => 100 * x / (x + rest);
-    const rest = (f) => F[f].T - F[f][X];
-    const cand = [d(F.h[X], rest('c')), d(F.l[X], rest('c')), d(F.c[X], rest('h')), d(F.c[X], rest('l'))];
-    return box(d(F.o[X], rest('o')), d(F.c[X], rest('c')), Math.max(...cand), Math.min(...cand));
+    const id = kind === 'btcd' ? 'btc' : kind === 'ethd' ? 'eth' : kind.slice(2);
+    const xi = comps.findIndex((c) => c.id === id);
+    if (xi < 0) return box(0, 0, 0, 0);
+    const X = (f) => comps[xi].supply * row[xi][f];
+    const rest = (f) => F[f].T - X(f);
+    const d = (x, r) => 100 * x / (x + r);
+    const cand = [d(X('h'), rest('c')), d(X('l'), rest('c')), d(X('c'), rest('h')), d(X('c'), rest('l'))];
+    return box(d(X('o'), rest('o')), d(X('c'), rest('c')), Math.max(...cand), Math.min(...cand));
   }
   const mcHist = new Map();
   function compHistory(c, tf, opt) {
@@ -538,19 +596,19 @@
             return d ? { o: d.open, h: d.high, l: d.low, c: d.price, q: d.vol } : Object.assign(flat(c.price), { q: 0 });
           });
           const out = {};
-          ['total', 'total2', 'total3', 'btcd', 'ethd', 'usdtd'].forEach((k) => {
+          new Set([...mcTick.subs].map((x) => x.kind)).forEach((k) => {
             const b = mcBar(snap, k, 0, row);
             out[k] = { price: b.c, open: b.o, chg: b.c - b.o, chgPct: b.o ? ((b.c - b.o) / b.o) * 100 : 0, high: b.h, low: b.l, vol: b.v };
           });
           mcTick.out = out;
-          mcTick.subs.forEach((s) => s.cb(out[s.kind]));
+          mcTick.subs.forEach((x) => { if (out[x.kind]) x.cb(out[x.kind]); });
         };
         snap.comps.forEach((c, i) => mcTick.uns.push(feed.subscribeTicker(compSym(c), (d) => {
           mcTick.last[i] = d;
           if (!mcTick.timer) mcTick.timer = setTimeout(emit, 600);
         })));
       }).catch(() => {});
-    } else if (mcTick.out) setTimeout(() => { if (mcTick.subs.has(sub)) cb(mcTick.out[sub.kind]); }, 0);
+    } else if (mcTick.out && mcTick.out[sub.kind]) setTimeout(() => { if (mcTick.subs.has(sub)) cb(mcTick.out[sub.kind]); }, 0);
     return () => {
       mcTick.subs.delete(sub);
       if (!mcTick.subs.size && mcTick.uns) {
@@ -561,9 +619,43 @@
   }
   feed.mcapInfo = () => mcSnap;
 
+  // ---------- Kripto Korku ve Açgözlülük Endeksi (alternative.me, günlük) ----------
+  let fngData = null, fngT = 0, fngPending = null, fngFailed = false;
+  function fngLoad(force) {
+    if (fngData && !force && Date.now() - fngT < 10 * 60e3) return Promise.resolve(fngData);
+    if (fngPending) return fngPending;
+    fngPending = getJSON('https://api.alternative.me/fng/?limit=0&format=json', 15000).then((j) => {
+      const arr = ((j && j.data) || []).map((d) => ({ t: +d.timestamp * 1000, v: +d.value, cls: d.value_classification }))
+        .filter((d) => isFinite(d.t) && isFinite(d.v)).sort((a, b) => a.t - b.t);
+      if (!arr.length) throw new Error('FNG: empty');
+      fngData = arr; fngT = Date.now(); fngFailed = false;
+      return arr;
+    }).catch((e) => { if (!fngData) fngFailed = true; throw e; }).finally(() => { fngPending = null; });
+    return fngPending;
+  }
+  function fngBars(arr, tf) {
+    const out = [];
+    let cur = null, prev = null;
+    for (const d of arr) {
+      const t = K.barStart(d.t, tf);
+      if (!cur || cur.t !== t) {
+        const o = prev != null ? prev : d.v;
+        cur = { t, o, h: Math.max(o, d.v), l: Math.min(o, d.v), c: d.v, v: 0 };
+        out.push(cur);
+      } else { cur.h = Math.max(cur.h, d.v); cur.l = Math.min(cur.l, d.v); cur.c = d.v; }
+      prev = d.v;
+    }
+    return out;
+  }
+  feed.fngInfo = () => (fngData ? fngData[fngData.length - 1] : null);
+
   feed.history = async function (sym, tf, opt) {
     opt = opt || {};
     const count = opt.count || 1000;
+    if (sym.src === 'fng') {
+      if (opt.endTime != null) return { bars: [], live: true };
+      try { return { bars: fngBars(await fngLoad(), tf), live: true }; } catch (e) { console.warn(e); return { bars: [], live: false }; }
+    }
     if (sym.src === 'mcap' && feed.isLive(sym)) {
       try { const r = await mcapHistory(sym, tf, opt); if (r) return r; } catch (e) { console.warn(e); }
       if (opt.endTime != null) return { bars: [], live: true };
@@ -607,6 +699,10 @@
   feed.subscribeBars = function (sym, tf, cb) {
     if (!feed.isLive(sym)) return simm.subBars(sym, tf, cb);
     if (sym.src === 'mcap') return mcapBars(sym, tf, cb);
+    if (sym.src === 'fng') {
+      const iv = setInterval(() => fngLoad(true).then((a) => { const b = fngBars(a, tf); if (b.length) cb(b[b.length - 1]); }).catch(() => {}), 15 * 60e3);
+      return () => clearInterval(iv);
+    }
     if (sym.src === 'derived') {
       const [A, B] = legsOf(sym);
       let la = null, lb = null, cur = null;
@@ -648,6 +744,17 @@
   feed.subscribeTicker = function (sym, cb) {
     if (!feed.isLive(sym)) return simm.subTicker(sym, cb);
     if (sym.src === 'mcap') return mcapTicker(sym, cb);
+    if (sym.src === 'fng') {
+      let alive = true;
+      const push = (a) => {
+        if (!alive || !a.length) return;
+        const last = a[a.length - 1], prev = a.length > 1 ? a[a.length - 2] : last;
+        cb({ price: last.v, open: prev.v, chg: last.v - prev.v, chgPct: prev.v ? ((last.v - prev.v) / prev.v) * 100 : 0, high: Math.max(last.v, prev.v), low: Math.min(last.v, prev.v), vol: 0 });
+      };
+      fngLoad().then(push).catch(() => {});
+      const iv = setInterval(() => fngLoad(true).then(push).catch(() => {}), 15 * 60e3);
+      return () => { alive = false; clearInterval(iv); };
+    }
     if (sym.src === 'derived') {
       const [A, B] = legsOf(sym);
       let ta = null, tb = null;
@@ -696,13 +803,20 @@
       'AAVE', 'XLM', 'HBAR', 'ICP', 'ETC', 'APT', 'FIL', 'ATOM', 'ARB', 'OP', 'INJ', 'RENDER', 'FET', 'TAO', 'HYPE', 'ENA', 'ONDO',
       'TIA', 'SEI', 'POL', 'PEPE', 'SHIB', 'BONK', 'WIF',
     ].map((b) => b + 'USDT') },
-    { id: 'piyasa', name: K.t('Kripto Piyasa'), symbols: ['TOTAL', 'TOTAL2', 'TOTAL3', 'BTC.D', 'ETH.D', 'USDT.D', 'BTCUSDT', 'ETHUSDT'] },
+    { id: 'piyasa', name: K.t('Kripto Piyasa'), symbols: ['TOTAL', 'TOTAL2', 'TOTAL3', 'OTHERS', 'BTC.D', 'ETH.D', 'USDT.D', 'USDC.D', 'STABLE.C.D',
+      'OTHERS.D', 'BNB.D', 'SOL.D', 'XRP.D', 'FNG', 'BTCDOM', 'ETHBTC', 'SOLBTC', 'BTCUSDT', 'ETHUSDT'] },
     { id: 'tr', name: K.t('Borsa TR'), symbols: ['XU100', 'XU100USD', 'XU030D1', 'THYAO', 'ASELS', 'GARAN', 'AKBNK', 'BIMAS', 'KCHOL', 'SISE', 'EREGL', 'TUPRS', 'PGSUS', 'TTKOM', 'TAVHL'] },
-    { id: 'global', name: K.t('Borsa Global'), symbols: ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'AMD', 'NFLX', 'PLTR', 'COIN', 'SPY', 'QQQ', 'SPX', 'NDX', 'DJI', 'NIKKEI', 'VIX', 'DXY', 'US10'] },
-    { id: 'altin', name: K.t('Altın'), symbols: ['XAUUSD', 'GRAMALTIN', 'PAXGUSDT', 'XAUTUSDT', 'GOLDSILVER'] },
+    { id: 'global', name: K.t('Borsa Global'), symbols: ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'AVGO', 'TSM', 'AMD', 'NFLX', 'PLTR',
+      'COIN', 'MSTR', 'JPM', 'V', 'BRKB', 'LLY', 'WMT', 'COST', 'XOM', 'BABA', 'SPY', 'QQQ', 'IWM', 'SMH', 'IBIT', 'SPX', 'NDX', 'DJI', 'NIKKEI', 'VIX', 'DXY', 'US10'] },
+    { id: 'asya', name: K.t('Asya'), symbols: ['SAMSUNG', 'SKHYNIX', 'HYUNDAI', 'KODEX200', 'TENCENT', 'XIAOMI', 'BYD', 'EWJ', 'EWY', 'EWT', 'NIKKEI'] },
+    { id: 'altin', name: K.t('Altın'), symbols: ['XAUUSD', 'GRAMALTIN', 'CEYREK', 'YARIM', 'TAMALTIN', 'CUMHURIYET', 'ALTIN22', 'ALTIN18', 'ALTIN14',
+      'ONSTL', 'PAXGUSDT', 'XAUTUSDT', 'GOLDSILVER', 'GDX'] },
     { id: 'gumus', name: K.t('Gümüş'), symbols: ['XAGUSD', 'GRAMGUMUS', 'GOLDSILVER'] },
-    { id: 'doviz', name: K.t('Döviz & Emtia'), symbols: ['USDTTRY', 'EURTRY', 'EURUSD', 'GBPUSD', 'USDJPY', 'USOIL', 'BRENT', 'XPTUSD', 'COPPER'] },
+    { id: 'oranlar', name: K.t('Oranlar'), symbols: ['GOLDSILVER', 'GOLDOIL', 'COPPERGOLD', 'GOLDPLAT', 'BTCGOLD', 'SPYGOLD', 'ETHBTC', 'SOLBTC', 'SOLETH', 'QQQSPY', 'IWMSPY'] },
+    { id: 'doviz', name: K.t('Döviz & Emtia'), symbols: ['USDTTRY', 'EURTRY', 'EURUSD', 'GBPUSD', 'USDJPY', 'USDBRL', 'USDMXN', 'USDZAR', 'USDARS',
+      'USOIL', 'BRENT', 'NATGAS', 'COPPER', 'XPTUSD', 'XPDUSD'] },
   ];
+
 
 
   K.feed = feed;

@@ -531,3 +531,42 @@ Tether (USDT) Dominansı (%)	Tether (USDT) Dominance (%)	Tether-(USDT)-Dominanz 
 Hesaplanan: CoinGecko + Binance (yaklaşık)	Derived: CoinGecko + Binance (approximate)	Berechnet: CoinGecko + Binance (ungefähr)	Calculado: CoinGecko + Binance (aproximado)	Расчётный: CoinGecko + Binance (приблизительно)	计算：CoinGecko + 币安（近似值）
 Kripto Piyasa	Crypto Market	Kryptomarkt	Mercado cripto	Крипторынок	加密市场
 Yaklaşık değer: CoinGecko toplam piyasa değeri ve arz verisi ile Binance'teki en büyük coinlerin fiyatlarından hesaplanır. Stablecoin değerleri sabit kabul edilir; uzun geçmişte sapma olabilir.	Approximate value: calculated from CoinGecko's total market cap and supply data plus Binance prices of the largest coins. Stablecoin values are held constant, so long histories may drift.	Näherungswert: berechnet aus der Gesamtmarktkapitalisierung und den Umlaufmengen von CoinGecko sowie den Binance-Kursen der größten Coins. Stablecoin-Werte gelten als konstant; über lange Zeiträume kann es Abweichungen geben.	Valor aproximado: se calcula con la capitalización total y la oferta de CoinGecko y los precios de Binance de las mayores monedas. Las stablecoins se consideran constantes; en historiales largos puede haber desviaciones.	Приблизительное значение: рассчитывается по общей капитализации и предложению из CoinGecko и ценам крупнейших монет на Binance. Стоимость стейблкоинов считается постоянной, поэтому на длинной истории возможны отклонения.	近似值：根据 CoinGecko 的总市值与流通量数据，以及币安上最大几种币的价格计算。稳定币市值视为不变，长期历史可能存在偏差。
+Doğal Gaz	Natural Gas	Erdgas	Gas natural	Природный газ	天然气
+Binance BTC Dominans Endeksi (vadeli)	Binance BTC Dominance Index (futures)	Binance-BTC-Dominanz-Index (Futures)	Índice de dominancia BTC de Binance (futuros)	Индекс доминирования BTC от Binance (фьючерс)	币安 BTC 市占率指数（合约）
+Teorik has değer: {0} gram saf altın × anlık gram altın fiyatı (ons altın × USD/TRY ÷ 31,1035). Kuyumcu fiyatları işçilik ve alış-satış farkı nedeniyle farklıdır.	Theoretical pure-gold value: {0} g of fine gold × the live price per gram (gold ounce × USD/TRY ÷ 31.1035). Jeweller prices differ because of workmanship and buy/sell spreads.	Theoretischer Feingoldwert: {0} g Feingold × aktueller Grammpreis (Goldunze × USD/TRY ÷ 31,1035). Händlerpreise weichen wegen Verarbeitung und Spanne ab.	Valor teórico en oro fino: {0} g de oro puro × precio actual por gramo (onza de oro × USD/TRY ÷ 31,1035). Los precios de joyería difieren por la mano de obra y el diferencial.	Теоретическая стоимость чистого золота: {0} г чистого золота × текущая цена грамма (унция золота × USD/TRY ÷ 31,1035). Цены ювелиров отличаются из-за работы и спреда.	理论纯金价值：{0} 克纯金 × 实时每克金价（盎司金价 × USD/TRY ÷ 31.1035）。金店价格因工费和买卖价差而不同。
+Ons Altın / Türk Lirası	Gold Ounce / Turkish Lira	Goldunze / Türkische Lira	Onza de oro / Lira turca	Унция золота / Турецкая лира	盎司黄金 / 土耳其里拉
+Altın / Petrol Oranı (WTI)	Gold / Oil Ratio (WTI)	Gold-Öl-Verhältnis (WTI)	Ratio oro / petróleo (WTI)	Соотношение золото / нефть (WTI)	金油比（WTI）
+Bakır / Altın Oranı (×1000)	Copper / Gold Ratio (×1000)	Kupfer-Gold-Verhältnis (×1000)	Ratio cobre / oro (×1000)	Соотношение медь / золото (×1000)	铜金比（×1000）
+Altın / Platin Oranı	Gold / Platinum Ratio	Gold-Platin-Verhältnis	Ratio oro / platino	Соотношение золото / платина	金铂比
+Bitcoin / Altın Oranı (ons)	Bitcoin / Gold Ratio (oz)	Bitcoin-Gold-Verhältnis (Unzen)	Ratio Bitcoin / oro (onzas)	Соотношение биткоин / золото (унции)	比特币 / 黄金比（盎司）
+S&P 500 (SPY) / Altın Oranı	S&P 500 (SPY) / Gold Ratio	S&P 500 (SPY) / Gold-Verhältnis	Ratio S&P 500 (SPY) / oro	Соотношение S&P 500 (SPY) / золото	标普 500 (SPY) / 黄金比
+Nasdaq 100 / S&P 500 (QQQ ÷ SPY)	Nasdaq 100 / S&P 500 (QQQ ÷ SPY)	Nasdaq 100 / S&P 500 (QQQ ÷ SPY)	Nasdaq 100 / S&P 500 (QQQ ÷ SPY)	Nasdaq 100 / S&P 500 (QQQ ÷ SPY)	纳指 100 / 标普 500（QQQ ÷ SPY）
+Russell 2000 / S&P 500 (IWM ÷ SPY)	Russell 2000 / S&P 500 (IWM ÷ SPY)	Russell 2000 / S&P 500 (IWM ÷ SPY)	Russell 2000 / S&P 500 (IWM ÷ SPY)	Russell 2000 / S&P 500 (IWM ÷ SPY)	罗素 2000 / 标普 500（IWM ÷ SPY）
+Kripto Piyasa Değeri (ilk 10 hariç)	Crypto Market Cap (excluding top 10)	Krypto-Marktkapitalisierung (ohne Top 10)	Capitalización cripto (sin el top 10)	Капитализация криптовалют (без топ-10)	加密货币市值（不含前 10）
+Diğer Altcoin Dominansı (ilk 10 hariç, %)	Other Altcoins Dominance (excluding top 10, %)	Dominanz übriger Altcoins (ohne Top 10, %)	Dominancia de otras altcoins (sin el top 10, %)	Доминирование прочих альткоинов (без топ-10, %)	其他山寨币市占率（不含前 10，%）
+USD Coin (USDC) Dominansı (%)	USD Coin (USDC) Dominance (%)	USD-Coin-(USDC)-Dominanz (%)	Dominancia de USD Coin (USDC) (%)	Доминирование USD Coin (USDC) (%)	USD Coin (USDC) 市值占比 (%)
+Stablecoin Dominansı (%)	Stablecoin Dominance (%)	Stablecoin-Dominanz (%)	Dominancia de stablecoins (%)	Доминирование стейблкоинов (%)	稳定币市值占比 (%)
+{0} Dominansı (%)	{0} Dominance (%)	{0}-Dominanz (%)	Dominancia de {0} (%)	Доминирование {0} (%)	{0} 市值占比 (%)
+Kripto Korku ve Açgözlülük Endeksi	Crypto Fear & Greed Index	Krypto-Angst-und-Gier-Index	Índice de miedo y codicia cripto	Индекс страха и жадности криптовалют	加密货币恐惧与贪婪指数
+Asya Hisse	Asian Stocks	Asiatische Aktien	Acciones asiáticas	Азиатские акции	亚洲股票
+Asya	Asia	Asien	Asia	Азия	亚洲
+Oranlar	Ratios	Verhältnisse	Ratios	Соотношения	比率
+Bu gösterge yalnızca günlük veriye sahip; 1 güne geçildi.	This series only has daily data; switched to 1 day.	Diese Reihe hat nur Tagesdaten; auf 1 Tag umgestellt.	Esta serie solo tiene datos diarios; se cambió a 1 día.	У этого ряда только дневные данные; включён 1 день.	该数据仅有日线，已切换到 1 天。
+Kaynak: alternative.me Crypto Fear & Greed Index. 0–24 aşırı korku, 25–44 korku, 45–55 nötr, 56–75 açgözlülük, 76–100 aşırı açgözlülük. Günde bir kez güncellenir.	Source: alternative.me Crypto Fear & Greed Index. 0–24 extreme fear, 25–44 fear, 45–55 neutral, 56–75 greed, 76–100 extreme greed. Updated once a day.	Quelle: alternative.me Crypto Fear & Greed Index. 0–24 extreme Angst, 25–44 Angst, 45–55 neutral, 56–75 Gier, 76–100 extreme Gier. Wird einmal täglich aktualisiert.	Fuente: alternative.me Crypto Fear & Greed Index. 0–24 miedo extremo, 25–44 miedo, 45–55 neutral, 56–75 codicia, 76–100 codicia extrema. Se actualiza una vez al día.	Источник: alternative.me Crypto Fear & Greed Index. 0–24 крайний страх, 25–44 страх, 45–55 нейтрально, 56–75 жадность, 76–100 крайняя жадность. Обновляется раз в день.	来源：alternative.me Crypto Fear & Greed Index。0–24 极度恐惧，25–44 恐惧，45–55 中性，56–75 贪婪，76–100 极度贪婪。每天更新一次。
+Çeyrek Altın	Quarter Gold Coin (Çeyrek)	Viertel-Goldmünze (Çeyrek)	Moneda de oro cuarto (Çeyrek)	Четверть золотой монеты (Çeyrek)	四分之一金币 (Çeyrek)
+Yarım Altın	Half Gold Coin (Yarım)	Halbe Goldmünze (Yarım)	Moneda de oro media (Yarım)	Половина золотой монеты (Yarım)	半枚金币 (Yarım)
+Tam Altın	Full Gold Coin (Tam)	Ganze Goldmünze (Tam)	Moneda de oro entera (Tam)	Целая золотая монета (Tam)	整枚金币 (Tam)
+Cumhuriyet Altını	Republic Gold Coin (Cumhuriyet)	Republik-Goldmünze (Cumhuriyet)	Moneda de oro de la República (Cumhuriyet)	Золотая монета Республики (Cumhuriyet)	共和国金币 (Cumhuriyet)
+22 Ayar Gram Altın	22K Gold per Gram	22-Karat-Gold pro Gramm	Oro de 22 quilates por gramo	Золото 22 карата за грамм	22K 每克黄金
+18 Ayar Gram Altın	18K Gold per Gram	18-Karat-Gold pro Gramm	Oro de 18 quilates por gramo	Золото 18 карат за грамм	18K 每克黄金
+14 Ayar Gram Altın	14K Gold per Gram	14-Karat-Gold pro Gramm	Oro de 14 quilates por gramo	Золото 14 карат за грамм	14K 每克黄金
+ABD Doları / Brezilya Reali	US Dollar / Brazilian Real	US-Dollar / Brasilianischer Real	Dólar estadounidense / Real brasileño	Доллар США / Бразильский реал	美元 / 巴西雷亚尔
+ABD Doları / Meksika Pesosu	US Dollar / Mexican Peso	US-Dollar / Mexikanischer Peso	Dólar estadounidense / Peso mexicano	Доллар США / Мексиканское песо	美元 / 墨西哥比索
+ABD Doları / Güney Afrika Randı	US Dollar / South African Rand	US-Dollar / Südafrikanischer Rand	Dólar estadounidense / Rand sudafricano	Доллар США / Южноафриканский рэнд	美元 / 南非兰特
+ABD Doları / Arjantin Pesosu	US Dollar / Argentine Peso	US-Dollar / Argentinischer Peso	Dólar estadounidense / Peso argentino	Доллар США / Аргентинское песо	美元 / 阿根廷比索
+ABD Doları / Kolombiya Pesosu	US Dollar / Colombian Peso	US-Dollar / Kolumbianischer Peso	Dólar estadounidense / Peso colombiano	Доллар США / Колумбийское песо	美元 / 哥伦比亚比索
+Aşırı korku	Extreme fear	Extreme Angst	Miedo extremo	Крайний страх	极度恐惧
+Korku	Fear	Angst	Miedo	Страх	恐惧
+Nötr	Neutral	Neutral	Neutral	Нейтрально	中性
+Açgözlülük	Greed	Gier	Codicia	Жадность	贪婪
+Aşırı açgözlülük	Extreme greed	Extreme Gier	Codicia extrema	Крайняя жадность	极度贪婪

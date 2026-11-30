@@ -21,7 +21,10 @@
 ## Features
 
 - **Live charts.** Crypto prices stream directly from Binance (spot and futures). US stocks, gold, silver, platinum and oil come from Binance TradFi perpetual contracts. Gram gold and gram silver in TRY are calculated live.
-- **Crypto market charts:** total market cap (TOTAL, TOTAL2, TOTAL3) and dominance (BTC.D, ETH.D, USDT.D), calculated live.
+- **Crypto market charts:** TOTAL, TOTAL2, TOTAL3, OTHERS, dominance (BTC.D, ETH.D, USDT.D, USDC.D, STABLE.C.D, OTHERS.D, BNB.D, SOL.D, XRP.D), the Crypto Fear & Greed Index ([alternative.me](https://alternative.me/crypto/fear-and-greed-index/)) and ETH/BTC-style pairs.
+- **More live markets:** 100+ US stocks and ETFs (IWM, SMH, IBIT, GDX…), Asian stocks (Samsung, SK Hynix, Tencent, Xiaomi, BYD), natural gas and emerging-market FX (BRL, MXN, ZAR, ARS).
+- **Popular ratios:** gold/silver, gold/oil, copper/gold, gold/platinum, BTC/gold, S&P 500/gold, QQQ/SPY and IWM/SPY.
+- **Turkish gold:** gram, quarter, half, full and Republic gold coins, 22/18/14K and gold ounce in TRY (theoretical pure-gold value).
 - **16 timeframes** from 1 second to 1 month. Star your favourites to keep them on the top bar.
 - **6 chart types:** candles, hollow candles, Heikin Ashi, bars, line and area. Log, percent and inverted price scales are available.
 - **29 indicators:**
