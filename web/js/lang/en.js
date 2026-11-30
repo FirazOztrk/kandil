@@ -559,5 +559,10 @@ K.I18N.en = {
  "Korku": "Fear",
  "Nötr": "Neutral",
  "Açgözlülük": "Greed",
- "Aşırı açgözlülük": "Extreme greed"
+ "Aşırı açgözlülük": "Extreme greed",
+ "Yahoo Finance (gecikmeli)": "Yahoo Finance (delayed)",
+ "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "Prices come from Yahoo Finance and may be delayed by up to 15 minutes depending on the exchange.",
+ "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "In the desktop and Android apps this symbol shows real (delayed) data with long history.",
+ "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "History before the contract was listed is filled in with Yahoo Finance data (price difference adjusted by ratio).",
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Data from this source starts on the date the contract was listed on Binance. Longer history is available in the desktop and Android apps."
 };

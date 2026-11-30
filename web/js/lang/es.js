@@ -560,5 +560,10 @@ K.I18N.es = {
  "Korku": "Miedo",
  "Nötr": "Neutral",
  "Açgözlülük": "Codicia",
- "Aşırı açgözlülük": "Codicia extrema"
+ "Aşırı açgözlülük": "Codicia extrema",
+ "Yahoo Finance (gecikmeli)": "Yahoo Finance (con retraso)",
+ "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "Los precios proceden de Yahoo Finance y pueden tener hasta 15 minutos de retraso según la bolsa.",
+ "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "En las apps de escritorio y Android este símbolo muestra datos reales (con retraso) e historial largo.",
+ "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "El historial anterior a la cotización del contrato se completa con datos de Yahoo Finance (diferencia de precio ajustada por ratio).",
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Los datos de esta fuente empiezan en la fecha en que el contrato se listó en Binance. El historial más largo está en las apps de escritorio y Android."
 };

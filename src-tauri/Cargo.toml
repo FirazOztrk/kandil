@@ -1,6 +1,6 @@
 [package]
 name = "kandil"
-version = "1.0.2"
+version = "1.0.3"
 description = "Kandil: free, open-source charting app"
 license = "MIT"
 edition = "2021"
@@ -14,6 +14,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 
 [profile.release]
 codegen-units = 1

@@ -81,9 +81,10 @@ Tüm klavye kısayolları üst çubuktaki `?` düğmesinde.
 |---|---|---|
 | Kripto (tüm Binance USDT/TRY pariteleri) | Binance herkese açık piyasa verisi (REST + WebSocket) | ✅ |
 | ABD hisseleri, altın, gümüş, platin, paladyum, petrol, bakır | Binance TradFi sürekli vadeli kontratları | ✅ (borsa fiyatından biraz sapabilir) |
+| Bu kontratlar listelenmeden önceki geçmiş (2025–2026 öncesi) | Yahoo Finance günlük/saatlik verisi, oranla birleştirilir; **yalnızca masaüstü ve Android uygulamasında** | ✅ (onlarca yıllık günlük geçmiş) |
 | Gram altın / gram gümüş (TL), EUR/TRY | Yukarıdaki canlı kaynaklardan hesaplanır | ✅ |
 | TOTAL, TOTAL2, TOTAL3, BTC.D, ETH.D, USDT.D | Yaklaşık: CoinGecko piyasa değeri ve arz verisi + en büyük ~25 coinin Binance fiyatları | ✅ (yaklaşık) |
-| Borsa İstanbul hisseleri, dünya endeksleri, bazı dövizler | **Simülasyon.** Ücretsiz canlı kaynak olmadığı için gerçek bir fiyattan başlayan rastgele yürüyüş | ❌ "SİMÜLE" olarak işaretli |
+| Borsa İstanbul hisseleri, XU100, S&P 500, Nasdaq, Dow, Nikkei, VIX, DXY, GBP/USD, USD/JPY | **Uygulamalar:** Yahoo Finance (15 dakikaya kadar gecikmeli). **Web:** tarayıcılar bu kaynakları engellediği için simülasyon | Uygulama ✅ · Web ❌ "SİMÜLE" işaretli |
 
 Kandil yalnızca herkese açık piyasa verisini okur. Giriş istemez, API anahtarı sormaz ve gerçek emir veremez.
 

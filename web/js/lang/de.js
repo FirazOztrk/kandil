@@ -560,5 +560,10 @@ K.I18N.de = {
  "Korku": "Angst",
  "Nötr": "Neutral",
  "Açgözlülük": "Gier",
- "Aşırı açgözlülük": "Extreme Gier"
+ "Aşırı açgözlülük": "Extreme Gier",
+ "Yahoo Finance (gecikmeli)": "Yahoo Finance (verzögert)",
+ "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "Die Kurse stammen von Yahoo Finance und können je nach Börse bis zu 15 Minuten verzögert sein.",
+ "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "In der Desktop- und Android-App zeigt dieses Symbol echte (verzögerte) Daten mit langer Historie.",
+ "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "Die Historie vor der Notierung des Kontrakts wird mit Yahoo-Finance-Daten ergänzt (Preisdifferenz per Verhältnis angeglichen).",
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Die Daten dieser Quelle beginnen mit der Notierung des Kontrakts bei Binance. Längere Historie gibt es in der Desktop- und Android-App."
 };

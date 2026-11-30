@@ -15,6 +15,7 @@
   }, extra));
   const fut = (s, name, api, ex, type, base, extra) => add(Object.assign({
     s, api, m: 'fut', name, ex, type, src: 'binance', cur: 'USD', base, dv: 0.02, bv: 5e7, perp: true,
+    yf: type === 'abd' ? (s === 'BRKB' ? 'BRK-B' : s) : undefined,
   }, extra));
   const sim = (s, name, ex, type, cur, base, dv, bv, prec) => add({ s, name, ex, type, src: 'sim', cur, base, dv, bv, prec });
   const der = (s, name, legs, op, k, base, prec, extra) => add(Object.assign({
@@ -166,6 +167,14 @@
   // Kripto Korku ve Açgözlülük Endeksi (alternative.me, günlük; kaynak gösterilerek kullanılır)
   add({ s: 'FNG', name: K.t('Kripto Korku ve Açgözlülük Endeksi'), ex: 'ALTERNATIVE.ME', type: 'endeks', src: 'fng', cur: '', prec: 0, base: 50, dv: 0.08, bv: 0, dailyOnly: true });
 
+  // Yahoo Finance karşılıkları: yalnızca masaüstü/Android uygulamasında kullanılır (tarayıcı CORS engeli)
+  const YF = { XAUUSD: 'GC=F', XAGUSD: 'SI=F', XPTUSD: 'PL=F', XPDUSD: 'PA=F', USOIL: 'CL=F', BRENT: 'BZ=F', COPPER: 'HG=F', NATGAS: 'NG=F',
+    XU100: 'XU100.IS', SPX: '^GSPC', NDX: '^NDX', DJI: '^DJI', NIKKEI: '^N225', VIX: '^VIX', DXY: 'DX-Y.NYB', GBPUSD: 'GBPUSD=X', USDJPY: 'JPY=X' };
+  SYMBOLS.forEach((o) => {
+    if (YF[o.s]) o.yf = YF[o.s];
+    else if (o.type === 'bist' && o.src === 'sim') o.yf = o.s + '.IS';
+  });
+
   K.SYMBOLS = SYMBOLS;
   K.TYPES = [['kripto', K.t('Kripto')], ['bist', 'BIST'], ['abd', K.t('ABD Hisse')], ['endeks', K.t('Endeks')], ['forex', K.t('Döviz')], ['emtia', K.t('Emtia')], ['asya', K.t('Asya Hisse')]];
   const bySym = new Map(SYMBOLS.map((x) => [x.s, x]));
@@ -185,6 +194,7 @@
   (K.store.get('extraSyms', []) || []).forEach((x) => { if (Array.isArray(x)) K.ensureCoin(x[0], x[1]); });
   K.sourceLabel = function (sym) {
     if (sym.src === 'mcap') return K.t('Hesaplanan: CoinGecko + Binance (yaklaşık)');
+    if (sym.src === 'sim' && sym.yf && K.feed && K.feed.isLive(sym)) return K.t('Yahoo Finance (gecikmeli)');
     if (sym.src === 'derived') return K.t('Hesaplanan: ') + sym.legs.join(sym.op === 'div' ? ' ÷ ' : ' × ');
     if (sym.src === 'binance') return sym.m === 'fut' ? (sym.perp ? K.t('Binance TradFi vadeli (perp)') : K.t('Binance vadeli (perp)')) : 'Binance spot';
     return K.t('Simülasyon');
@@ -407,6 +417,7 @@
     if (sym.src === 'derived') return sym.legs.every((l) => feed.isLive(K.findSymbol(l)));
     if (sym.src === 'mcap') return !down.spot && !mcFailed;
     if (sym.src === 'fng') return !fngFailed;
+    if (sym.src === 'sim') return yfUsable(sym);
     return false;
   };
   function setDown(m, v) { down[m] = v; feed.binanceDown = down.spot; status(); }
@@ -619,6 +630,99 @@
   }
   feed.mcapInfo = () => mcSnap;
 
+  // ---------- Yahoo Finance (yalnızca masaüstü/Android uygulaması) ----------
+  // Tarayıcılar Yahoo'ya doğrudan erişimi engeller (CORS); Tauri uygulamasında istek Rust tarafında yapılır.
+  // Kullanım: (1) Binance TradFi kontratlarının listelenme öncesi geçmişi, (2) BIST / endeksler için gerçek (gecikmeli) veri.
+  const native = () => !!(window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke);
+  feed.native = native;
+  const yfFail = {};
+  const yfUsable = (sym) => !!(native() && sym && sym.yf && !(yfFail[sym.s] && Date.now() - yfFail[sym.s] < 5 * 60e3));
+  const YF_DAILY = new Set(['1d', '3d', '1w', '1M']), YF_HOURLY = new Set(['1h', '2h', '4h', '6h', '8h', '12h']);
+  const yfPlan = (tf, recent) => YF_DAILY.has(tf) ? ['1d', recent ? '1mo' : 'max'] : YF_HOURLY.has(tf) ? ['60m', recent ? '5d' : '730d']
+    : tf === '30m' ? ['30m', recent ? '5d' : '60d'] : tf === '15m' ? ['15m', recent ? '5d' : '60d'] : tf === '5m' ? ['5m', recent ? '5d' : '60d']
+    : tf === '1m' || tf === '3m' ? ['1m', recent ? '1d' : '7d'] : null;
+  const yfCache = new Map();
+  async function yahooRaw(yf, interval, range) {
+    const key = yf + '|' + interval + '|' + range;
+    const hit = yfCache.get(key), ttl = range === 'max' || range === '730d' ? 10 * 60e3 : 20e3;
+    if (hit && Date.now() - hit.t < ttl) return hit.p;
+    // range=max Yahoo'da veriyi aylık/üç aylığa düşürür; tam günlük veri için açık tarih aralığı kullan
+    const span = range === 'max' ? '&period1=0&period2=' + Math.floor(Date.now() / 1000) : '&range=' + range;
+    const url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(yf) + '?interval=' + interval + span + '&includePrePost=false';
+    const p = window.__TAURI__.core.invoke('http_get', { url }).then((txt) => {
+      const j = JSON.parse(txt), r = j && j.chart && j.chart.result && j.chart.result[0];
+      if (!r) throw new Error('Yahoo: ' + ((j && j.chart && j.chart.error && j.chart.error.description) || 'no data'));
+      const q = (r.indicators && r.indicators.quote && r.indicators.quote[0]) || {}, ts = r.timestamp || [];
+      const off = interval === '1d' ? (r.meta && r.meta.gmtoffset ? r.meta.gmtoffset : 0) * 1000 : 0;
+      const bars = [];
+      for (let i = 0; i < ts.length; i++) {
+        const o = q.open && q.open[i], h = q.high && q.high[i], l = q.low && q.low[i], c = q.close && q.close[i];
+        if (o == null || h == null || l == null || c == null) continue;
+        bars.push({ t: ts[i] * 1000 + off, o, h, l, c, v: (q.volume && q.volume[i]) || 0 });
+      }
+      return { bars, meta: r.meta || {} };
+    });
+    yfCache.set(key, { t: Date.now(), p });
+    p.catch(() => yfCache.delete(key));
+    return p;
+  }
+  function aggregate(bars, tf) {
+    const out = [];
+    let cur = null;
+    for (const b of bars) {
+      const t = K.barStart(b.t, tf);
+      if (!cur || cur.t !== t) { cur = { t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v }; out.push(cur); }
+      else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v; }
+    }
+    return out;
+  }
+  async function yahooBars(sym, tf, recent) {
+    const plan = yfPlan(tf, recent);
+    if (!plan) return [];
+    const { bars } = await yahooRaw(sym.yf, plan[0], plan[1]);
+    const out = aggregate(bars, tf);
+    return out.length > 10000 ? out.slice(-10000) : out;
+  }
+  // Binance kontratı listelenmeden önceki geçmişi Yahoo ile tamamla (fiyat farkı oranla eşitlenir)
+  const stitchCache = new Map();
+  async function stitchBefore(sym, tf, firstBinance, beforeT) {
+    const key = sym.s + '|' + tf;
+    let st = stitchCache.get(key);
+    if (!st) {
+      const ybars = await yahooBars(sym, tf, false);
+      let factor = 1;
+      if (firstBinance) {
+        const same = ybars.find((b) => b.t === firstBinance.t), prev = ybars.filter((b) => b.t < firstBinance.t).pop();
+        if (same && same.o > 0) factor = firstBinance.o / same.o;
+        else if (prev && prev.c > 0) factor = firstBinance.o / prev.c;
+        if (!(factor > 0.5 && factor < 2)) factor = 1;
+      }
+      st = { bars: ybars.map((b) => ({ t: b.t, o: b.o * factor, h: b.h * factor, l: b.l * factor, c: b.c * factor, v: b.v })), factor };
+      stitchCache.set(key, st);
+    }
+    return st.bars.filter((b) => b.t < beforeT);
+  }
+  function yahooSubBars(sym, tf, cb) {
+    let alive = true;
+    const tick = () => yahooBars(sym, tf, true).then((b) => { if (alive && b.length) cb(b[b.length - 1]); }).catch(() => {});
+    const iv = setInterval(tick, YF_DAILY.has(tf) ? 60e3 : 30e3);
+    tick();
+    return () => { alive = false; clearInterval(iv); };
+  }
+  function yahooSubTicker(sym, cb) {
+    let alive = true;
+    const tick = () => yahooRaw(sym.yf, '1d', '5d').then(({ bars, meta }) => {
+      if (!alive || !bars.length) return;
+      const last = bars[bars.length - 1], prev = bars.length > 1 ? bars[bars.length - 2].c : meta.chartPreviousClose || last.o;
+      const price = meta.regularMarketPrice || last.c;
+      cb({ price, open: prev, chg: price - prev, chgPct: prev ? ((price - prev) / prev) * 100 : 0,
+        high: meta.regularMarketDayHigh || last.h, low: meta.regularMarketDayLow || last.l, vol: (meta.regularMarketVolume || last.v) * price });
+    }).catch(() => {});
+    const iv = setInterval(tick, 60e3 + Math.random() * 5e3);
+    tick();
+    return () => { alive = false; clearInterval(iv); };
+  }
+
   // ---------- Kripto Korku ve Açgözlülük Endeksi (alternative.me, günlük) ----------
   let fngData = null, fngT = 0, fngPending = null, fngFailed = false;
   function fngLoad(force) {
@@ -656,6 +760,11 @@
       if (opt.endTime != null) return { bars: [], live: true };
       try { return { bars: fngBars(await fngLoad(), tf), live: true }; } catch (e) { console.warn(e); return { bars: [], live: false }; }
     }
+    if (sym.src === 'sim' && yfUsable(sym)) {
+      if (opt.endTime != null) return { bars: [], live: true };
+      try { const bars = await yahooBars(sym, tf, false); if (bars.length) return { bars, live: true }; throw new Error('Yahoo: empty'); }
+      catch (e) { console.warn('Yahoo', sym.yf, e); yfFail[sym.s] = Date.now(); }
+    }
     if (sym.src === 'mcap' && feed.isLive(sym)) {
       try { const r = await mcapHistory(sym, tf, opt); if (r) return r; } catch (e) { console.warn(e); }
       if (opt.endTime != null) return { bars: [], live: true };
@@ -664,7 +773,17 @@
       if (opt.endTime != null) return { bars: [], live: true };
     } else if (sym.src === 'binance' && feed.isLive(sym)) {
       const m = mOf(sym);
-      try { return { bars: await Binance.klines(m, apiOf(sym), tf, opt.endTime, count), live: true }; }
+      try {
+        const bars = await Binance.klines(m, apiOf(sym), tf, opt.endTime, count);
+        // Uygulamada: kontrat listelenmeden önceki geçmişi Yahoo'dan ekle
+        if (sym.yf && native() && bars.length < count && yfPlan(tf) && !(yfFail[sym.s] && Date.now() - yfFail[sym.s] < 5 * 60e3)) {
+          try {
+            const before = await stitchBefore(sym, tf, bars[0], bars.length ? bars[0].t : opt.endTime);
+            if (before.length) return { bars: before.concat(bars), live: true, stitched: true };
+          } catch (e) { console.warn('Yahoo', sym.yf, e); yfFail[sym.s] = Date.now(); }
+        }
+        return { bars, live: true };
+      }
       catch (e) {
         console.warn('Binance geçmiş verisi alınamadı, simülasyona geçiliyor.', e);
         if (opt.endTime != null) return { bars: [], live: true };
@@ -697,6 +816,7 @@
   }, 10000);
 
   feed.subscribeBars = function (sym, tf, cb) {
+    if (sym.src === 'sim' && yfUsable(sym)) return yahooSubBars(sym, tf, cb);
     if (!feed.isLive(sym)) return simm.subBars(sym, tf, cb);
     if (sym.src === 'mcap') return mcapBars(sym, tf, cb);
     if (sym.src === 'fng') {
@@ -742,6 +862,7 @@
   }
 
   feed.subscribeTicker = function (sym, cb) {
+    if (sym.src === 'sim' && yfUsable(sym)) return yahooSubTicker(sym, cb);
     if (!feed.isLive(sym)) return simm.subTicker(sym, cb);
     if (sym.src === 'mcap') return mcapTicker(sym, cb);
     if (sym.src === 'fng') {
