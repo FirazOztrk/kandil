@@ -28,14 +28,14 @@
 - **Multi-chart layouts:** 1, 2 (side by side or stacked), 3 or 4 charts, each with its own symbol, timeframe and indicators. Symbol, timeframe and crosshair can be synced.
 - **Symbol comparison:** overlay up to 5 symbols on a chart; the scale switches to % change from the first visible bar.
 - **16 timeframes** from 1 second to 1 month. Star your favourites to keep them on the top bar.
-- **6 chart types:** candles, hollow candles, Heikin Ashi, bars, line and area. Log, percent and inverted price scales are available.
-- **29 indicators:**
-  - Moving averages: SMA, EMA, WMA, HMA, VWMA, VWAP.
-  - Trend: Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolic SAR, Pivot Points.
-  - Oscillators: RSI, Stochastic, Stoch RSI, MACD, CCI, Williams %R, ROC, Awesome Oscillator, Aroon, ADX/DMI.
-  - Volume: Volume, Volume Profile, OBV, MFI, CMF, ATR.
+- **15 chart types:** candles, hollow candles, Heikin Ashi, bars, line, area, baseline, step line, columns, HLC and high-low, plus the time-independent Renko, Line Break, Kagi and Point & Figure. Log, percent and inverted price scales are available.
+- **70 indicators:**
+  - Moving averages: SMA, EMA, WMA, HMA, VWMA, VWAP, DEMA, TEMA, SMMA, KAMA, ALMA, LSMA, McGinley, ZLEMA, T3, MA cross.
+  - Trend: Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolic SAR, Pivot Points, Envelope, Linear Regression Channel, ZigZag, Chandelier Exit, Williams Fractals.
+  - Oscillators: RSI, Stochastic, Stoch RSI, MACD, CCI, Williams %R, ROC, Awesome Oscillator, Aroon, ADX/DMI, TRIX, DPO, KST, Ultimate, Vortex, Choppiness, Mass Index, Coppock, CMO, Momentum, Elder Ray, Fisher, RVI, PPO, TSI, Bollinger %B, Balance of Power.
+  - Volume and volatility: Volume, Volume Profile, OBV, MFI, CMF, ATR, A/D, Chaikin Oscillator, Ease of Movement, Force Index, PVT, Volume Oscillator, Bollinger Bandwidth, Historical Volatility, Standard Deviation.
 - **Drawing tools:** trend line, ray, horizontal and vertical lines, parallel channel, Fibonacci, rectangle, ellipse, text, long/short position with risk/reward, date/price range and measure. Magnet mode, lock, hide and undo are included.
-- **Price alerts** with sound and desktop notifications.
+- **Price and indicator alerts** with sound and desktop notifications, e.g. "RSI crosses 70" or "price crosses EMA 50".
 - **Bar replay.** Pick any bar and replay history bar by bar at 0.5×–10× speed.
 - **Paper trading.** Start with a $100,000 virtual account. Place market, limit and stop orders with leverage, and see positions and P/L lines on the chart. No real money is involved.
 - **Market scanner.** Sort every Binance USDT/TRY pair live by volume, gainers or losers.

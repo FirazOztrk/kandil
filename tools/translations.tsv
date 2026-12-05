@@ -596,3 +596,122 @@ Eşitleme	Sync	Synchronisierung	Sincronización	Синхронизация	同�
 Karşılaştırılacak sembol	Symbol to compare	Symbol zum Vergleichen	Símbolo para comparar	Инструмент для сравнения	要比较的品种
 Karşılaştır	Compare	Vergleichen	Comparar	Сравнить	比较
 Sembol karşılaştır	Compare symbol	Symbol vergleichen	Comparar símbolo	Сравнить инструмент	比较品种
+Taban çizgisi (Baseline)	Baseline	Baseline	Línea base	Базовая линия	基线图
+Basamaklı çizgi	Step line	Stufenlinie	Línea escalonada	Ступенчатая линия	阶梯线
+Sütunlar	Columns	Säulen	Columnas	Столбцы	柱状图
+HLC çubukları	HLC bars	HLC-Balken	Barras HLC	HLC-бары	HLC 线
+Yüksek-Düşük	High-Low	Hoch-Tief	Máximo-Mínimo	Максимум-минимум	高低图
+Line Break (3 çizgi)	Line Break (3 lines)	Line Break (3 Linien)	Line Break (3 líneas)	Line Break (3 линии)	新价线（3 线）
+Nokta ve Şekil (P&F)	Point & Figure (P&F)	Point & Figure (P&F)	Punto y figura (P&F)	Крестики-нолики (P&F)	点数图 (P&F)
+fiyat	price	Kurs	precio	цена	价格
+fiyat göstergeyi	price vs indicator:	Kurs vs. Indikator:	precio vs. indicador:	цена vs индикатор:	价格对指标：
+Hedef	Target	Ziel	Objetivo	Цель	目标
+Sabit değer	Fixed value	Fester Wert	Valor fijo	Фиксированное значение	固定值
+Fiyat (fiyat göstergeyi keserse)	Price (price crosses the indicator)	Kurs (Kurs kreuzt den Indikator)	Precio (el precio cruza el indicador)	Цена (цена пересекает индикатор)	价格（价格穿越指标）
+Değer	Value	Wert	Valor	Значение	数值
+Geçersiz değer	Invalid value	Ungültiger Wert	Valor no válido	Недопустимое значение	无效数值
+Diğer	Other	Weitere	Otros	Другие	其他
+Zamandan bağımsız	Time-independent	Zeitunabhängig	Independientes del tiempo	Без привязки ко времени	与时间无关
+Bu grafik tipinde tekrar kullanılamaz	Replay isn't available for this chart type	Replay ist für diesen Charttyp nicht verfügbar	La repetición no está disponible para este tipo de gráfico	Повтор недоступен для этого типа графика	此图表类型不支持回放
+Renko, Line Break, Kagi ve P&F zamandan bağımsızdır; tekrar için mum grafiğe geçin.	Renko, Line Break, Kagi and P&F don't follow time; switch to candles to use replay.	Renko, Line Break, Kagi und P&F sind zeitunabhängig; für Replay zu Kerzen wechseln.	Renko, Line Break, Kagi y P&F no siguen el tiempo; cambia a velas para usar la repetición.	Renko, Line Break, Kagi и P&F не привязаны ко времени; для повтора переключитесь на свечи.	Renko、新价线、Kagi 和 P&F 与时间无关；请切换到 K 线以使用回放。
+Çift Üssel Hareketli Ortalama (DEMA)	Double Exponential Moving Average (DEMA)	Doppelte exponentielle MA (DEMA)	Media móvil exponencial doble (DEMA)	Двойная экспоненциальная скользящая (DEMA)	双重指数移动平均 (DEMA)
+Gecikmeyi azaltmak için iki EMA birleşimi	Two EMAs combined to reduce lag	Zwei EMAs kombiniert, um Verzögerung zu verringern	Dos EMA combinadas para reducir el retraso	Комбинация двух EMA для уменьшения запаздывания	组合两条 EMA 以减少滞后
+Üçlü Üssel Hareketli Ortalama (TEMA)	Triple Exponential Moving Average (TEMA)	Dreifache exponentielle MA (TEMA)	Media móvil exponencial triple (TEMA)	Тройная экспоненциальная скользящая (TEMA)	三重指数移动平均 (TEMA)
+Üç katmanlı EMA ile daha da az gecikme	Three layers of EMA for even less lag	Drei EMA-Ebenen für noch weniger Verzögerung	Tres capas de EMA para aún menos retraso	Три слоя EMA для ещё меньшего запаздывания	三层 EMA，滞后更小
+Düzeltilmiş Hareketli Ortalama (SMMA)	Smoothed Moving Average (SMMA)	Geglättete MA (SMMA)	Media móvil suavizada (SMMA)	Сглаженная скользящая (SMMA)	平滑移动平均 (SMMA)
+Wilder yumuşatmalı yavaş ortalama	Slow average with Wilder smoothing	Langsamer Durchschnitt mit Wilder-Glättung	Media lenta con suavizado de Wilder	Медленная средняя со сглаживанием Уайлдера	采用 Wilder 平滑的慢速均线
+Kaufman Uyarlanabilir Ortalama (KAMA)	Kaufman Adaptive Moving Average (KAMA)	Kaufman Adaptive MA (KAMA)	Media móvil adaptativa de Kaufman (KAMA)	Адаптивная скользящая Кауфмана (KAMA)	考夫曼自适应均线 (KAMA)
+Trendde hızlanan, yatayda yavaşlayan ortalama	Speeds up in trends and slows down in ranges	Schnell im Trend, langsam in Seitwärtsphasen	Se acelera en tendencia y se frena en rango	Ускоряется в тренде, замедляется во флэте	趋势中加快、震荡中放慢
+Arnaud Legoux Ortalaması (ALMA)	Arnaud Legoux Moving Average (ALMA)	Arnaud Legoux MA (ALMA)	Media móvil Arnaud Legoux (ALMA)	Скользящая Арно Легу (ALMA)	Arnaud Legoux 均线 (ALMA)
+Gauss ağırlıklı, düzgün ve az gecikmeli ortalama	Gaussian-weighted, smooth, low-lag average	Gauß-gewichteter, glatter Durchschnitt mit wenig Verzögerung	Media gaussiana, suave y con poco retraso	Гауссово взвешенная, гладкая, с малым запаздыванием	高斯加权、平滑且低滞后的均线
+Sigma	Sigma	Sigma	Sigma	Сигма	Sigma
+En Küçük Kareler Ortalaması (LSMA)	Least Squares Moving Average (LSMA)	Least-Squares-MA (LSMA)	Media móvil de mínimos cuadrados (LSMA)	Скользящая наименьших квадратов (LSMA)	最小二乘均线 (LSMA)
+Doğrusal regresyon eğrisinin son değeri	End point of the linear regression curve	Endpunkt der linearen Regressionskurve	Último valor de la curva de regresión lineal	Конечная точка линии линейной регрессии	线性回归曲线的末端值
+McGinley Dinamik	McGinley Dynamic	McGinley Dynamic	McGinley Dynamic	Динамика Макгинли	McGinley 动态线
+Piyasa hızına kendini ayarlayan ortalama	Average that adjusts itself to market speed	Durchschnitt, der sich dem Markttempo anpasst	Media que se ajusta a la velocidad del mercado	Средняя, подстраивающаяся под скорость рынка	随市场速度自我调整的均线
+McGinley {0}	McGinley {0}	McGinley {0}	McGinley {0}	Макгинли {0}	McGinley {0}
+Sıfır Gecikmeli EMA (ZLEMA)	Zero-Lag EMA (ZLEMA)	Zero-Lag-EMA (ZLEMA)	EMA sin retraso (ZLEMA)	EMA с нулевой задержкой (ZLEMA)	零滞后 EMA (ZLEMA)
+Gecikme kadar ileri düzeltilmiş fiyata EMA	EMA of price corrected forward by its lag	EMA auf den um die Verzögerung korrigierten Kurs	EMA del precio corregido según su retraso	EMA цены, скорректированной на величину запаздывания	对按滞后修正后的价格计算 EMA
+Tillson T3	Tillson T3	Tillson T3	Tillson T3	Tillson T3	Tillson T3
+Altı katlı EMA ile çok düzgün ortalama	Very smooth average built from six EMAs	Sehr glatter Durchschnitt aus sechs EMAs	Media muy suave formada por seis EMA	Очень гладкая средняя из шести EMA	由六条 EMA 构成的极平滑均线
+Hacim faktörü	Volume factor	Volumenfaktor	Factor de volumen	Объёмный коэффициент	体积因子
+Hareketli Ortalama Kesişimi	Moving Average Cross	Gleitende-Durchschnitte-Kreuzung	Cruce de medias móviles	Пересечение скользящих	均线交叉
+Hızlı ve yavaş ortalama; kesişimler noktayla işaretlenir	Fast and slow averages; crossovers are marked with dots	Schneller und langsamer Durchschnitt; Kreuzungen werden markiert	Media rápida y lenta; los cruces se marcan con puntos	Быстрая и медленная средние; пересечения отмечаются точками	快慢均线；交叉处以圆点标记
+Hızlı renk	Fast color	Farbe schnell	Color rápida	Цвет быстрой	快线颜色
+Yavaş renk	Slow color	Farbe langsam	Color lenta	Цвет медленной	慢线颜色
+Zarf (Envelope)	Envelope	Hüllkurve (Envelope)	Envolvente	Конверт (Envelope)	包络线
+Ortalamanın yüzde olarak üstü ve altı	Bands a set percentage above and below an average	Bänder in festem Prozentabstand um einen Durchschnitt	Bandas a un porcentaje fijo por encima y debajo de una media	Полосы на заданный процент выше и ниже средней	均线上下固定百分比的通道
+Yüzde	Percent	Prozent	Porcentaje	Процент	百分比
+Doğrusal Regresyon Kanalı	Linear Regression Channel	Lineare Regressionskanal	Canal de regresión lineal	Канал линейной регрессии	线性回归通道
+Son N barın regresyon doğrusu ve ± standart sapma kanalı	Regression line of the last N bars with a ± standard deviation channel	Regressionsgerade der letzten N Balken mit ± Standardabweichung	Recta de regresión de las últimas N barras con canal de ± desviación estándar	Линия регрессии последних N баров с каналом ± стандартного отклонения	最近 N 根K线的回归线及 ± 标准差通道
+Sapma	Deviation	Abweichung	Desviación	Отклонение	偏差
+Regresyon {0}	Regression {0}	Regression {0}	Regresión {0}	Регрессия {0}	回归 {0}
+Belirli yüzdeden küçük hareketleri süzerek tepe ve dipleri birleştirir	Connects highs and lows, ignoring moves smaller than a set percentage	Verbindet Hochs und Tiefs und ignoriert kleinere Bewegungen	Une máximos y mínimos ignorando movimientos menores a un porcentaje	Соединяет пики и впадины, отбрасывая движения меньше заданного процента	连接高低点，过滤小于设定百分比的波动
+Sapma %	Deviation %	Abweichung %	Desviación %	Отклонение %	偏差 %
+Chandelier Çıkışı	Chandelier Exit	Chandelier Exit	Salida Chandelier	Выход Chandelier	吊灯止损
+ATR tabanlı iz süren stop seviyesi	ATR-based trailing stop level	ATR-basierter Trailing-Stop	Stop dinámico basado en ATR	Трейлинг-стоп на основе ATR	基于 ATR 的追踪止损
+Chandelier {0} {1}	Chandelier {0} {1}	Chandelier {0} {1}	Chandelier {0} {1}	Chandelier {0} {1}	吊灯 {0} {1}
+Williams Fraktalları	Williams Fractals	Williams-Fraktale	Fractales de Williams	Фракталы Вильямса	威廉姆斯分形
+İki yanındaki barlardan yüksek tepe / düşük dip noktaları	Highs above and lows below the bars on either side	Hochs über bzw. Tiefs unter den Nachbarbalken	Máximos y mínimos que superan a las barras vecinas	Пики выше и впадины ниже соседних баров	高于/低于两侧K线的高点与低点
+Periyot	Period	Periode	Periodo	Период	周期
+Fraktallar {0}	Fractals {0}	Fraktale {0}	Fractales {0}	Фракталы {0}	分形 {0}
+Tepe	High	Hoch	Máximo	Пик	高点
+Dip	Low	Tief	Mínimo	Впадина	低点
+Üçlü EMA’nın yüzde değişimi	Percentage change of a triple EMA	Prozentuale Änderung einer dreifachen EMA	Variación porcentual de una EMA triple	Процентное изменение тройной EMA	三重 EMA 的百分比变化
+Trendden Arındırılmış Fiyat Osilatörü (DPO)	Detrended Price Oscillator (DPO)	Trendbereinigter Preisoszillator (DPO)	Oscilador de precio sin tendencia (DPO)	Осциллятор цены без тренда (DPO)	去趋势价格振荡器 (DPO)
+Uzun trendi çıkarıp döngüleri gösterir	Removes the long trend to show cycles	Entfernt den langen Trend, um Zyklen zu zeigen	Elimina la tendencia larga para mostrar ciclos	Убирает долгий тренд, показывая циклы	剔除长期趋势以显示周期
+Know Sure Thing (KST)	Know Sure Thing (KST)	Know Sure Thing (KST)	Know Sure Thing (KST)	Know Sure Thing (KST)	确然指标 (KST)
+Dört farklı ROC’nin ağırlıklı toplamı	Weighted sum of four different ROCs	Gewichtete Summe aus vier ROCs	Suma ponderada de cuatro ROC	Взвешенная сумма четырёх ROC	四种 ROC 的加权和
+Nihai Osilatör (Ultimate)	Ultimate Oscillator	Ultimate Oscillator	Oscilador definitivo (Ultimate)	Окончательный осциллятор (Ultimate)	终极振荡器
+Üç farklı periyottaki alım baskısının ağırlıklı ortalaması	Weighted average of buying pressure over three periods	Gewichteter Kaufdruck über drei Zeiträume	Media ponderada de la presión compradora en tres periodos	Взвешенное давление покупателей за три периода	三个周期买压的加权平均
+Vortex Göstergesi	Vortex Indicator	Vortex-Indikator	Indicador Vortex	Индикатор Vortex	涡旋指标
+Yukarı ve aşağı trend hareketlerinin oranı (VI+ / VI−)	Ratio of upward and downward trend movement (VI+ / VI−)	Verhältnis von Auf- und Abwärtsbewegung (VI+ / VI−)	Relación entre movimiento alcista y bajista (VI+ / VI−)	Соотношение восходящего и нисходящего движения (VI+ / VI−)	上行与下行趋势运动之比 (VI+ / VI−)
+Dalgalanma Endeksi (Choppiness)	Choppiness Index	Choppiness Index	Índice de choppiness	Индекс «пилы» (Choppiness)	波动指数 (Choppiness)
+Piyasanın trendde mi yatayda mı olduğunu ölçer	Measures whether the market is trending or ranging	Misst, ob der Markt trendet oder seitwärts läuft	Mide si el mercado está en tendencia o en rango	Показывает, в тренде рынок или во флэте	衡量市场处于趋势还是震荡
+Kütle Endeksi (Mass Index)	Mass Index	Mass Index	Índice de masa	Индекс массы	梅斯指标 (Mass Index)
+Aralık genişlemesinden dönüş sinyali	Reversal signal from range expansion	Umkehrsignal aus Spannenausweitung	Señal de giro por expansión del rango	Сигнал разворота по расширению диапазона	基于区间扩张的反转信号
+Coppock Eğrisi	Coppock Curve	Coppock-Kurve	Curva de Coppock	Кривая Коппока	Coppock 曲线
+Uzun vadeli dip sinyali için ROC toplamının WMA’sı	WMA of summed ROCs, used as a long-term bottom signal	WMA summierter ROCs als langfristiges Bodensignal	WMA de la suma de ROC, señal de suelo a largo plazo	WMA суммы ROC — долгосрочный сигнал дна	ROC 之和的 WMA，用作长期底部信号
+WMA uzunluğu	WMA length	WMA-Länge	Longitud WMA	Длина WMA	WMA 长度
+Uzun ROC	Long ROC	Langer ROC	ROC largo	Длинный ROC	长 ROC
+Kısa ROC	Short ROC	Kurzer ROC	ROC corto	Короткий ROC	短 ROC
+Chande Momentum Osilatörü (CMO)	Chande Momentum Oscillator (CMO)	Chande-Momentum-Oszillator (CMO)	Oscilador de momento de Chande (CMO)	Осциллятор моментума Чанде (CMO)	钱德动量振荡器 (CMO)
+Yükseliş ve düşüş toplamlarının farkı	Difference between summed gains and losses	Differenz aus summierten Gewinnen und Verlusten	Diferencia entre la suma de subidas y bajadas	Разница сумм ростов и падений	上涨与下跌总和之差
+Momentum	Momentum	Momentum	Momento	Моментум	动量
+Fiyatın N bar önceki fiyattan farkı	Difference between price and the price N bars ago	Differenz zum Kurs vor N Balken	Diferencia con el precio de hace N barras	Разница с ценой N баров назад	与 N 根K线前价格的差值
+Elder Ray (Boğa / Ayı Gücü)	Elder Ray (Bull / Bear Power)	Elder Ray (Bullen-/Bärenstärke)	Elder Ray (fuerza alcista / bajista)	Elder Ray (сила быков / медведей)	艾达透视 (多空力量)
+Yüksek ve düşüğün EMA’ya uzaklığı	Distance of high and low from an EMA	Abstand von Hoch und Tief zur EMA	Distancia del máximo y mínimo a la EMA	Расстояние максимума и минимума от EMA	高低点与 EMA 的距离
+Boğa gücü	Bull power	Bullenstärke	Fuerza alcista	Сила быков	多头力量
+Ayı gücü	Bear power	Bärenstärke	Fuerza bajista	Сила медведей	空头力量
+Fisher Dönüşümü	Fisher Transform	Fisher-Transformation	Transformada de Fisher	Преобразование Фишера	费舍尔变换
+Fiyatı normal dağılıma çevirerek dönüşleri belirginleştirir	Maps price to a normal distribution to highlight turns	Bildet den Kurs auf eine Normalverteilung ab, um Wenden hervorzuheben	Convierte el precio en distribución normal para resaltar giros	Приводит цену к нормальному распределению, выделяя развороты	将价格映射为正态分布以突出拐点
+Tetik	Trigger	Auslöser	Disparador	Триггер	触发线
+Göreceli Canlılık Endeksi (RVI)	Relative Vigor Index (RVI)	Relative Vigor Index (RVI)	Índice de vigor relativo (RVI)	Индекс относительной бодрости (RVI)	相对活力指数 (RVI)
+Kapanışın açılışa göre gücü	Strength of the close relative to the open	Stärke des Schlusses gegenüber der Eröffnung	Fuerza del cierre respecto a la apertura	Сила закрытия относительно открытия	收盘相对开盘的强度
+Yüzde Fiyat Osilatörü (PPO)	Percentage Price Oscillator (PPO)	Prozentualer Preisoszillator (PPO)	Oscilador porcentual de precio (PPO)	Процентный ценовой осциллятор (PPO)	价格百分比振荡器 (PPO)
+MACD’nin yüzde olarak ifadesi	MACD expressed as a percentage	MACD in Prozent	MACD expresado en porcentaje	MACD в процентах	以百分比表示的 MACD
+Histogram	Histogram	Histogramm	Histograma	Гистограмма	柱状图
+Gerçek Güç Endeksi (TSI)	True Strength Index (TSI)	True Strength Index (TSI)	Índice de fuerza verdadera (TSI)	Индекс истинной силы (TSI)	真实强度指数 (TSI)
+Çift yumuşatılmış momentum	Double-smoothed momentum	Doppelt geglättetes Momentum	Momento doblemente suavizado	Дважды сглаженный моментум	双重平滑动量
+Bollinger %B	Bollinger %B	Bollinger %B	%B de Bollinger	Bollinger %B	布林 %B
+Fiyatın Bollinger bantları içindeki konumu	Where price sits within the Bollinger Bands	Position des Kurses innerhalb der Bollinger-Bänder	Posición del precio dentro de las bandas de Bollinger	Положение цены внутри полос Боллинджера	价格在布林带中的位置
+Bollinger Bant Genişliği	Bollinger Bandwidth	Bollinger-Bandbreite	Ancho de bandas de Bollinger	Ширина полос Боллинджера	布林带宽度
+Bantlar arası mesafe / orta bant (sıkışma göstergesi)	Band spread divided by the middle band (squeeze gauge)	Bandabstand geteilt durch Mittelband (Squeeze-Maß)	Distancia entre bandas / banda media (indicador de compresión)	Расстояние между полосами / средняя (индикатор сжатия)	上下轨距离 / 中轨（挤压指标）
+Güç Dengesi (BOP)	Balance of Power (BOP)	Balance of Power (BOP)	Balance de poder (BOP)	Баланс силы (BOP)	力量平衡 (BOP)
+Alıcı ve satıcı gücünün dengesi	Balance between buyer and seller strength	Gleichgewicht zwischen Käufer- und Verkäuferstärke	Equilibrio entre la fuerza de compradores y vendedores	Баланс сил покупателей и продавцов	买卖双方力量的平衡
+Birikim / Dağıtım Çizgisi (A/D)	Accumulation / Distribution Line (A/D)	Akkumulations-/Distributionslinie (A/D)	Línea de acumulación / distribución (A/D)	Линия накопления / распределения (A/D)	累积/派发线 (A/D)
+Kapanışın aralıktaki konumuna göre kümülatif hacim	Cumulative volume weighted by where the close sits in the range	Kumuliertes Volumen nach Lage des Schlusskurses in der Spanne	Volumen acumulado según la posición del cierre en el rango	Накопленный объём по положению закрытия в диапазоне	按收盘在区间中的位置累计成交量
+Chaikin Osilatörü	Chaikin Oscillator	Chaikin-Oszillator	Oscilador de Chaikin	Осциллятор Чайкина	佳庆振荡器
+A/D çizgisinin hızlı ve yavaş EMA farkı	Fast minus slow EMA of the A/D line	Schnelle minus langsame EMA der A/D-Linie	EMA rápida menos lenta de la línea A/D	Разность быстрой и медленной EMA линии A/D	A/D 线的快慢 EMA 之差
+Hareket Kolaylığı (EOM)	Ease of Movement (EOM)	Ease of Movement (EOM)	Facilidad de movimiento (EOM)	Лёгкость движения (EOM)	简易波动指标 (EOM)
+Fiyatın hacme göre ne kadar kolay hareket ettiği	How easily price moves relative to volume	Wie leicht sich der Kurs im Verhältnis zum Volumen bewegt	Facilidad con la que se mueve el precio según el volumen	Насколько легко цена движется относительно объёма	价格相对成交量的移动难易程度
+Kuvvet Endeksi (Force)	Force Index	Force Index	Índice de fuerza	Индекс силы	强力指数
+Fiyat değişimi × hacim	Price change × volume	Kursänderung × Volumen	Cambio de precio × volumen	Изменение цены × объём	价格变化 × 成交量
+Fiyat Hacim Trendi (PVT)	Price Volume Trend (PVT)	Price Volume Trend (PVT)	Tendencia precio-volumen (PVT)	Тренд цены и объёма (PVT)	量价趋势 (PVT)
+Yüzde fiyat değişimiyle ağırlıklı kümülatif hacim	Cumulative volume weighted by percentage price change	Kumuliertes, nach prozentualer Kursänderung gewichtetes Volumen	Volumen acumulado ponderado por la variación porcentual	Накопленный объём, взвешенный процентным изменением цены	按价格百分比变化加权的累计成交量
+Hacim Osilatörü	Volume Oscillator	Volumenoszillator	Oscilador de volumen	Осциллятор объёма	成交量振荡器
+Kısa ve uzun hacim ortalamalarının yüzde farkı	Percentage difference between short and long volume averages	Prozentuale Differenz zwischen kurzem und langem Volumendurchschnitt	Diferencia porcentual entre medias de volumen corta y larga	Процентная разница короткой и длинной средних объёма	短期与长期成交量均线的百分比差
+Tarihsel Oynaklık	Historical Volatility	Historische Volatilität	Volatilidad histórica	Историческая волатильность	历史波动率
+Logaritmik getirilerin yıllıklandırılmış standart sapması (%)	Annualized standard deviation of log returns (%)	Annualisierte Standardabweichung der Log-Renditen (%)	Desviación estándar anualizada de los rendimientos logarítmicos (%)	Годовое стандартное отклонение лог-доходностей (%)	对数收益率的年化标准差 (%)
+Standart Sapma	Standard Deviation	Standardabweichung	Desviación estándar	Стандартное отклонение	标准差
+Kapanışın N bar standart sapması	Standard deviation of the close over N bars	Standardabweichung des Schlusskurses über N Balken	Desviación estándar del cierre en N barras	Стандартное отклонение закрытия за N баров	N 根K线收盘价的标准差

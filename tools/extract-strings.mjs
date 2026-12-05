@@ -1,6 +1,6 @@
 // Lists every translatable string: K.t('...') calls in the JS sources plus the static texts in index.html.
 // Usage: node tools/extract-strings.mjs   (prints the strings missing from tools/translations.tsv)
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,7 +11,8 @@ export function extract() {
   const keys = [];
   const add = (k) => { if (k && !keys.includes(k)) keys.push(k); };
   const unq = (s) => s.replace(/\\(.)/g, '$1');
-  for (const f of ['i18n.js', 'util.js', 'indicators.js', 'data.js', 'drawings.js', 'chart.js', 'app.js']) {
+  // web/js altındaki tüm kaynak dosyaları (dil dosyaları hariç)
+  for (const f of readdirSync(join(web, 'js')).filter((x) => x.endsWith('.js')).sort()) {
     const src = readFileSync(join(web, 'js', f), 'utf8');
     for (const m of src.matchAll(/K\.t\('((?:[^'\\]|\\.)*)'/g)) add(unq(m[1]));
   }

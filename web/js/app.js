@@ -15,6 +15,15 @@
     ['bars', K.t('Çubuklar (OHLC)'), '<path d="M7 4v16M4 8h3M7 15h3M16 3v15M13 6h3M16 13h3"/>'],
     ['line', K.t('Çizgi'), '<path d="M3 17l5-6 4 3 6-8 3 3"/>'],
     ['area', K.t('Alan'), '<path d="M3 17l5-6 4 3 6-8 3 3v12H3z" fill="currentColor" fill-opacity=".25" stroke="none"/><path d="M3 17l5-6 4 3 6-8 3 3"/>'],
+    ['baseline', K.t('Taban çizgisi (Baseline)'), '<path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 15l4-5 4 3 4-7 6 4"/>'],
+    ['stepline', K.t('Basamaklı çizgi'), '<path d="M3 17h5v-5h5v3h4V7h4"/>'],
+    ['columns', K.t('Sütunlar'), '<path d="M5 20v-8M10 20V8M15 20v-6M20 20V5" stroke-width="3"/>'],
+    ['hlc', K.t('HLC çubukları'), '<path d="M7 4v16M7 15h3M16 3v15M16 8h3"/>'],
+    ['highlow', K.t('Yüksek-Düşük'), '<rect x="5" y="6" width="4" height="12"/><rect x="15" y="3" width="4" height="10"/>'],
+    ['renko', 'Renko', '<rect x="3" y="14" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/><rect x="15" y="4" width="5" height="5" fill="currentColor"/>'],
+    ['linebreak', K.t('Line Break (3 çizgi)'), '<rect x="4" y="12" width="4" height="8"/><rect x="10" y="6" width="4" height="8" fill="currentColor"/><rect x="16" y="3" width="4" height="5"/>'],
+    ['kagi', 'Kagi', '<path d="M4 19v-8h5v6h5V5h6v8"/>'],
+    ['pnf', K.t('Nokta ve Şekil (P&F)'), '<path d="M4 5l4 4M8 5l-4 4M4 13l4 4M8 13l-4 4"/><circle cx="16" cy="8" r="2.5"/><circle cx="16" cy="15" r="2.5"/>'],
   ];
   const TOOLS = [
     { id: 'cross', t: K.t('Artı imleç (Esc)'), i: '<path d="M12 3v18M3 12h18"/>' }, null,
@@ -204,7 +213,7 @@
     if (!res.bars.length) { toast(K.t('Veri alınamadı'), sym.s + K.t(' için veri bulunamadı.'), 'err'); return; }
     const prec = precOf(sym, res.bars[res.bars.length - 1].c);
     c.drawings.load(K.store.get('draw.' + sym.s, []));
-    c.alerts = alerts.filter((a) => a.sym === sym.s);
+    c.alerts = alerts.filter((a) => a.sym === sym.s && a.kind !== 'ind');
     c.setData(sym, tf, res.bars, prec, res.live);
     if (opts.fitFrom != null) c.fitFrom(opts.fitFrom);
     if (slot === active) {
@@ -221,16 +230,16 @@
   }
 
   onChart('needhistory', async (slot) => {
-    const c = slot.chart;
-    if (!slot.sym || c.loadingMore || c.historyDone || !c.bars.length) return;
-    const first = c.bars[0];
-    if (c.bars.length > 20000 || (!c.live && first.t < Date.UTC(2005, 0, 1))) { c.historyDone = true; return; }
+    const c = slot.chart, raw = c.src || c.bars;
+    if (!slot.sym || c.loadingMore || c.historyDone || !raw.length) return;
+    const first = raw[0];
+    if (raw.length > 20000 || (!c.live && first.t < Date.UTC(2005, 0, 1))) { c.historyDone = true; return; }
     c.loadingMore = true;
     const seq = slot.seq;
     try {
       const res = await K.feed.history(slot.sym, slot.tf, { endTime: first.t - 1, count: 1000, anchor: first.o });
       if (seq !== slot.seq) return;
-      const older = res.bars.filter((b) => b.t < c.bars[0].t);
+      const older = res.bars.filter((b) => b.t < (c.src || c.bars)[0].t);
       if (!older.length) c.historyDone = true;
       else { c.prepend(older); extendCompares(slot); }
     } catch (e) { c.historyDone = true; }
@@ -395,7 +404,7 @@
     if (prev == null || prev === price) return;
     let fired = false;
     for (const a of alerts) {
-      if (!a.active || a.sym !== s) continue;
+      if (!a.active || a.sym !== s || a.kind === 'ind') continue;
       const up = prev < a.price && price >= a.price, down = prev > a.price && price <= a.price;
       if ((a.cond === 'up' && up) || (a.cond === 'down' && down) || (a.cond === 'cross' && (up || down))) {
         a.active = false; a.firedAt = Date.now(); a.firedPrice = price; fired = true;
@@ -410,17 +419,73 @@
   }
   function saveAlerts() {
     K.store.set('alerts', alerts);
-    slots.forEach((sl) => { sl.chart.alerts = sl.sym ? alerts.filter((a) => a.sym === sl.sym.s) : []; sl.chart.invalidate(); });
+    slots.forEach((sl) => { sl.chart.alerts = sl.sym ? alerts.filter((a) => a.sym === sl.sym.s && a.kind !== 'ind') : []; sl.chart.invalidate(); });
     renderAlerts();
     syncAlertSubs();
   }
   function syncAlertSubs() {
-    const need = new Set(alerts.filter((a) => a.active).map((a) => a.sym));
+    const need = new Set(alerts.filter((a) => a.active && a.kind !== 'ind').map((a) => a.sym));
     for (const s of Object.keys(alertSubs)) if (!need.has(s)) { alertSubs[s](); delete alertSubs[s]; }
     for (const s of need) {
       const sym = K.findSymbol(s);
       if (sym && !alertSubs[s]) alertSubs[s] = K.feed.subscribeTicker(sym, (d) => onPrice(s, d.price));
     }
+    syncIndAlerts();
+  }
+  // Gösterge alarmları: her alarm kendi sembol/zaman dilimi verisini izler, göstergeyi her yeni fiyatta yeniden hesaplar.
+  // Kesişim: hedef sabit değerse gösterge − değer, hedef fiyatsa fiyat − gösterge işaret değiştirince tetiklenir.
+  const indWatch = {};
+  function evalIndAlert(a, bars) {
+    const def = K.IND[a.ind.id];
+    if (!def || bars.length < 2) return null;
+    let res;
+    try { res = def.calc(bars, Object.assign(K.defaultParams(a.ind.id), a.ind.params)); } catch (e) { return null; }
+    const pl = res.plots[a.plot];
+    if (!pl) return null;
+    const v = pl.values[bars.length - 1 - (pl.offset || 0)];
+    if (v == null || v !== v) return null;
+    return { v, d: a.target === 'price' ? bars[bars.length - 1].c - v : v - a.value };
+  }
+  function watchInd(a) {
+    const w = { alive: true, un: null, bars: null, prev: null };
+    w.stop = () => { w.alive = false; if (w.un) w.un(); };
+    const sym = K.findSymbol(a.sym);
+    if (!sym || !K.IND[a.ind.id]) return w;
+    K.feed.history(sym, a.tf, { count: 600 }).then((res) => {
+      if (!w.alive || !res.bars.length) return;
+      w.bars = res.bars.slice(-600);
+      w.prev = evalIndAlert(a, w.bars);
+      w.un = K.feed.subscribeBars(sym, a.tf, (bar) => {
+        const b = w.bars, n = b.length;
+        if (n && bar.t === b[n - 1].t) b[n - 1] = bar;
+        else if (!n || bar.t > b[n - 1].t) { b.push(bar); if (b.length > 700) b.splice(0, b.length - 600); }
+        else return;
+        const cur = evalIndAlert(a, b), prev = w.prev;
+        w.prev = cur;
+        if (!cur || !prev || !a.active) return;
+        const up = prev.d < 0 && cur.d >= 0, down = prev.d > 0 && cur.d <= 0;
+        if ((a.cond === 'up' && up) || (a.cond === 'down' && down) || (a.cond === 'cross' && (up || down))) {
+          a.active = false; a.firedAt = Date.now(); a.firedPrice = cur.v;
+          notifyAlert(a); saveAlerts();
+        }
+      });
+    }).catch(() => {});
+    return w;
+  }
+  function syncIndAlerts() {
+    const act = new Set(alerts.filter((a) => a.active && a.kind === 'ind').map((a) => a.id));
+    for (const id of Object.keys(indWatch)) if (!act.has(id)) { indWatch[id].stop(); delete indWatch[id]; }
+    for (const a of alerts) if (a.active && a.kind === 'ind' && !indWatch[a.id]) indWatch[a.id] = watchInd(a);
+  }
+  // Alarm metni (liste ve bildirim için)
+  function alertText(a) {
+    const sym = K.findSymbol(a.sym);
+    if (a.kind === 'ind') {
+      const tgt = a.target === 'price' ? K.t('fiyat') : K.fmt(a.value, Math.abs(a.value) < 1 ? 4 : 2);
+      const tf = K.TF[a.tf] ? K.TF[a.tf].label : a.tf;
+      return { head: `${a.sym} · ${a.title} ${COND[a.cond].s} ${tgt}`, desc: `${tf} · ${a.target === 'price' ? K.t('fiyat göstergeyi') + ' ' : ''}${COND[a.cond].t}`, now: K.fmt(a.firedPrice, Math.abs(a.firedPrice) < 1 ? 4 : 2) };
+    }
+    return { head: `${a.sym} ${COND[a.cond].s} ${K.fmt(a.price, precOf(sym, a.price))}`, desc: COND[a.cond].t, now: a.firedPrice != null ? K.fmt(a.firedPrice, precOf(sym, a.firedPrice)) : '' };
   }
   let actx = null;
   function beep() {
@@ -438,8 +503,8 @@
     } catch (e) { /* ses yok */ }
   }
   function notifyAlert(a) {
-    const sym = K.findSymbol(a.sym);
-    const msg = K.t('{0} {1} {2} · şu an {3}', a.sym, COND[a.cond].t, K.fmt(a.price, precOf(sym, a.price)), K.fmt(a.firedPrice, precOf(sym, a.firedPrice)));
+    const sym = K.findSymbol(a.sym), tx = alertText(a);
+    const msg = a.kind === 'ind' ? tx.head + ' · ' + K.t('şu an') + ' ' + tx.now : K.t('{0} {1} {2} · şu an {3}', a.sym, COND[a.cond].t, K.fmt(a.price, precOf(sym, a.price)), K.fmt(a.firedPrice, precOf(sym, a.firedPrice)));
     toast(K.t('⏰ Alarm tetiklendi'), (a.msg ? a.msg + ' — ' : '') + msg, 'alert', 9000);
     beep();
     try { if (window.Notification && Notification.permission === 'granted') new Notification(K.t('Kandil alarmı: ') + a.sym, { body: msg }); } catch (e) { /* yok */ }
@@ -461,10 +526,10 @@
     for (const a of sorted) {
       const sym = K.findSymbol(a.sym);
       if (!sym) continue;
-      const prec = precOf(sym, a.price);
+      const tx = alertText(a);
       const row = K.h('div', { class: 'al-item' + (a.active ? '' : ' fired') },
-        `<span class="t">${a.sym} ${COND[a.cond].s} ${K.fmt(a.price, prec)}</span><span class="st ${a.active ? 'on' : 'off'}">${a.active ? K.t('Aktif') : K.t('Tetiklendi')}</span>` +
-        `<span class="d">${K.esc(COND[a.cond].t)}${a.msg ? ' · ' + K.esc(a.msg) : ''}${a.firedAt ? ' · ' + new Date(a.firedAt).toLocaleString(K.locale) : ''}</span>` +
+        `<span class="t">${K.esc(tx.head)}</span><span class="st ${a.active ? 'on' : 'off'}">${a.active ? K.t('Aktif') : K.t('Tetiklendi')}</span>` +
+        `<span class="d">${K.esc(tx.desc)}${a.msg ? ' · ' + K.esc(a.msg) : ''}${a.firedAt ? ' · ' + new Date(a.firedAt).toLocaleString(K.locale) : ''}</span>` +
         `<span class="acts"><button class="icon-btn" title="${K.t('Sil')}">${TRASH}</button></span>`);
       row.querySelector('button').onclick = (e) => { e.stopPropagation(); alerts = alerts.filter((x) => x.id !== a.id); saveAlerts(); };
       row.onclick = () => { if (!curSym || curSym.s !== a.sym) load(a.sym, state.tf); };
@@ -483,12 +548,54 @@
     const sym = curSym, prec = chart.prec;
     const cur = lastPrice[sym.s] != null ? lastPrice[sym.s] : chart.bars[chart.bars.length - 1].c;
     const p0 = price != null ? price : cur;
+    const srcOpts = [];
+    chart.indicators.forEach((ind) => {
+      const def = K.IND[ind.id];
+      if (!ind.result || def.volume) return;
+      ind.result.plots.forEach((pl, k) => { if (pl.name && pl.type !== 'volume') srcOpts.push([ind.uid + '|' + k, def.title(ind.params) + (pl.name ? ' · ' + pl.name : ''), def.overlay]); });
+    });
     const body = K.h('div', null,
       `<div class="form-row"><label>${K.t('Sembol')}</label><div><b>${sym.s}</b> <span style="color:var(--muted)">· ${K.t('şu an')} ${K.fmt(cur, prec)}</span></div></div>` +
+      (price == null && srcOpts.length ? `<div class="form-row"><label>${K.t('Kaynak')}</label><select class="inp" data-f="src"><option value="price">${K.t('Fiyat')}</option>${srcOpts.map(([v, l]) => `<option value="${v}">${K.esc(l)}</option>`).join('')}</select></div>` +
+        `<div class="form-row hidden" data-row="tgt"><label>${K.t('Hedef')}</label><select class="inp" data-f="tgt"><option value="value">${K.t('Sabit değer')}</option><option value="price">${K.t('Fiyat (fiyat göstergeyi keserse)')}</option></select></div>` : '') +
       `<div class="form-row"><label>${K.t('Koşul')}</label><select class="inp" data-f="cond"><option value="${p0 >= cur ? 'up' : 'down'}" selected>${p0 >= cur ? K.t('Yukarı keserse') : K.t('Aşağı keserse')}</option><option value="${p0 >= cur ? 'down' : 'up'}">${p0 >= cur ? K.t('Aşağı keserse') : K.t('Yukarı keserse')}</option><option value="cross">${K.t('Keserse (iki yön)')}</option></select></div>` +
-      `<div class="form-row"><label>${K.t('Fiyat')}</label><input class="inp" data-f="price" type="number" step="${prec < 0 ? 1e8 : Math.pow(10, -prec)}" value="${K.fmtInput(p0, prec)}"></div>` +
+      `<div class="form-row" data-row="val"><label data-l="val">${K.t('Fiyat')}</label><input class="inp" data-f="price" type="number" step="${prec < 0 ? 1e8 : Math.pow(10, -prec)}" value="${K.fmtInput(p0, prec)}"></div>` +
       `<div class="form-row"><label>${K.t('Mesaj (isteğe bağlı)')}</label><input class="inp" data-f="msg" placeholder="${K.t('ör. Direnç kırıldı')}"></div>`);
+    const srcSel = $('[data-f=src]', body), tgtSel = $('[data-f=tgt]', body);
+    const indOf = () => { const [uid, k] = srcSel.value.split('|'); const ind = chart.getInd(uid); return ind ? { ind, k: +k, pl: ind.result.plots[+k] } : null; };
+    const syncForm = () => {
+      const isInd = srcSel && srcSel.value !== 'price', x = isInd && indOf();
+      $('[data-row=tgt]', body).classList.toggle('hidden', !isInd || !(x && K.IND[x.ind.id].overlay));
+      if (!(x && K.IND[x.ind.id].overlay)) tgtSel.value = 'value';
+      $('[data-row=val]', body).classList.toggle('hidden', !!isInd && tgtSel.value === 'price');
+      $('[data-l=val]', body).textContent = isInd ? K.t('Değer') : K.t('Fiyat');
+      const cs = $('[data-f=cond]', body);
+      if (isInd) {
+        cs.innerHTML = `<option value="up">${K.t('Yukarı keserse')}</option><option value="down">${K.t('Aşağı keserse')}</option><option value="cross">${K.t('Keserse (iki yön)')}</option>`;
+        const vals = x.pl.values, off = x.pl.offset || 0;
+        let i = chart.bars.length - 1 - off;
+        while (i > 0 && !(vals[i] === vals[i])) i--;
+        const v = vals[i];
+        $('[data-f=price]', body).step = 'any';
+        if (v === v && v != null) $('[data-f=price]', body).value = +v.toPrecision(6);
+      }
+    };
+    if (srcSel) { srcSel.onchange = syncForm; tgtSel.onchange = syncForm; }
     const create = () => {
+      if (srcSel && srcSel.value !== 'price') {
+        const x = indOf();
+        if (!x) return;
+        const target = tgtSel.value, val = parseFloat($('[data-f=price]', body).value);
+        if (target === 'value' && !isFinite(val)) { toast(K.t('Geçersiz değer'), '', 'err'); return; }
+        const def = K.IND[x.ind.id];
+        const a = addAlert({ kind: 'ind', sym: sym.s, tf: chart.tf, ind: { id: x.ind.id, params: Object.assign({}, x.ind.params) }, plot: x.k,
+          title: def.title(x.ind.params) + (x.pl.name && x.ind.result.plots.length > 1 ? ' · ' + x.pl.name : ''), target, value: target === 'value' ? val : null,
+          cond: $('[data-f=cond]', body).value, msg: $('[data-f=msg]', body).value.trim() });
+        m.close();
+        toast(K.t('Alarm oluşturuldu'), alertText(a).head, 'ok');
+        try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { /* yok */ }
+        return;
+      }
       const pr = parseFloat($('[data-f=price]', body).value);
       if (!isFinite(pr) || pr <= 0) { toast(K.t('Geçersiz fiyat'), '', 'err'); return; }
       addAlert({ sym: sym.s, cond: $('[data-f=cond]', body).value, price: pr, msg: $('[data-f=msg]', body).value.trim() });
@@ -496,7 +603,7 @@
       toast(K.t('Alarm oluşturuldu'), `${sym.s} ${COND[alerts[alerts.length - 1].cond].t} ${K.fmt(pr, prec)}`, 'ok');
       try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { /* yok */ }
     };
-    const m = modal({ title: K.t('Fiyat alarmı oluştur'), body, cls: 'sm', foot: [button(K.t('İptal'), '', () => m.close()), button(K.t('Oluştur'), 'primary', create)] });
+    const m = modal({ title: K.t('Alarm oluştur'), body, cls: 'sm', foot: [button(K.t('İptal'), '', () => m.close()), button(K.t('Oluştur'), 'primary', create)] });
     body.addEventListener('keydown', (e) => { if (e.key === 'Enter') create(); });
     setTimeout(() => $('[data-f=price]', body).select(), 0);
   }
@@ -826,11 +933,13 @@
   }
 
   function openIndicators() {
+    // yeni göstergeler kategorisini kendi tanımındaki `cat` alanından alır
+    const byCat = (c, ids) => ids.concat(Object.keys(K.IND).filter((id) => K.IND[id].cat === c && !ids.includes(id)));
     const CATS = [
-      ['all', K.t('Tümü')], ['ma', K.t('Ortalamalar'), ['sma', 'ema', 'wma', 'hma', 'vwma', 'vwap']],
-      ['trend', K.t('Trend & Kanallar'), ['bb', 'keltner', 'donchian', 'ichimoku', 'st', 'psar', 'pivot']],
-      ['osc', K.t('Osilatörler'), ['rsi', 'stochrsi', 'stoch', 'macd', 'cci', 'willr', 'roc', 'ao', 'aroon', 'adx']],
-      ['vol', K.t('Hacim & Oynaklık'), ['vol', 'vpvr', 'obv', 'mfi', 'cmf', 'atr']],
+      ['all', K.t('Tümü')], ['ma', K.t('Ortalamalar'), byCat('ma', ['sma', 'ema', 'wma', 'hma', 'vwma', 'vwap'])],
+      ['trend', K.t('Trend & Kanallar'), byCat('trend', ['bb', 'keltner', 'donchian', 'ichimoku', 'st', 'psar', 'pivot'])],
+      ['osc', K.t('Osilatörler'), byCat('osc', ['rsi', 'stochrsi', 'stoch', 'macd', 'cci', 'willr', 'roc', 'ao', 'aroon', 'adx'])],
+      ['vol', K.t('Hacim & Oynaklık'), byCat('vol', ['vol', 'vpvr', 'obv', 'mfi', 'cmf', 'atr'])],
       ['on', K.t('Ekli olanlar')],
     ];
     let cat = 'all';
@@ -1096,6 +1205,8 @@
     const menu = $('#typeMenu');
     menu.innerHTML = ('<div class="dd-label">' + K.t('Grafik tipi') + '</div>');
     CHART_TYPES.forEach(([id, name, ico]) => {
+      if (id === 'baseline') menu.appendChild(K.h('div', { class: 'dd-label' }, K.esc(K.t('Diğer'))));
+      if (id === 'renko') menu.appendChild(K.h('div', { class: 'dd-label' }, K.esc(K.t('Zamandan bağımsız'))));
       const b = K.h('button', { class: 'dd-item' + (state.type === id ? ' active' : '') }, svg(ico) + name);
       b.onclick = () => { state.type = id; slots.forEach((sl) => sl.chart.setType(id)); saveState(); closeMenus(); buildTypeMenu(); };
       menu.appendChild(b);
@@ -1384,6 +1495,7 @@
   $('#replayBtn').onclick = () => {
     if (chart.inReplay || chart.mode === 'replay-pick') { replayPause(); chart.stopReplay(); return; }
     if (!chart.bars.length) return;
+    if (chart.src) { toast(K.t('Bu grafik tipinde tekrar kullanılamaz'), K.t('Renko, Line Break, Kagi ve P&F zamandan bağımsızdır; tekrar için mum grafiğe geçin.'), '', 4000); return; }
     chart.drawings.setTool('cross');
     chart.mode = 'replay-pick';
     renderReplayBar();

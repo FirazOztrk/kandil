@@ -28,14 +28,14 @@
 - **Çoklu grafik düzeni:** 1, 2 (yan yana ya da üst üste), 3 veya 4 grafik; her birinin sembolü, zaman dilimi ve göstergeleri ayrı. Sembol, zaman dilimi ve artı imleç eşitlenebilir.
 - **Sembol karşılaştırma:** bir grafiğe en fazla 5 sembol eklenir; ölçek, görünen ilk bara göre yüzde değişime geçer.
 - **16 zaman dilimi**, 1 saniyeden 1 aya kadar. Sık kullandıklarınızı yıldızlayıp üst çubuğa ekleyebilirsiniz.
-- **6 grafik tipi:** mum, içi boş mum, Heikin Ashi, çubuk, çizgi ve alan. Logaritmik, yüzde ve ters fiyat ölçeği de var.
-- **29 gösterge:**
-  - Ortalamalar: SMA, EMA, WMA, HMA, VWMA, VWAP.
-  - Trend: Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolik SAR, Pivot.
-  - Osilatörler: RSI, Stokastik, Stoch RSI, MACD, CCI, Williams %R, ROC, AO, Aroon, ADX/DMI.
-  - Hacim: Hacim, Hacim Profili, OBV, MFI, CMF, ATR.
+- **15 grafik tipi:** mum, içi boş mum, Heikin Ashi, çubuk, çizgi, alan, taban çizgisi, basamaklı çizgi, sütun, HLC ve yüksek-düşük; ayrıca zamandan bağımsız Renko, Line Break, Kagi ve Nokta-Şekil (P&F). Logaritmik, yüzde ve ters fiyat ölçeği de var.
+- **70 gösterge:**
+  - Ortalamalar: SMA, EMA, WMA, HMA, VWMA, VWAP, DEMA, TEMA, SMMA, KAMA, ALMA, LSMA, McGinley, ZLEMA, T3, ortalama kesişimi.
+  - Trend: Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolik SAR, Pivot, Zarf, Doğrusal Regresyon Kanalı, ZigZag, Chandelier Çıkışı, Williams Fraktalları.
+  - Osilatörler: RSI, Stokastik, Stoch RSI, MACD, CCI, Williams %R, ROC, AO, Aroon, ADX/DMI, TRIX, DPO, KST, Ultimate, Vortex, Choppiness, Mass Index, Coppock, CMO, Momentum, Elder Ray, Fisher, RVI, PPO, TSI, Bollinger %B, Güç Dengesi.
+  - Hacim ve oynaklık: Hacim, Hacim Profili, OBV, MFI, CMF, ATR, A/D, Chaikin Osilatörü, EOM, Kuvvet Endeksi, PVT, Hacim Osilatörü, Bollinger Bant Genişliği, Tarihsel Oynaklık, Standart Sapma.
 - **Çizim araçları:** trend, ışın, yatay ve dikey çizgi, paralel kanal, Fibonacci, dikdörtgen, elips, metin, risk/ödül gösteren uzun/kısa pozisyon, tarih/fiyat aralığı ve ölçüm. Mıknatıs, kilit, gizleme ve geri alma da var.
-- **Fiyat alarmları**, sesli ve masaüstü bildirimli.
+- **Fiyat ve gösterge alarmları**, sesli ve masaüstü bildirimli; ör. "RSI 70'i yukarı keserse" ya da "fiyat EMA 50'yi keserse".
 - **Bar tekrarı.** Herhangi bir bardan başlayıp geçmişi bar bar, 0,5×–10× hızla oynatın.
 - **Sanal işlem.** 100.000 $'lık sanal hesapla piyasa, limit ve stop emirleri verin, kaldıraç kullanın; pozisyonlar ve kâr/zarar çizgileri grafikte görünür. Gerçek para kullanılmaz.
 - **Piyasa tarayıcısı.** Tüm Binance USDT/TRY paritelerini hacme, yükselene veya düşene göre canlı sıralar.
