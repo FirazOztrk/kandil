@@ -44,6 +44,7 @@
       this.panes = [];
       this.mouse = null; this.hoverIdx = null; this.drag = null;
       this.alerts = [];
+      this.compares = []; this.extT = null;
       this.loadingMore = false; this.historyDone = false;
       this.theme = K.THEMES.dark;
       this.drawings = new K.Drawings(this);
@@ -51,14 +52,23 @@
       this._dirty = true; this._legendDirty = true;
 
       this._bind();
-      new ResizeObserver(() => this.resize()).observe(el);
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(el);
       this.resize();
       const loop = () => {
+        if (this._dead) return;
         if (this._dirty) { this._dirty = false; try { this.render(); } catch (e) { console.error(e); } }
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);
-      setInterval(() => { if (this.bars.length) this.invalidate(); }, 1000);
+      this._iv = setInterval(() => { if (this.bars.length) this.invalidate(); }, 1000);
+    }
+    // Grafik kaldırılırken çizim döngüsünü ve gözlemcileri durdur
+    destroy() {
+      this._dead = true;
+      clearInterval(this._iv);
+      if (this._ro) this._ro.disconnect();
+      this.canvas.remove(); this.legend.remove();
     }
 
     get plotW() { return this.W - AXIS_W; }
@@ -177,9 +187,55 @@
       for (const ind of this.indicators) {
         try { ind.result = K.IND[ind.id].calc(b, ind.params); } catch (e) { console.error(e); ind.result = { plots: [] }; }
       }
+      this.alignCompares();
       this._legendDirty = true;
       this.invalidate();
     }
+
+    // ---------- sembol karşılaştırma ----------
+    // Her karşılaştırma, ana grafiğin bar zamanlarına hizalanır (eksik barda son değer taşınır).
+    // Çizimde görünen ilk ortak bardan itibaren yüzde değişim olarak ana fiyat ölçeğine yerleştirilir.
+    setCompare(s, sym, bars, color) {
+      let c = this.compares.find((x) => x.s === s);
+      if (!c) { c = { s, sym, color, bars: [], vals: [] }; this.compares.push(c); }
+      c.bars = bars; c.sym = sym; if (color) c.color = color;
+      this.alignCompares(); this.buildLegend(); this.invalidate();
+    }
+    prependCompare(s, older) {
+      const c = this.compares.find((x) => x.s === s);
+      if (!c || !older.length) return;
+      const first = c.bars.length ? c.bars[0].t : Infinity;
+      c.bars = older.filter((b) => b.t < first).concat(c.bars);
+      this.alignCompares(); this.invalidate();
+    }
+    updateCompareBar(s, bar) {
+      const c = this.compares.find((x) => x.s === s);
+      if (!c) return;
+      const a = c.bars, n = a.length;
+      if (n && bar.t === a[n - 1].t) a[n - 1] = bar;
+      else if (!n || bar.t > a[n - 1].t) a.push(bar);
+      else return;
+      this.alignCompares(); this._legendDirty = true; this.invalidate();
+    }
+    removeCompare(s) {
+      this.compares = this.compares.filter((x) => x.s !== s);
+      this.buildLegend(); this.invalidate();
+    }
+    alignCompares() {
+      const v = this.bars;
+      for (const c of this.compares) {
+        const a = c.bars, out = new Array(v.length);
+        let j = 0, last;
+        for (let i = 0; i < v.length; i++) {
+          const t = v[i].t;
+          while (j < a.length && a[j].t <= t) { last = a[j].c; j++; }
+          out[i] = last;
+        }
+        c.vals = out;
+      }
+    }
+    // Eşitlenmiş artı imleç: başka bir grafikteki fare zamanı
+    setExtCross(t) { if (this.extT !== t) { this.extT = t; this.invalidate(); } }
 
     // ---------- göstergeler ----------
     addIndicator(id, params, opts) {
@@ -255,7 +311,7 @@
     }
     // ana fiyat ölçeği metni: normal fiyat ya da (yüzde modunda) ilk görünür bara göre %
     pfmt(v) {
-      if (this.scale.pct && this._pctBase) return K.fmtPct((v / this._pctBase - 1) * 100);
+      if ((this.scale.pct || this.compares.length) && this._pctBase) return K.fmtPct((v / this._pctBase - 1) * 100);
       return K.fmt(v, this.prec);
     }
     paneAt(y) {
@@ -352,6 +408,7 @@
       c.addEventListener('pointerleave', () => {
         if (this.drag || this.drawings.drag || this.drawings.pending) return;
         this.mouse = null; this.hoverIdx = null; this._legendDirty = true; this.invalidate();
+        this.emit('crosshair', null);
       });
       c.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
       c.addEventListener('dblclick', (e) => this.onDbl(e));
@@ -366,6 +423,8 @@
       });
       this.legend.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-act]');
+        const cmp = e.target.closest('.lg-cmp');
+        if (btn && cmp) { this.emit('compare-remove', cmp.dataset.cmp); return; }
         const row = e.target.closest('.lg-ind');
         if (e.target.closest('.lg-sym')) { this.emit('symbol-click'); return; }
         if (!btn || !row) return;
@@ -445,7 +504,10 @@
         this.canvas.style.cursor = reg === 'paxis' ? 'ns-resize' : reg === 'taxis' ? 'ew-resize' : reg.startsWith('sep') ? 'row-resize' : this.drawings.hover && this.drawings.tool === 'cross' ? 'pointer' : 'crosshair';
       }
       const i = Math.round(this.idxF(x));
-      if (i !== this.hoverIdx) { this.hoverIdx = i; this._legendDirty = true; }
+      if (i !== this.hoverIdx) {
+        this.hoverIdx = i; this._legendDirty = true;
+        this.emit('crosshair', x < this.plotW && y < this.plotH ? this.idxToTime(i) : null);
+      }
       this.invalidate();
     }
     onUp(e) {
@@ -518,6 +580,15 @@
         parent.appendChild(row);
         this._lg.rows.push({ ind, vals: row.querySelector('.lg-vals') });
       };
+      this._lg.cmps = [];
+      for (const c of this.compares) {
+        const row = K.h('div', { class: 'lg-row lg-cmp' },
+          `<span class="lg-dot" style="background:${c.color}"></span><span class="lg-name">${K.esc(c.s)}</span><span class="lg-vals"></span>` +
+          `<span class="lg-btns"><button data-act="cmp-remove" title="${K.t('Kaldır')}">${ICON.x}</button></span>`);
+        row.dataset.cmp = c.s;
+        main.appendChild(row);
+        this._lg.cmps.push({ c, vals: row.querySelector('.lg-vals') });
+      }
       for (const ind of this.indicators) if (K.IND[ind.id].overlay) mkRow(ind, main);
       L.appendChild(main);
       for (const ind of this.indicators) {
@@ -552,6 +623,12 @@
         `<span class="k">${K.t('A')}</span><span class="${cls}">${f(b.o)}</span><span class="k">${K.t('Y')}</span><span class="${cls}">${f(b.h)}</span>` +
         `<span class="k">${K.t('D')}</span><span class="${cls}">${f(b.l)}</span><span class="k">${K.t('K')}</span><span class="${cls}">${f(b.c)}</span>` +
         `<span class="${ch >= 0 ? 'up' : 'down'}">${K.fmtSigned(ch, this.prec)} (${K.fmtPct(pct)})</span>`;
+      for (const r of this._lg.cmps || []) {
+        const q = r.c.vals[i];
+        if (!(q > 0)) { r.vals.innerHTML = ''; continue; }
+        const pc = r.c._base ? (q / r.c._base - 1) * 100 : 0;
+        r.vals.innerHTML = `<span style="color:${r.c.color}">${K.fmt(q, r.c.sym && r.c.sym.prec != null ? r.c.sym.prec : K.precFor(q))}</span><span class="${pc >= 0 ? 'up' : 'down'}">${K.fmtPct(pc)}</span>`;
+      }
       for (const r of this._lg.rows) {
         const res = r.ind.result;
         if (!res || !r.ind.visible) { r.vals.innerHTML = ''; continue; }
@@ -593,6 +670,14 @@
                 for (let i = from; i <= to; i++) { const q = a[i - off]; if (q != null && q === q) { if (q < lo) lo = q; if (q > hi) hi = q; } }
               }
             }
+            for (const c of this.compares) {
+              c._ratio = 0;
+              let k = from;
+              while (k <= to && !(c.vals[k] > 0)) k++;
+              if (k > to || !this.view[from]) continue;
+              c._ratio = this.view[from].c / c.vals[k]; c._base = c.vals[k];
+              for (let i = k; i <= to; i++) { const q = c.vals[i] * c._ratio; if (q < lo) lo = q; if (q > hi) hi = q; }
+            }
             if (!isFinite(lo) || !isFinite(hi)) { lo = 0; hi = 1; }
             if (p.log && lo <= 0) p.log = false;
             let a = p.log ? Math.log(lo) : lo, z = p.log ? Math.log(hi) : hi;
@@ -602,7 +687,14 @@
             p.fmin = a - r * (vol ? 0.18 : 0.08);
             p.fmax = z + r * 0.08;
             this.scale.fmin = p.fmin; this.scale.fmax = p.fmax;
-          } else { p.fmin = this.scale.fmin; p.fmax = this.scale.fmax; }
+          } else {
+            p.fmin = this.scale.fmin; p.fmax = this.scale.fmax;
+            for (const c of this.compares) {
+              let k = from;
+              while (k <= to && !(c.vals[k] > 0)) k++;
+              c._ratio = k <= to && this.view[from] ? this.view[from].c / c.vals[k] : 0; c._base = c.vals[k];
+            }
+          }
         } else {
           const ind = p.ind, def = K.IND[ind.id];
           let lo = Infinity, hi = -Infinity;
@@ -732,6 +824,7 @@
           }
           this.drawVolume(ctx, p, from, to);
           this.drawSeries(ctx, p, from, to);
+          this.drawCompares(ctx, p, from, to);
           for (const ind of this.indicators) {
             const def = K.IND[ind.id];
             if (!def.overlay || def.volume || def.background || !ind.visible || !ind.result) continue;
@@ -745,6 +838,7 @@
         ctx.restore();
       }
       this.drawAxes(ctx, ticks);
+      this.drawCompareLabels(ctx, from, to);
       if (this.mode === 'replay-pick' && this.mouse && this.mouse.x < pw) {
         const xr = Math.round(this.xOf(Math.round(this.idxF(this.mouse.x)))) + 0.5;
         ctx.fillStyle = 'rgba(79,140,255,0.08)'; ctx.fillRect(xr, 0, pw - xr, ph);
@@ -806,6 +900,35 @@
       ctx.strokeStyle = th.down; ctx.stroke(dnW);
       ctx.fillStyle = th.up; ctx.fill(upB); ctx.fill(hol);
       ctx.fillStyle = th.down; ctx.fill(dnB);
+    }
+    drawCompares(ctx, p, from, to) {
+      const a = Math.max(0, from - 1), z = Math.min(this.view.length - 1, to + 1);
+      for (const c of this.compares) {
+        if (!c._ratio) continue;
+        ctx.beginPath();
+        let on = false;
+        for (let i = a; i <= z; i++) {
+          const q = c.vals[i];
+          if (!(q > 0)) { on = false; continue; }
+          const x = this.xOf(i), y = this.yOf(p, q * c._ratio);
+          if (on) ctx.lineTo(x, y); else { ctx.moveTo(x, y); on = true; }
+        }
+        ctx.strokeStyle = c.color; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+    }
+    drawCompareLabels(ctx, from, to) {
+      const p = this.panes[0];
+      if (!p) return;
+      for (const c of this.compares) {
+        if (!c._ratio) continue;
+        let i = Math.min(to, c.vals.length - 1);
+        while (i >= from && !(c.vals[i] > 0)) i--;
+        if (i < from) continue;
+        const v = c.vals[i] * c._ratio, y = this.yOf(p, v);
+        if (y < p.top || y > p.top + p.h) continue;
+        this.axisLabel(ctx, p, { y, text: this.pfmt(v), bg: c.color, fg: '#fff' });
+      }
     }
     drawVolume(ctx, p, from, to) {
       const ind = this.indicators.find((i) => i.id === 'vol' && i.visible);
@@ -1048,7 +1171,16 @@
     }
     drawCrosshair(ctx) {
       const m = this.mouse, th = this.theme;
-      if (!m || m.x < 0 || m.y < 0 || m.x >= this.plotW || m.y >= this.plotH) return;
+      if (!m || m.x < 0 || m.y < 0 || m.x >= this.plotW || m.y >= this.plotH) {
+        if (this.extT == null || !this.bars.length) return;
+        const x = Math.round(this.xOf(Math.round(this.timeToIdx(this.extT)))) + 0.5;
+        if (x < 0 || x > this.plotW) return;
+        ctx.save();
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = th.cross; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, this.plotH); ctx.stroke();
+        ctx.restore();
+        return;
+      }
       if (this.drag && this.drag.type !== 'pan') return;
       const i = Math.round(this.idxF(m.x));
       const x = Math.round(this.xOf(i)) + 0.5, y = Math.round(m.y) + 0.5;

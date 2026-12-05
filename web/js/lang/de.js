@@ -571,5 +571,20 @@ K.I18N.de = {
  "{0} açılışından beri": "seit Eröffnung {0}",
  "Açılış ({0})": "Eröffnung ({0})",
  "Hacim (günlük)": "Volumen (Tag)",
- "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Die Änderung bezieht sich auf die Eröffnung der Tageskerze (UTC 00:00)."
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Die Änderung bezieht sich auf die Eröffnung der Tageskerze (UTC 00:00).",
+ "En fazla 5 sembol karşılaştırılabilir.": "Es lassen sich höchstens 5 Symbole vergleichen.",
+ "{0} bu zaman diliminde karşılaştırılamıyor.": "{0} lässt sich in diesem Zeitrahmen nicht vergleichen.",
+ "Tek grafik": "Ein Chart",
+ "2 grafik · yan yana": "2 Charts · nebeneinander",
+ "2 grafik · üst üste": "2 Charts · übereinander",
+ "3 grafik": "3 Charts",
+ "4 grafik": "4 Charts",
+ "Sembolü eşitle": "Symbol synchronisieren",
+ "Zaman dilimini eşitle": "Zeitrahmen synchronisieren",
+ "Artı imleci eşitle": "Fadenkreuz synchronisieren",
+ "Grafik düzeni": "Chart-Layout",
+ "Eşitleme": "Synchronisierung",
+ "Karşılaştırılacak sembol": "Symbol zum Vergleichen",
+ "Karşılaştır": "Vergleichen",
+ "Sembol karşılaştır": "Symbol vergleichen"
 };

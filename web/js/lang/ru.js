@@ -572,5 +572,20 @@ K.I18N.ru = {
  "{0} açılışından beri": "с открытия в {0}",
  "Açılış ({0})": "Открытие ({0})",
  "Hacim (günlük)": "Объём (день)",
- "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Изменение считается от открытия дневной свечи (UTC 00:00)."
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Изменение считается от открытия дневной свечи (UTC 00:00).",
+ "En fazla 5 sembol karşılaştırılabilir.": "Можно сравнить не более 5 инструментов.",
+ "{0} bu zaman diliminde karşılaştırılamıyor.": "{0} нельзя сравнить на этом таймфрейме.",
+ "Tek grafik": "Один график",
+ "2 grafik · yan yana": "2 графика · рядом",
+ "2 grafik · üst üste": "2 графика · друг над другом",
+ "3 grafik": "3 графика",
+ "4 grafik": "4 графика",
+ "Sembolü eşitle": "Синхронизировать инструмент",
+ "Zaman dilimini eşitle": "Синхронизировать таймфрейм",
+ "Artı imleci eşitle": "Синхронизировать перекрестие",
+ "Grafik düzeni": "Раскладка графиков",
+ "Eşitleme": "Синхронизация",
+ "Karşılaştırılacak sembol": "Инструмент для сравнения",
+ "Karşılaştır": "Сравнить",
+ "Sembol karşılaştır": "Сравнить инструмент"
 };

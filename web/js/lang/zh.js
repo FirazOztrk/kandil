@@ -573,5 +573,20 @@ K.I18N.zh = {
  "{0} açılışından beri": "自 {0} 开盘以来",
  "Açılış ({0})": "开盘 ({0})",
  "Hacim (günlük)": "成交量（当日）",
- "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "涨跌幅以日K线开盘价（UTC 00:00）为基准计算。"
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "涨跌幅以日K线开盘价（UTC 00:00）为基准计算。",
+ "En fazla 5 sembol karşılaştırılabilir.": "最多可比较 5 个品种。",
+ "{0} bu zaman diliminde karşılaştırılamıyor.": "{0} 无法在此周期下比较。",
+ "Tek grafik": "单图",
+ "2 grafik · yan yana": "2 图 · 左右",
+ "2 grafik · üst üste": "2 图 · 上下",
+ "3 grafik": "3 图",
+ "4 grafik": "4 图",
+ "Sembolü eşitle": "同步品种",
+ "Zaman dilimini eşitle": "同步周期",
+ "Artı imleci eşitle": "同步十字光标",
+ "Grafik düzeni": "图表布局",
+ "Eşitleme": "同步",
+ "Karşılaştırılacak sembol": "要比较的品种",
+ "Karşılaştır": "比较",
+ "Sembol karşılaştır": "比较品种"
 };

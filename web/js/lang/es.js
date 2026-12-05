@@ -571,5 +571,20 @@ K.I18N.es = {
  "{0} açılışından beri": "desde la apertura de las {0}",
  "Açılış ({0})": "Apertura ({0})",
  "Hacim (günlük)": "Volumen (día)",
- "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "El cambio se mide desde la apertura de la vela diaria (UTC 00:00)."
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "El cambio se mide desde la apertura de la vela diaria (UTC 00:00).",
+ "En fazla 5 sembol karşılaştırılabilir.": "Puedes comparar hasta 5 símbolos.",
+ "{0} bu zaman diliminde karşılaştırılamıyor.": "{0} no se puede comparar en este intervalo.",
+ "Tek grafik": "Un gráfico",
+ "2 grafik · yan yana": "2 gráficos · lado a lado",
+ "2 grafik · üst üste": "2 gráficos · apilados",
+ "3 grafik": "3 gráficos",
+ "4 grafik": "4 gráficos",
+ "Sembolü eşitle": "Sincronizar símbolo",
+ "Zaman dilimini eşitle": "Sincronizar intervalo",
+ "Artı imleci eşitle": "Sincronizar cursor",
+ "Grafik düzeni": "Diseño de gráficos",
+ "Eşitleme": "Sincronización",
+ "Karşılaştırılacak sembol": "Símbolo para comparar",
+ "Karşılaştır": "Comparar",
+ "Sembol karşılaştır": "Comparar símbolo"
 };

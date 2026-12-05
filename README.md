@@ -25,6 +25,8 @@
 - **More live markets:** 100+ US stocks and ETFs (IWM, SMH, IBIT, GDX…), Asian stocks (Samsung, SK Hynix, Tencent, Xiaomi, BYD), natural gas and emerging-market FX (BRL, MXN, ZAR, ARS).
 - **Popular ratios:** gold/silver, gold/oil, copper/gold, gold/platinum, BTC/gold, S&P 500/gold, QQQ/SPY and IWM/SPY.
 - **Turkish gold:** gram, quarter, half, full and Republic gold coins, 22/18/14K and gold ounce in TRY (theoretical pure-gold value).
+- **Multi-chart layouts:** 1, 2 (side by side or stacked), 3 or 4 charts, each with its own symbol, timeframe and indicators. Symbol, timeframe and crosshair can be synced.
+- **Symbol comparison:** overlay up to 5 symbols on a chart; the scale switches to % change from the first visible bar.
 - **16 timeframes** from 1 second to 1 month. Star your favourites to keep them on the top bar.
 - **6 chart types:** candles, hollow candles, Heikin Ashi, bars, line and area. Log, percent and inverted price scales are available.
 - **29 indicators:**

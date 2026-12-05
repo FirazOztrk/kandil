@@ -25,6 +25,8 @@
 - **Daha fazla canlı piyasa:** 100'ü aşkın ABD hissesi ve ETF (IWM, SMH, IBIT, GDX…), Asya hisseleri (Samsung, SK Hynix, Tencent, Xiaomi, BYD), doğal gaz ve gelişen piyasa kurları (BRL, MXN, ZAR, ARS).
 - **Popüler oranlar:** altın/gümüş, altın/petrol, bakır/altın, altın/platin, BTC/altın, S&P 500/altın, QQQ/SPY ve IWM/SPY.
 - **Türk altınları:** gram, çeyrek, yarım, tam ve Cumhuriyet altını, 22/18/14 ayar ve ons altın TL (teorik has değer).
+- **Çoklu grafik düzeni:** 1, 2 (yan yana ya da üst üste), 3 veya 4 grafik; her birinin sembolü, zaman dilimi ve göstergeleri ayrı. Sembol, zaman dilimi ve artı imleç eşitlenebilir.
+- **Sembol karşılaştırma:** bir grafiğe en fazla 5 sembol eklenir; ölçek, görünen ilk bara göre yüzde değişime geçer.
 - **16 zaman dilimi**, 1 saniyeden 1 aya kadar. Sık kullandıklarınızı yıldızlayıp üst çubuğa ekleyebilirsiniz.
 - **6 grafik tipi:** mum, içi boş mum, Heikin Ashi, çubuk, çizgi ve alan. Logaritmik, yüzde ve ters fiyat ölçeği de var.
 - **29 gösterge:**

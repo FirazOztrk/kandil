@@ -570,5 +570,20 @@ K.I18N.en = {
  "{0} açılışından beri": "since the {0} open",
  "Açılış ({0})": "Open ({0})",
  "Hacim (günlük)": "Volume (day)",
- "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Change is measured from the daily candle open (UTC 00:00)."
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Change is measured from the daily candle open (UTC 00:00).",
+ "En fazla 5 sembol karşılaştırılabilir.": "You can compare up to 5 symbols.",
+ "{0} bu zaman diliminde karşılaştırılamıyor.": "{0} can't be compared on this timeframe.",
+ "Tek grafik": "Single chart",
+ "2 grafik · yan yana": "2 charts · side by side",
+ "2 grafik · üst üste": "2 charts · stacked",
+ "3 grafik": "3 charts",
+ "4 grafik": "4 charts",
+ "Sembolü eşitle": "Sync symbol",
+ "Zaman dilimini eşitle": "Sync timeframe",
+ "Artı imleci eşitle": "Sync crosshair",
+ "Grafik düzeni": "Chart layout",
+ "Eşitleme": "Sync",
+ "Karşılaştırılacak sembol": "Symbol to compare",
+ "Karşılaştır": "Compare",
+ "Sembol karşılaştır": "Compare symbol"
 };

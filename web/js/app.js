@@ -96,22 +96,68 @@
   K.store.del('watchlist'); K.store.del('wlCollapsed');
   let alerts = K.store.get('alerts', []) || [];
   const ticks = {}, lastPrice = {}, precCache = {}, wlSubs = {}, alertSubs = {};
-  let curSym = null, barUnsub = null, detUnsub = null, loadSeq = 0, unseen = 0, tfMoreBtn = null;
+  let curSym = null, detUnsub = null, unseen = 0, tfMoreBtn = null;
 
-  // ---------- grafik ----------
-  const chart = new K.Chart($('#chart'));
-  chart.type = state.type;
+  // ---------- grafikler (çoklu grafik düzeni) ----------
+  // Her yuva kendi sembolü, zaman dilimi, göstergeleri ve karşılaştırmalarıyla bağımsız bir grafiktir.
+  // Üst çubuk ve paneller etkin yuvaya uygulanır; `chart` her zaman etkin grafiği gösterir.
+  const LAYOUTS = { '1': 1, '2v': 2, '2h': 2, '3': 3, '4': 4 }, LAY_ORDER = ['1', '2v', '2h', '3', '4'];
+  state.layout = LAYOUTS[saved.layout] ? saved.layout : '1';
+  state.sync = Object.assign({ symbol: false, tf: false, cross: true }, saved.sync || {});
+  state.slots = Array.isArray(saved.slots) ? saved.slots : [];
+  const slots = [], chartHandlers = [];
+  let active = null, chart = null;
+  const indCfg = (c) => c.indicators.map((i) => ({ id: i.id, params: i.params, visible: i.visible, uid: i.uid }));
+  // Etkin olmayan grafiklerden yalnızca yuvaya özgü / zararsız olaylar işlenir; kullanıcı etkileşimi grafiği etkinleştirir.
+  const SLOT_EVENTS = new Set(['needhistory', 'drawings', 'indicators', 'layout', 'crosshair']);
+  const ACTIVATE_EVENTS = new Set(['interact', 'symbol-click', 'indicator-settings', 'contextmenu', 'compare-remove']);
+  const wrapH = (slot, ev, fn) => (...a) => {
+    if (ACTIVATE_EVENTS.has(ev)) activate(slot);
+    else if (slot !== active && !SLOT_EVENTS.has(ev)) return undefined;
+    return fn(...a, slot);
+  };
+  function onChart(ev, fn) {
+    chartHandlers.push([ev, fn]);
+    slots.forEach((sl) => sl.chart.on(ev, wrapH(sl, ev, fn)));
+  }
+  function createSlot(cfg, el, loading) {
+    if (!el) {
+      el = K.h('div', { class: 'chart-cell' });
+      loading = K.h('div', { class: 'chart-loading hidden' }, '<div class="spinner"></div>');
+      el.appendChild(loading);
+      $('#charts').appendChild(el);
+    }
+    const c = new K.Chart(el);
+    c.type = state.type;
+    c.setTheme(state.theme);
+    if (cfg.weights) c.weights = Object.assign({ main: 3 }, cfg.weights);
+    (cfg.indicators || DEFAULT_INDS).forEach((i) => c.addIndicator(i.id, i.params, { visible: i.visible, uid: i.uid }));
+    Object.assign(c.drawings, state.draw);
+    const slot = { chart: c, el, loading, sym: null, tf: K.TF[cfg.tf] ? cfg.tf : state.tf, seq: 0, unsub: null, cmp: [] };
+    (cfg.cmp || []).forEach((x) => { if (K.findSymbol(x)) slot.cmp.push({ s: x, color: null, un: null, seq: 0 }); });
+    chartHandlers.forEach(([ev, fn]) => c.on(ev, wrapH(slot, ev, fn)));
+    slots.push(slot);
+    return slot;
+  }
+  const slot0 = createSlot(Object.assign({ indicators: state.indicators, weights: state.weights, tf: state.tf }, state.slots[0] || {}), $('#chart'), $('#chartLoading'));
+  active = slot0; chart = slot0.chart;
   chart.scale.log = state.log;
   chart.scale.pct = state.pct;
   chart.scale.invert = state.invert;
-  if (state.weights) chart.weights = Object.assign({ main: 3 }, state.weights);
-  state.indicators.forEach((i) => chart.addIndicator(i.id, i.params, { visible: i.visible, uid: i.uid }));
-  Object.assign(chart.drawings, state.draw);
 
   function saveState() {
-    state.indicators = chart.indicators.map((i) => ({ id: i.id, params: i.params, visible: i.visible, uid: i.uid }));
-    state.weights = chart.weights;
+    if (!slots.length) return;
+    const p0 = slots[0].chart;
+    state.indicators = indCfg(p0);
+    state.weights = p0.weights;
     state.draw = { magnet: chart.drawings.magnet, locked: chart.drawings.locked, hidden: chart.drawings.hidden };
+    // kapatılan yuvaların ayarları korunur: düzen yeniden açılınca aynı semboller gelir
+    // henüz veri yüklenmemiş yuvanın kayıtlı ayarı korunur (başlangıçta sembol kaybolmasın)
+    state.slots = slots.map((sl, i) => (sl.sym
+      ? { symbol: sl.sym.s, tf: sl.tf, indicators: indCfg(sl.chart), weights: sl.chart.weights, cmp: sl.cmp.map((e) => e.s) }
+      : state.slots[i] || { tf: sl.tf }))
+      .concat(state.slots.slice(slots.length));
+    state.active = Math.max(0, slots.indexOf(active));
     K.store.set('state', state);
   }
 
@@ -130,54 +176,215 @@
   // ---------- yükleme ----------
   async function load(s, tf, opts) {
     opts = opts || {};
+    const slot = opts.slot || active, isAct = slot === active, c = slot.chart;
     const sym = K.findSymbol(s) || K.findSymbol('BTCUSDT');
     if (!tfOk(sym, tf)) {
       if (sym.dailyOnly) { toast(K.TF[tf].name + K.t(' bu sembolde yok'), K.t('Bu gösterge yalnızca günlük veriye sahip; 1 güne geçildi.'), '', 3500); tf = '1d'; }
       else { toast(K.TF[tf].name + K.t(' bu sembolde yok'), K.t('Saniyelik veri yalnızca Binance spot sembollerinde var; 1 dakikaya geçildi.'), '', 3500); tf = '1m'; }
     }
-    const changed = !curSym || curSym.s !== sym.s;
-    curSym = sym; state.symbol = sym.s; state.tf = tf; saveState();
-    const seq = ++loadSeq;
-    if (barUnsub) { barUnsub(); barUnsub = null; }
-    $('#chartLoading').classList.remove('hidden');
-    $('#symText').textContent = sym.s;
-    updateTF(); markActiveRow();
-    if (changed) { subscribeDetails(sym); renderDrawbar(null); }
+    const changed = !slot.sym || slot.sym.s !== sym.s;
+    slot.sym = sym; slot.tf = tf;
+    if (isAct) { curSym = sym; state.symbol = sym.s; state.tf = tf; }
+    saveState();
+    const seq = ++slot.seq;
+    if (slot.unsub) { slot.unsub(); slot.unsub = null; }
+    slot.loading.classList.remove('hidden');
+    if (isAct) {
+      $('#symText').textContent = sym.s;
+      updateTF(); markActiveRow();
+      if (changed) { subscribeDetails(sym); renderDrawbar(null); }
+    }
+    // Eşitleme: etkin grafikte sembol / zaman dilimi değişince diğer grafiklere uygula
+    if (isAct && !opts.noSync) applySync();
     let res;
     try { res = await K.feed.history(sym, tf, { count: opts.count || 1000 }); }
     catch (e) { console.error(e); res = { bars: [] }; }
-    if (seq !== loadSeq) return;
-    $('#chartLoading').classList.add('hidden');
+    if (seq !== slot.seq) return;
+    slot.loading.classList.add('hidden');
     if (!res.bars.length) { toast(K.t('Veri alınamadı'), sym.s + K.t(' için veri bulunamadı.'), 'err'); return; }
     const prec = precOf(sym, res.bars[res.bars.length - 1].c);
-    chart.drawings.load(K.store.get('draw.' + sym.s, []));
-    chart.alerts = alerts.filter((a) => a.sym === sym.s);
-    chart.setData(sym, tf, res.bars, prec, res.live);
-    if (opts.fitFrom != null) chart.fitFrom(opts.fitFrom);
-    updateChartTrade(); renderReplayBar();
-    if (state.panel === 'trade') renderPaper();
-    barUnsub = K.feed.subscribeBars(sym, tf, (bar) => {
-      if (seq !== loadSeq) return;
-      chart.updateBar(bar);
+    c.drawings.load(K.store.get('draw.' + sym.s, []));
+    c.alerts = alerts.filter((a) => a.sym === sym.s);
+    c.setData(sym, tf, res.bars, prec, res.live);
+    if (opts.fitFrom != null) c.fitFrom(opts.fitFrom);
+    if (slot === active) {
+      updateChartTrade(); renderReplayBar();
+      if (state.panel === 'trade') renderPaper();
+    }
+    slot.unsub = K.feed.subscribeBars(sym, tf, (bar) => {
+      if (seq !== slot.seq) return;
+      c.updateBar(bar);
       onPrice(sym.s, bar.c);
     });
-    updateStatus(); renderDetails();
+    loadCompares(slot);
+    if (slot === active) { updateStatus(); renderDetails(); }
   }
 
-  chart.on('needhistory', async () => {
-    if (!curSym || chart.loadingMore || chart.historyDone || !chart.bars.length) return;
-    const first = chart.bars[0];
-    if (chart.bars.length > 20000 || (!chart.live && first.t < Date.UTC(2005, 0, 1))) { chart.historyDone = true; return; }
-    chart.loadingMore = true;
-    const seq = loadSeq;
+  onChart('needhistory', async (slot) => {
+    const c = slot.chart;
+    if (!slot.sym || c.loadingMore || c.historyDone || !c.bars.length) return;
+    const first = c.bars[0];
+    if (c.bars.length > 20000 || (!c.live && first.t < Date.UTC(2005, 0, 1))) { c.historyDone = true; return; }
+    c.loadingMore = true;
+    const seq = slot.seq;
     try {
-      const res = await K.feed.history(curSym, state.tf, { endTime: first.t - 1, count: 1000, anchor: first.o });
-      if (seq !== loadSeq) return;
-      const older = res.bars.filter((b) => b.t < chart.bars[0].t);
-      if (!older.length) chart.historyDone = true; else chart.prepend(older);
-    } catch (e) { chart.historyDone = true; }
-    finally { if (seq === loadSeq) chart.loadingMore = false; }
+      const res = await K.feed.history(slot.sym, slot.tf, { endTime: first.t - 1, count: 1000, anchor: first.o });
+      if (seq !== slot.seq) return;
+      const older = res.bars.filter((b) => b.t < c.bars[0].t);
+      if (!older.length) c.historyDone = true;
+      else { c.prepend(older); extendCompares(slot); }
+    } catch (e) { c.historyDone = true; }
+    finally { if (seq === slot.seq) c.loadingMore = false; }
   });
+
+  // ---------- sembol karşılaştırma ----------
+  const CMP_COLORS = ['#f5a524', '#c86bfa', '#22c1c3', '#ef5350', '#26a69a', '#4f8cff'];
+  function openCompare() {
+    if (!curSym) return;
+    if (active.cmp.length >= 5) { toast(K.t('En fazla 5 sembol karşılaştırılabilir.'), '', '', 2500); return; }
+    openSearch('', (sym) => addCompare(active, sym.s));
+  }
+  function addCompare(slot, s) {
+    if (!K.findSymbol(s) || (slot.sym && slot.sym.s === s) || slot.cmp.some((e) => e.s === s) || slot.cmp.length >= 5) return;
+    const e = { s, color: null, un: null, seq: 0 };
+    slot.cmp.push(e);
+    loadCompare(slot, e);
+    saveState();
+  }
+  async function loadCompare(slot, e) {
+    const seq = ++e.seq;
+    if (e.un) { e.un(); e.un = null; }
+    const sym = K.findSymbol(e.s), c = slot.chart, tf = slot.tf;
+    if (!sym || !slot.sym) return;
+    if (!e.color) { const used = slot.cmp.map((x) => x.color); e.color = CMP_COLORS.find((x) => !used.includes(x)) || CMP_COLORS[0]; }
+    if (!tfOk(sym, tf)) { c.removeCompare(e.s); toast(K.t('{0} bu zaman diliminde karşılaştırılamıyor.', e.s), '', '', 3000); return; }
+    let res;
+    try { res = await K.feed.history(sym, tf, { count: K.clamp(c.bars.length, 300, 5000) }); } catch (err) { return; }
+    if (seq !== e.seq || !slot.cmp.includes(e) || slots.indexOf(slot) < 0) return;
+    c.setCompare(e.s, sym, res.bars, e.color);
+    e.un = K.feed.subscribeBars(sym, tf, (bar) => { if (seq === e.seq) c.updateCompareBar(e.s, bar); });
+    extendCompares(slot);
+  }
+  function loadCompares(slot) {
+    slot.chart.compares = slot.chart.compares.filter((x) => slot.cmp.some((e) => e.s === x.s));
+    slot.cmp.forEach((e) => loadCompare(slot, e));
+  }
+  // Ana grafik daha eski barlara kaydırılınca karşılaştırma verisini de geriye uzat
+  async function extendCompares(slot) {
+    const c = slot.chart;
+    if (!c.bars.length) return;
+    for (const e of slot.cmp) {
+      const cc = c.compares.find((x) => x.s === e.s);
+      if (!cc || !cc.bars.length || cc.bars[0].t <= c.bars[0].t || cc.done) continue;
+      const seq = e.seq;
+      try {
+        const res = await K.feed.history(K.findSymbol(e.s), slot.tf, { endTime: cc.bars[0].t - 1, count: 1000, anchor: cc.bars[0].o });
+        if (seq !== e.seq) continue;
+        if (!res.bars.length) cc.done = true; else c.prependCompare(e.s, res.bars);
+      } catch (err) { cc.done = true; }
+    }
+  }
+  function removeCompare(slot, s) {
+    const e = slot.cmp.find((x) => x.s === s);
+    if (e) { e.seq++; if (e.un) e.un(); }
+    slot.cmp = slot.cmp.filter((x) => x !== e);
+    slot.chart.removeCompare(s);
+    saveState();
+  }
+  onChart('compare-remove', (s, slot) => removeCompare(slot, s));
+
+  // ---------- çoklu grafik: etkin grafik, düzen ve eşitleme ----------
+  function activate(slot) {
+    if (!slot || active === slot || slots.indexOf(slot) < 0) return;
+    const prev = chart;
+    if (prev.inReplay || prev.mode === 'replay-pick') { replayPause(); prev.mode = null; if (prev.inReplay) prev.stopReplay(); else prev.emit('replay', false); }
+    prev.drawings.select(null);
+    if (prev.drawings.tool !== 'cross') prev.drawings.setTool('cross');
+    prev.tradeLines = []; prev.execs = []; prev.invalidate();
+    active = slot; chart = slot.chart;
+    slots.forEach((sl) => sl.el.classList.toggle('active', sl === slot));
+    slot.el.append($('#drawbar'), $('#replaybar'), $('#tradebox'), $('#drawFab'));
+    if (slot.sym) {
+      curSym = slot.sym; state.symbol = slot.sym.s; state.tf = slot.tf;
+      $('#symText').textContent = curSym.s;
+      subscribeDetails(curSym);
+      if (lastPrice[curSym.s] != null) updateTitle(lastPrice[curSym.s]);
+    }
+    updateTF(); markActiveRow(); renderDrawbar(null); updateTools(); updateScaleBtns(); updateStatus(); renderDetails();
+    updateChartTrade(); renderReplayBar();
+    if (state.panel === 'trade') renderPaper();
+    saveState();
+  }
+  const DEF_SYMS = ['ETHUSDT', 'XAUUSD', 'SOLUSDT'];
+  function setLayout(id) {
+    const n = LAYOUTS[id] || 1;
+    state.layout = LAYOUTS[id] ? id : '1';
+    while (slots.length > n) destroySlot(slots[slots.length - 1]);
+    while (slots.length < n) {
+      const i = slots.length, cfg = state.slots[i] || {};
+      const sl = createSlot(Object.assign({ indicators: indCfg(chart), tf: state.tf }, cfg));
+      const sym = K.findSymbol(cfg.symbol) ? cfg.symbol : DEF_SYMS[(i - 1) % DEF_SYMS.length];
+      load(state.sync.symbol && curSym ? curSym.s : sym, state.sync.tf ? state.tf : sl.tf, { slot: sl, noSync: true });
+    }
+    $('#charts').className = 'lay-' + state.layout + (n > 1 ? ' multi' : '');
+    slots.forEach((sl) => sl.el.classList.toggle('active', sl === active));
+    buildLayoutMenu();
+    saveState();
+  }
+  function destroySlot(sl) {
+    if (sl === slots[0]) return;
+    if (sl === active) activate(slots[0]);
+    sl.seq++;
+    if (sl.unsub) sl.unsub();
+    sl.cmp.forEach((e) => { e.seq++; if (e.un) e.un(); });
+    sl.chart.destroy();
+    sl.el.remove();
+    slots.splice(slots.indexOf(sl), 1);
+  }
+  function applySync() {
+    if (!curSym || slots.length < 2) return;
+    slots.forEach((o) => {
+      if (o === active || !o.sym) return;
+      const s = state.sync.symbol ? curSym.s : o.sym.s, tf = state.sync.tf ? state.tf : o.tf;
+      if (s !== o.sym.s || tf !== o.tf) load(s, tf, { slot: o, noSync: true });
+    });
+  }
+  onChart('crosshair', (t, slot) => {
+    if (!state.sync.cross || slots.length < 2) return;
+    slots.forEach((o) => { if (o !== slot) o.chart.setExtCross(t); });
+  });
+  const LAY_ICONS = {
+    '1': '<rect x="3" y="4" width="18" height="16" rx="1.5"/>',
+    '2v': '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/>',
+    '2h': '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h18"/>',
+    '3': '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M12 12h9"/>',
+    '4': '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M3 12h18"/>',
+  };
+  const LAY_NAMES = { '1': K.t('Tek grafik'), '2v': K.t('2 grafik · yan yana'), '2h': K.t('2 grafik · üst üste'), '3': K.t('3 grafik'), '4': K.t('4 grafik') };
+  const SYNC_NAMES = [['symbol', K.t('Sembolü eşitle')], ['tf', K.t('Zaman dilimini eşitle')], ['cross', K.t('Artı imleci eşitle')]];
+  function toggleSync(k) {
+    state.sync[k] = !state.sync[k];
+    if (k === 'cross') { if (!state.sync.cross) slots.forEach((sl) => sl.chart.setExtCross(null)); } else applySync();
+    buildLayoutMenu(); saveState();
+  }
+  function buildLayoutMenu() {
+    const menu = $('#layMenu');
+    menu.innerHTML = '<div class="dd-label">' + K.esc(K.t('Grafik düzeni')) + '</div>';
+    LAY_ORDER.forEach((id) => {
+      const b = K.h('button', { class: 'dd-item' + (state.layout === id ? ' active' : '') }, svg(LAY_ICONS[id]) + K.esc(LAY_NAMES[id]));
+      b.onclick = () => { closeMenus(); setLayout(id); };
+      menu.appendChild(b);
+    });
+    menu.appendChild(K.h('div', { class: 'dd-label' }, K.esc(K.t('Eşitleme'))));
+    SYNC_NAMES.forEach(([k, name]) => {
+      const b = K.h('button', { class: 'dd-item' }, `<span class="chk">${state.sync[k] ? '✓' : ''}</span>` + K.esc(name));
+      b.onclick = (e) => { e.stopPropagation(); toggleSync(k); };
+      menu.appendChild(b);
+    });
+    $('#layBtn').innerHTML = svg(LAY_ICONS[state.layout]);
+  }
+  $('#layBtn').onclick = (e) => { e.stopPropagation(); toggleMenu($('#layMenu')); };
+  $('#cmpBtn').onclick = openCompare;
 
   // ---------- fiyat ve alarmlar ----------
   function onPrice(s, price) {
@@ -203,8 +410,7 @@
   }
   function saveAlerts() {
     K.store.set('alerts', alerts);
-    chart.alerts = curSym ? alerts.filter((a) => a.sym === curSym.s) : [];
-    chart.invalidate();
+    slots.forEach((sl) => { sl.chart.alerts = sl.sym ? alerts.filter((a) => a.sym === sl.sym.s) : []; sl.chart.invalidate(); });
     renderAlerts();
     syncAlertSubs();
   }
@@ -569,7 +775,8 @@
       t.onclick = () => { cat = k; $$('.tab', tabs).forEach((x) => x.classList.remove('active')); t.classList.add('active'); update(); inp.focus(); };
       tabs.appendChild(t);
     });
-    const m = modal({ title: mode === 'add' ? '"' + K.esc(activeList().name) + K.t('" listesine sembol ekle') : K.t('Sembol ara'), body: wrap });
+    const pick = typeof mode === 'function' ? mode : null;
+    const m = modal({ title: pick ? K.t('Karşılaştırılacak sembol') : mode === 'add' ? '"' + K.esc(activeList().name) + K.t('" listesine sembol ekle') : K.t('Sembol ara'), body: wrap });
     function update() {
       const q = K.trLower(inp.value.trim());
       results = K.SYMBOLS.filter((s) => (cat === 'all' || s.type === cat) && (!q || K.trLower(s.s).includes(q) || K.trLower(s.name).includes(q)));
@@ -598,6 +805,7 @@
     }
     function choose(s) {
       if (s.virtual) { s = K.ensureCoin(s.s, s.price); if (!s) return; }
+      if (pick) { m.close(); pick(s); return; }
       if (mode === 'add') { addToWatchlist(s.s); render(); toast(s.s + ' → ' + activeList().name, K.t('Listeye eklendi'), 'ok', 1800); }
       else { m.close(); load(s.s, state.tf); }
     }
@@ -718,7 +926,7 @@
     modal({ title: K.t('Klavye kısayolları'), cls: 'sm', body: `<div class="keys">${rows.map((r) => `<span>${r[0]}</span><kbd>${r[1]}</kbd>`).join('')}</div>` });
   }
 
-  chart.on('textedit', (initial, cb) => {
+  onChart('textedit', (initial, cb) => {
     const inp = K.h('input', { class: 'inp', placeholder: K.t('Metin yazın…'), maxlength: '120' });
     inp.value = initial || '';
     const ok = () => { const v = inp.value.trim(); m.close(); cb(v); };
@@ -756,18 +964,18 @@
     del.onclick = () => chart.drawings.remove(it);
     bar.appendChild(del);
   }
-  chart.on('select', renderDrawbar);
-  chart.on('drawings', (items) => { if (curSym) K.store.set('draw.' + curSym.s, items); });
-  chart.on('tool', updateTools);
-  chart.on('indicators', saveState);
-  chart.on('layout', saveState);
-  chart.on('scale', updateScaleBtns);
-  chart.on('symbol-click', () => openSearch(''));
-  chart.on('indicator-settings', openIndSettings);
-  chart.on('interact', () => { hideCtx(); closeMenus(); });
+  onChart('select', renderDrawbar);
+  onChart('drawings', (items, slot) => { if (slot.sym) K.store.set('draw.' + slot.sym.s, items); });
+  onChart('tool', updateTools);
+  onChart('indicators', saveState);
+  onChart('layout', saveState);
+  onChart('scale', updateScaleBtns);
+  onChart('symbol-click', () => openSearch(''));
+  onChart('indicator-settings', openIndSettings);
+  onChart('interact', () => { hideCtx(); closeMenus(); });
 
   // ---------- bağlam menüsü ----------
-  chart.on('contextmenu', (info) => {
+  onChart('contextmenu', (info) => {
     const items = [];
     if (info.hit) {
       const it = info.hit.item;
@@ -889,7 +1097,7 @@
     menu.innerHTML = ('<div class="dd-label">' + K.t('Grafik tipi') + '</div>');
     CHART_TYPES.forEach(([id, name, ico]) => {
       const b = K.h('button', { class: 'dd-item' + (state.type === id ? ' active' : '') }, svg(ico) + name);
-      b.onclick = () => { state.type = id; chart.setType(id); saveState(); closeMenus(); buildTypeMenu(); };
+      b.onclick = () => { state.type = id; slots.forEach((sl) => sl.chart.setType(id)); saveState(); closeMenus(); buildTypeMenu(); };
       menu.appendChild(b);
     });
     const cur = CHART_TYPES.find((t) => t[0] === state.type);
@@ -906,9 +1114,13 @@
       if (t.tg) {
         b.dataset.tg = t.tg;
         b.onclick = () => {
-          chart.drawings[t.tg] = !chart.drawings[t.tg];
-          if (t.tg === 'hidden' && chart.drawings.hidden) chart.drawings.select(null);
-          saveState(); updateTools(); chart.invalidate();
+          const v = !chart.drawings[t.tg];
+          slots.forEach((sl) => {
+            sl.chart.drawings[t.tg] = v;
+            if (t.tg === 'hidden' && v) sl.chart.drawings.select(null);
+            sl.chart.invalidate();
+          });
+          saveState(); updateTools();
         };
       }
       if (t.act === 'clear') b.onclick = () => { if (chart.drawings.items.length) { chart.drawings.clear(); toast(K.t('Çizimler kaldırıldı'), K.t('Geri almak için Ctrl+Z'), '', 2500); } };
@@ -975,7 +1187,7 @@
     document.body.className = 'theme-' + state.theme;
     $('#app').classList.remove('theme-dark', 'theme-light');
     $('#app').classList.add('theme-' + state.theme);
-    chart.setTheme(state.theme);
+    slots.forEach((sl) => sl.chart.setTheme(state.theme));
   }
   function toast(title, msg, kind, ms) {
     const t = K.h('div', { class: 'toast ' + (kind || '') }, `<div class="tt">${K.esc(title)}</div>${msg ? `<div class="tm">${K.esc(msg)}</div>` : ''}`);
@@ -1022,6 +1234,7 @@
     };
     act(K.t('Göstergeler'), icoOf('indBtn'), openIndicators);
     act(K.t('Çizim araçları'), icoOf('drawFab'), () => toggleTools(), $('#app').classList.contains('tools-open'));
+    act(K.t('Karşılaştır'), icoOf('cmpBtn'), openCompare);
     act(K.t('Alarm'), icoOf('alertBtn'), () => openAlertModal());
     act(K.t('Tekrar'), icoOf('replayBtn'), () => $('#replayBtn').click(), $('#replayBtn').classList.contains('active'));
     act(K.t('Tarayıcı'), icoOf('scanBtn'), openScanner);
@@ -1034,10 +1247,23 @@
     const types = K.h('div', { class: 'more-chips' });
     CHART_TYPES.forEach(([id, name, ico]) => {
       const b = K.h('button', { class: 'chip' + (state.type === id ? ' active' : '') }, svg(ico) + '<span>' + K.esc(name) + '</span>');
-      b.onclick = () => { m.close(); state.type = id; chart.setType(id); saveState(); buildTypeMenu(); };
+      b.onclick = () => { m.close(); state.type = id; slots.forEach((sl) => sl.chart.setType(id)); saveState(); buildTypeMenu(); };
       types.appendChild(b);
     });
     wrap.appendChild(types);
+    wrap.appendChild(K.h('div', { class: 'more-label' }, K.esc(K.t('Grafik düzeni'))));
+    const lays = K.h('div', { class: 'more-chips' });
+    LAY_ORDER.forEach((id) => {
+      const b = K.h('button', { class: 'chip' + (state.layout === id ? ' active' : '') }, svg(LAY_ICONS[id]) + '<span>' + K.esc(LAY_NAMES[id]) + '</span>');
+      b.onclick = () => { m.close(); setLayout(id); };
+      lays.appendChild(b);
+    });
+    SYNC_NAMES.forEach(([k, name]) => {
+      const b = K.h('button', { class: 'chip' + (state.sync[k] ? ' active' : '') }, (state.sync[k] ? '✓ ' : '') + K.esc(name));
+      b.onclick = () => { m.close(); toggleSync(k); };
+      lays.appendChild(b);
+    });
+    wrap.appendChild(lays);
     wrap.appendChild(K.h('div', { class: 'more-label' }, K.esc(K.t('Dil'))));
     const langs = K.h('div', { class: 'more-chips' });
     Object.keys(K.LANGS).forEach((l) => {
@@ -1127,7 +1353,7 @@
   function renderReplayBar() {
     const bar = $('#replaybar'), on = chart.inReplay, pick = chart.mode === 'replay-pick';
     $('#replayBtn').classList.toggle('active', on || pick);
-    $('#chart').classList.toggle('replaying', on || pick);
+    slots.forEach((sl) => sl.el.classList.toggle('replaying', sl === active && (on || pick)));
     if (!on && !pick) { bar.classList.add('hidden'); return; }
     bar.classList.remove('hidden');
     if (pick) {
@@ -1154,7 +1380,7 @@
       };
     });
   }
-  chart.on('replay', (on) => { if (!on) replayPause(); renderReplayBar(); });
+  onChart('replay', (on) => { if (!on) replayPause(); renderReplayBar(); });
   $('#replayBtn').onclick = () => {
     if (chart.inReplay || chart.mode === 'replay-pick') { replayPause(); chart.stopReplay(); return; }
     if (!chart.bars.length) return;
@@ -1462,11 +1688,15 @@
     $('#symText').textContent = state.symbol;
     await K.feed.probe();
     renderWatchlist();
-    await load(state.symbol, state.tf);
+    const c0 = state.slots[0] || {};
+    await load(K.findSymbol(c0.symbol) ? c0.symbol : state.symbol, K.TF[c0.tf] ? c0.tf : state.tf, { noSync: true });
+    if (state.layout !== '1') setLayout(state.layout); else buildLayoutMenu();
+    const ai = +saved.active || 0;
+    if (slots[ai]) activate(slots[ai]);
     syncAlertSubs();
     syncTradeSubs();
   }
   init();
 
-  K.app = { chart, load, state, openSearch, openAlertModal, addAlert, toast, get alerts() { return alerts; } };
+  K.app = { get chart() { return chart; }, get slots() { return slots; }, setLayout, addCompare: (s) => addCompare(active, s), load, state, openSearch, openAlertModal, addAlert, toast, get alerts() { return alerts; } };
 })(window.K);

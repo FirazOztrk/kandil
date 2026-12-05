@@ -581,3 +581,18 @@ Tüm araçlar	All tools	Alle Werkzeuge	Todas las herramientas	Все инстр�
 Açılış ({0})	Open ({0})	Eröffnung ({0})	Apertura ({0})	Открытие ({0})	开盘 ({0})
 Hacim (günlük)	Volume (day)	Volumen (Tag)	Volumen (día)	Объём (день)	成交量（当日）
 Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.	Change is measured from the daily candle open (UTC 00:00).	Die Änderung bezieht sich auf die Eröffnung der Tageskerze (UTC 00:00).	El cambio se mide desde la apertura de la vela diaria (UTC 00:00).	Изменение считается от открытия дневной свечи (UTC 00:00).	涨跌幅以日K线开盘价（UTC 00:00）为基准计算。
+En fazla 5 sembol karşılaştırılabilir.	You can compare up to 5 symbols.	Es lassen sich höchstens 5 Symbole vergleichen.	Puedes comparar hasta 5 símbolos.	Можно сравнить не более 5 инструментов.	最多可比较 5 个品种。
+{0} bu zaman diliminde karşılaştırılamıyor.	{0} can't be compared on this timeframe.	{0} lässt sich in diesem Zeitrahmen nicht vergleichen.	{0} no se puede comparar en este intervalo.	{0} нельзя сравнить на этом таймфрейме.	{0} 无法在此周期下比较。
+Tek grafik	Single chart	Ein Chart	Un gráfico	Один график	单图
+2 grafik · yan yana	2 charts · side by side	2 Charts · nebeneinander	2 gráficos · lado a lado	2 графика · рядом	2 图 · 左右
+2 grafik · üst üste	2 charts · stacked	2 Charts · übereinander	2 gráficos · apilados	2 графика · друг над другом	2 图 · 上下
+3 grafik	3 charts	3 Charts	3 gráficos	3 графика	3 图
+4 grafik	4 charts	4 Charts	4 gráficos	4 графика	4 图
+Sembolü eşitle	Sync symbol	Symbol synchronisieren	Sincronizar símbolo	Синхронизировать инструмент	同步品种
+Zaman dilimini eşitle	Sync timeframe	Zeitrahmen synchronisieren	Sincronizar intervalo	Синхронизировать таймфрейм	同步周期
+Artı imleci eşitle	Sync crosshair	Fadenkreuz synchronisieren	Sincronizar cursor	Синхронизировать перекрестие	同步十字光标
+Grafik düzeni	Chart layout	Chart-Layout	Diseño de gráficos	Раскладка графиков	图表布局
+Eşitleme	Sync	Synchronisierung	Sincronización	Синхронизация	同步
+Karşılaştırılacak sembol	Symbol to compare	Symbol zum Vergleichen	Símbolo para comparar	Инструмент для сравнения	要比较的品种
+Karşılaştır	Compare	Vergleichen	Comparar	Сравнить	比较
+Sembol karşılaştır	Compare symbol	Symbol vergleichen	Comparar símbolo	Сравнить инструмент	比较品种
