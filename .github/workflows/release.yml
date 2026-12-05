@@ -1,6 +1,8 @@
 # Builds Kandil for Windows, macOS (Intel + Apple Silicon), Linux and Android
 # and attaches the installers to a GitHub Release.
 # Runs when a version tag (v1.2.3) is pushed, or manually from the Actions tab.
+# The release is created as a draft and published only after every build has
+# uploaded its file, so the "latest release" page never shows missing files.
 name: Release
 
 on:
@@ -17,6 +19,7 @@ jobs:
     outputs:
       tag: ${{ steps.v.outputs.tag }}
       version: ${{ steps.v.outputs.version }}
+      id: ${{ steps.rel.outputs.id }}
     steps:
       - uses: actions/checkout@v4
       - id: v
@@ -25,13 +28,21 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; else TAG="v$VERSION"; fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-      - name: Create the release if it does not exist yet
+      - name: Create the release as a draft (or reuse it)
+        id: rel
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -e
           TAG="${{ steps.v.outputs.tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || \
-            gh release create "$TAG" --title "Kandil $TAG" --notes-file .github/release-notes.md --target "$GITHUB_SHA"
+          # the releases list includes drafts (the by-tag endpoint does not)
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -1)
+          if [ -z "$ID" ]; then
+            ID=$(gh api "repos/$GITHUB_REPOSITORY/releases" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
+              -f name="Kandil $TAG" -F draft=true -F body=@.github/release-notes.md --jq .id)
+          fi
+          echo "Release id: $ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
 
   desktop:
     needs: create-release
@@ -68,10 +79,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ needs.create-release.outputs.tag }}
-          releaseName: 'Kandil ${{ needs.create-release.outputs.tag }}'
-          releaseDraft: false
-          prerelease: false
+          releaseId: ${{ needs.create-release.outputs.id }}
           args: ${{ matrix.args }}
 
   android:
@@ -138,4 +146,23 @@ jobs:
       - name: Upload the APK to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ needs.create-release.outputs.tag }}" "$APK" --clobber
+          RID: ${{ needs.create-release.outputs.id }}
+        run: |
+          set -e
+          # replace an older copy (re-runs), then upload by release id (works for drafts)
+          OLD=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets" --jq ".[] | select(.name == \"$APK\") | .id")
+          if [ -n "$OLD" ]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$OLD"; fi
+          gh api -X POST -H "Content-Type: application/vnd.android.package-archive" \
+            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RID/assets?name=$APK" --input "$APK" --jq .browser_download_url
+
+  publish:
+    # only when every build succeeded: turn the draft into the latest release
+    needs: [create-release, desktop, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/${{ needs.create-release.outputs.id }}" \
+            -F draft=false -f make_latest=true --jq '.html_url + "  draft=" + (.draft|tostring)'
