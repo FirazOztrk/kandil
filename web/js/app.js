@@ -278,6 +278,142 @@
     finally { if (seq === slot.seq) c.loadingMore = false; }
   });
 
+  // ---------- kullanıcı betikleri: sonuç gelince grafikler güncellenir ----------
+  const usrSlots = (id) => slots.filter((sl) => sl.chart.indicators.some((i) => i.id === 'usr_' + id));
+  K.scripts.onUpdate = (id) => usrSlots(id).forEach((sl) => sl.chart.recalc());
+
+  // ---------- strateji test aracı ve betik düzenleyici ----------
+  function openStrategy(selectId) {
+    const scripts = K.scripts.list(), T = K.scripts.TEMPLATES;
+    const opt = (v, l) => `<option value="${v}">${K.esc(l)}</option>`;
+    const wrap = K.h('div', null,
+      `<div class="st-top"><select class="inp" data-f="pick">` +
+      (scripts.length ? `<optgroup label="${K.esc(K.t('Kayıtlı betiklerim'))}">${scripts.map((x) => opt('s:' + x.id, x.name)).join('')}</optgroup>` : '') +
+      `<optgroup label="${K.esc(K.t('Hazır örnekler'))}">${T.map((x, i) => opt('t:' + i, x.name)).join('')}</optgroup>${opt('new', K.t('＋ Boş betik'))}</select>` +
+      `<input class="inp" data-f="name" maxlength="40" placeholder="${K.esc(K.t('Betik adı'))}">` +
+      `<button class="btn" data-a="save">${K.t('Kaydet')}</button><button class="btn" data-a="del">${K.t('Sil')}</button></div>` +
+      `<textarea class="inp st-code" spellcheck="false" autocomplete="off"></textarea>` +
+      `<div class="st-help">${K.esc(K.scripts.HELP)}</div><div class="st-msg"></div>` +
+      `<div class="st-set">` +
+      `<label>${K.t('Başlangıç sermayesi')}<input class="inp" data-f="cap" type="number" min="1" value="10000"></label>` +
+      `<label>${K.t('Pozisyon büyüklüğü (% sermaye)')}<input class="inp" data-f="size" type="number" min="1" max="100" value="100"></label>` +
+      `<label>${K.t('Komisyon % (her işlem)')}<input class="inp" data-f="fee" type="number" min="0" step="0.01" value="0.1"></label>` +
+      `<label>${K.t('Zarar durdur % (0 = kapalı)')}<input class="inp" data-f="sl" type="number" min="0" step="0.5" value="0"></label>` +
+      `<label>${K.t('Kâr al % (0 = kapalı)')}<input class="inp" data-f="tp" type="number" min="0" step="0.5" value="0"></label>` +
+      `<label>${K.t('Veri')}<select class="inp" data-f="data">${opt('chart', K.t('Grafikteki barlar'))}${opt('2000', K.t('Son 2000 bar'))}${opt('5000', K.t('Son 5000 bar'))}</select></label>` +
+      `<label class="chk"><input type="checkbox" data-f="long" checked>${K.t('Yalnızca uzun (long)')}</label></div>` +
+      `<div class="st-btns"><button class="btn" data-a="add">${K.t('Grafiğe gösterge olarak ekle')}</button><button class="btn primary" data-a="test">▶ ${K.t('Test et')}</button></div>` +
+      `<div class="st-res"></div>`);
+    const f = (k) => $(`[data-f=${k}]`, wrap), msg = $('.st-msg', wrap), res = $('.st-res', wrap), code = $('.st-code', wrap);
+    let cur = null;
+    const say = (t, cls) => { msg.textContent = t || ''; msg.className = 'st-msg ' + (cls || ''); };
+    const pick = (v) => {
+      if (v.startsWith('s:')) { cur = K.scripts.get(v.slice(2)); f('name').value = cur.name; code.value = cur.code; }
+      else if (v.startsWith('t:')) { cur = null; const t = T[+v.slice(2)]; f('name').value = t.name.replace(/ \(.*\)$/, ''); code.value = t.code; }
+      else { cur = null; f('name').value = ''; code.value = "indicator('" + K.t('Betiğim') + "', { overlay: true });\nconst ort = sma(close, input('" + K.t('Uzunluk') + "', 20));\nplot(ort, 'SMA', '#4f8cff');\n"; }
+      $('[data-a=del]', wrap).disabled = !cur;
+      say('');
+    };
+    f('pick').onchange = () => pick(f('pick').value);
+    f('pick').value = selectId ? 's:' + selectId : scripts.length ? 's:' + scripts[0].id : 't:0';
+    pick(f('pick').value);
+    // Sekme tuşu: iki boşluk
+    code.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      e.preventDefault();
+      const a = code.selectionStart;
+      code.value = code.value.slice(0, a) + '  ' + code.value.slice(code.selectionEnd);
+      code.selectionStart = code.selectionEnd = a + 2;
+    });
+    const saveCur = () => {
+      const name = f('name').value.trim() || K.t('Betiğim');
+      const sc = cur ? Object.assign({}, cur, { name, code: code.value }) : { id: K.uid(), name, code: code.value };
+      K.scripts.save(sc);
+      cur = K.scripts.get(sc.id);
+      usrSlots(sc.id).forEach((sl) => { sl.chart.recalc(); sl.chart.layout(); sl.chart.buildLegend(); });
+      const sel = f('pick');
+      if (![...sel.options].some((o) => o.value === 's:' + sc.id)) {
+        let g = sel.querySelector('optgroup');
+        if (!g || g.label !== K.t('Kayıtlı betiklerim')) { g = document.createElement('optgroup'); g.label = K.t('Kayıtlı betiklerim'); sel.insertBefore(g, sel.firstChild); }
+        g.appendChild(K.h('option', { value: 's:' + sc.id }, K.esc(name)));
+      } else sel.querySelector(`option[value="s:${sc.id}"]`).textContent = name;
+      sel.value = 's:' + sc.id;
+      $('[data-a=del]', wrap).disabled = false;
+      return sc;
+    };
+    $('[data-a=save]', wrap).onclick = () => { saveCur(); say(K.t('Kaydedildi.'), 'ok'); };
+    $('[data-a=del]', wrap).onclick = () => {
+      if (!cur) return;
+      const id = cur.id;
+      confirmBox(K.t('Betiği sil'), K.esc(K.t('“{0}” silinsin mi? Grafiklerdeki göstergesi de kaldırılır.', cur.name)), K.t('Sil'), () => {
+        slots.forEach((sl) => sl.chart.indicators.filter((i) => i.id === 'usr_' + id).forEach((i) => sl.chart.removeIndicator(i.uid)));
+        K.scripts.remove(id);
+        const o = f('pick').querySelector(`option[value="s:${id}"]`);
+        if (o) o.remove();
+        f('pick').value = 't:0'; pick('t:0');
+        saveState();
+      });
+    };
+    $('[data-a=add]', wrap).onclick = async () => {
+      const r = await K.scripts.run(code.value, (chart.src || chart.bars).slice(-300), {});
+      if (!r.ok) { say(K.t('Hata: {0}', r.error) + (r.line ? ' (' + K.t('satır {0}', r.line) + ')' : ''), 'err'); return; }
+      const sc = saveCur();
+      const ind = chart.addIndicator('usr_' + sc.id);
+      say(ind ? K.t('“{0}” grafiğe eklendi.', sc.name) : K.t('Eklenemedi.'), ind ? 'ok' : 'err');
+    };
+    $('[data-a=test]', wrap).onclick = async () => {
+      if (!curSym) return;
+      say(K.t('Test ediliyor…'));
+      let bars = (chart.full || chart.src || chart.bars).slice();
+      const want = f('data').value;
+      if (want !== 'chart') {
+        try { const h = await K.feed.history(curSym, state.tf, { count: +want }); if (h.bars.length) bars = h.bars; } catch (e) { /* grafikteki barlarla devam */ }
+      }
+      if (bars.length < 30) { say(K.t('Test için yeterli veri yok.'), 'err'); return; }
+      const r = await K.scripts.run(code.value, bars, {});
+      if (!r.ok) { say(K.t('Hata: {0}', r.error) + (r.line ? ' (' + K.t('satır {0}', r.line) + ')' : ''), 'err'); return; }
+      if (!r.out.buy && !r.out.sell) { say(K.t('Betikte buy() / sell() yok; bu betik yalnızca gösterge olarak eklenebilir.'), 'err'); res.innerHTML = ''; return; }
+      const num = (k, d) => { const v = parseFloat(f(k).value); return isFinite(v) ? v : d; };
+      const o = { capital: Math.max(1, num('cap', 10000)), size: K.clamp(num('size', 100), 1, 100), fee: Math.max(0, num('fee', 0.1)), sl: Math.max(0, num('sl', 0)), tp: Math.max(0, num('tp', 0)), longOnly: f('long').checked };
+      const bt = K.scripts.backtest(bars, r.out, o);
+      say(K.t('{0} bar üzerinde test edildi ({1} → {2}).', bars.length, K.fmtDateTime(bars[0].t, state.tf), K.fmtDateTime(bars[bars.length - 1].t, state.tf)), 'ok');
+      renderReport(bt, bars, o);
+      chart.execs = bt.trades.flatMap((t) => [{ t: t.entryT, side: t.dir === 1 ? 'buy' : 'sell', price: t.entry }].concat(t.open ? [] : [{ t: t.exitT, side: t.dir === 1 ? 'sell' : 'buy', price: t.exit }]));
+      chart.invalidate();
+    };
+    function renderReport(bt, bars, o) {
+      const pc = (v) => `<span class="${v >= 0 ? 'up' : 'down'}">${K.fmtPct(v)}</span>`;
+      const money = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString(K.locale, { maximumFractionDigits: 2 });
+      const M = [
+        [K.t('Net kâr'), `<span class="${bt.net >= 0 ? 'up' : 'down'}">${money(bt.net)}</span> · ${pc(bt.netPct)}`],
+        [K.t('Al ve tut'), pc(bt.hold)], [K.t('İşlem sayısı'), String(bt.count)], [K.t('Kazanma oranı'), K.fmtPct(bt.winRate).replace('+', '')],
+        [K.t('Kâr faktörü'), bt.pf === Infinity ? '∞' : bt.pf.toFixed(2)], [K.t('En büyük düşüş'), `<span class="down">−${bt.maxDD.toFixed(2)}%</span>`],
+        [K.t('Ortalama işlem'), pc(bt.avg)], [K.t('En iyi / en kötü'), `${pc(bt.best)} / ${pc(bt.worst)}`],
+      ];
+      res.innerHTML = `<div class="st-metrics">${M.map(([k, v]) => `<div><div class="k">${K.esc(k)}</div><div class="v">${v}</div></div>`).join('')}</div><canvas class="st-eq"></canvas>` +
+        `<div class="st-trades"><table><thead><tr><th>#</th><th>${K.t('Yön')}</th><th>${K.t('Giriş')}</th><th>${K.t('Giriş fiyatı')}</th><th>${K.t('Çıkış')}</th><th>${K.t('Çıkış fiyatı')}</th><th>${K.t('Sonuç')}</th><th>${K.t('Neden')}</th></tr></thead><tbody>` +
+        bt.trades.slice().reverse().map((t, k) => `<tr><td>${bt.trades.length - k}</td><td>${t.dir === 1 ? K.t('Uzun') : K.t('Kısa')}</td><td>${K.fmtDateTime(t.entryT, state.tf)}</td><td>${K.fmt(t.entry, chart.prec)}</td><td>${K.fmtDateTime(t.exitT, state.tf)}</td><td>${K.fmt(t.exit, chart.prec)}</td><td>${pc(t.pct)}</td><td>${K.esc(t.why)}</td></tr>`).join('') +
+        `</tbody></table>${bt.trades.length ? '' : `<div class="res-empty">${K.t('Bu aralıkta hiç işlem oluşmadı.')}</div>`}</div>`;
+      // sermaye eğrisi ve al-tut karşılaştırması
+      const cv = $('.st-eq', res), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const x = cv.getContext('2d'), css = getComputedStyle(document.body);
+      x.scale(dpr, dpr);
+      const eq = bt.equity, hold = bars.map((b) => (o.capital * b.c) / bars[0].c);
+      const lo = Math.min(...eq, ...hold), hi = Math.max(...eq, ...hold), n = eq.length;
+      const X = (i) => 6 + ((W - 12) * i) / Math.max(1, n - 1), Y = (v) => H - 8 - ((H - 16) * (v - lo)) / (hi - lo || 1);
+      const line = (a, col, dash) => { x.beginPath(); a.forEach((v, i) => (i ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v)))); x.strokeStyle = col; x.lineWidth = dash ? 1 : 2; x.setLineDash(dash ? [4, 4] : []); x.stroke(); };
+      x.strokeStyle = css.getPropertyValue('--border'); x.setLineDash([2, 3]); x.beginPath(); x.moveTo(0, Y(o.capital)); x.lineTo(W, Y(o.capital)); x.stroke();
+      line(hold, css.getPropertyValue('--muted') || '#8b93a5', true);
+      line(eq, bt.net >= 0 ? '#26a69a' : '#ef5350');
+      x.setLineDash([]); x.fillStyle = css.getPropertyValue('--muted') || '#8b93a5'; x.font = '11px sans-serif';
+      x.fillText(K.t('Sermaye eğrisi (kesikli: al ve tut)'), 8, 14);
+    }
+    modal({ title: K.t('Strateji test aracı · {0}', curSym ? curSym.s + ' ' + K.TF[state.tf].label : ''), body: wrap, cls: 'xl', onClose: () => updateChartTrade() });
+    setTimeout(() => code.focus(), 0);
+  }
+  $('#stratBtn').onclick = () => openStrategy();
+
   // ---------- sembol karşılaştırma ----------
   const CMP_COLORS = ['#f5a524', '#c86bfa', '#22c1c3', '#ef5350', '#26a69a', '#4f8cff'];
   function openCompare() {
@@ -972,6 +1108,7 @@
       ['trend', K.t('Trend & Kanallar'), byCat('trend', ['bb', 'keltner', 'donchian', 'ichimoku', 'st', 'psar', 'pivot'])],
       ['osc', K.t('Osilatörler'), byCat('osc', ['rsi', 'stochrsi', 'stoch', 'macd', 'cci', 'willr', 'roc', 'ao', 'aroon', 'adx'])],
       ['vol', K.t('Hacim & Oynaklık'), byCat('vol', ['vol', 'vpvr', 'obv', 'mfi', 'cmf', 'atr'])],
+      ['custom', K.t('Kendi betiklerim'), byCat('custom', [])],
       ['on', K.t('Ekli olanlar')],
     ];
     let cat = 'all';
@@ -982,7 +1119,10 @@
       t.onclick = () => { cat = k; $$('.tab', tabs).forEach((x) => x.classList.toggle('active', x === t)); render(); inp.focus(); };
       tabs.appendChild(t);
     });
-    modal({ title: K.t('Göstergeler'), body: wrap });
+    const newBtn = K.h('button', { class: 'btn ind-new' }, '＋ ' + K.esc(K.t('Kendi göstergeni / stratejini yaz')));
+    wrap.insertBefore(newBtn, wrap.firstChild);
+    const im = modal({ title: K.t('Göstergeler'), body: wrap });
+    newBtn.onclick = () => { im.close(); openStrategy(); };
     function render() {
       const q = K.trLower(inp.value.trim());
       const allow = cat === 'all' ? null : cat === 'on' ? chart.indicators.map((i) => i.id) : CATS.find((c) => c[0] === cat)[2];
@@ -1431,6 +1571,7 @@
     act(K.t('Alarm'), icoOf('alertBtn'), () => openAlertModal());
     act(K.t('Tekrar'), icoOf('replayBtn'), () => $('#replayBtn').click(), $('#replayBtn').classList.contains('active'));
     act(K.t('Tarayıcı'), icoOf('scanBtn'), openScanner);
+    act(K.t('Strateji'), icoOf('stratBtn'), () => openStrategy());
     act(K.t('Geri al'), icoOf('undoBtn'), () => $('#undoBtn').click());
     act(K.t('Ekran görüntüsü al'), icoOf('shotBtn'), () => $('#shotBtn').click());
     act(K.t('Açık / koyu tema'), icoOf('themeBtn'), () => $('#themeBtn').click());

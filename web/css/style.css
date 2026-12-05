@@ -317,6 +317,31 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   background: var(--bg3); color: var(--text); cursor: pointer; font-size: 12px; }
 .more-chips .chip svg { width: 16px; height: 16px; }
 .more-chips .chip.active { color: var(--accent); border-color: var(--accent); }
+/* strateji test aracı / betik düzenleyici */
+.st-top { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.st-top select { flex: 1 1 220px; min-width: 0; }
+.st-top .inp[data-f=name] { flex: 1 1 160px; min-width: 0; }
+.st-code { width: 100%; min-height: 230px; box-sizing: border-box; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; resize: vertical; tab-size: 2; white-space: pre; }
+.st-help { margin: 6px 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.st-msg { min-height: 18px; font-size: 12px; margin-bottom: 6px; }
+.st-msg.err { color: var(--down); }
+.st-msg.ok { color: var(--up); }
+.st-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 10px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.st-set label { display: flex; flex-direction: column; gap: 3px; }
+.st-set label.chk { flex-direction: row; align-items: center; gap: 6px; padding-top: 16px; }
+.st-btns { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 10px; }
+.st-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.st-metrics > div { background: var(--bg3); border-radius: 6px; padding: 7px 9px; }
+.st-metrics .k { font-size: 11px; color: var(--muted); }
+.st-metrics .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+.st-eq { width: 100%; height: 150px; display: block; background: var(--bg3); border-radius: 6px; margin-bottom: 8px; }
+.st-trades { max-height: 230px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+.st-trades table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.st-trades th, .st-trades td { padding: 5px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.st-trades th { position: sticky; top: 0; background: var(--bg2); color: var(--muted); font-weight: 600; }
+.st-trades td:nth-child(2), .st-trades th:nth-child(2) { text-align: left; }
+.ind-new { margin: 0 0 8px; }
+@media (max-width: 640px) { .st-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* dar ekranlar */
 @media (max-width: 1100px) {
   #indBtn span, #alertBtn span, #cmpBtn span { display: none; }
@@ -337,7 +362,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   #topbar::-webkit-scrollbar { display: none; }
   #topbar > * { flex: none; }
   #topbar .tb-spacer { flex: 1 0 8px; }
-  #replayBtn span, #scanBtn span, #langText { display: none; }
+  #replayBtn span, #scanBtn span, #stratBtn span, #langText { display: none; }
 }
 @media (max-width: 640px) {
   #app { grid-template-columns: minmax(0, 1fr) auto 44px; }

@@ -7,7 +7,7 @@
 <meta name="description" content="Kandil — free, open-source charting app: live crypto, stocks, gold and FX charts, 29 indicators, drawing tools, alerts, bar replay and paper trading.">
 <title>Kandil — Grafik ve Piyasa Takibi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0C9 6.5 10 5 12 2z' fill='%23f5a524'/%3E%3Crect x='9' y='12' width='6' height='10' rx='1.5' fill='%2326a69a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
 <div id="app" class="theme-dark">
@@ -37,6 +37,7 @@
     <button class="tb-btn" id="alertBtn" title="Alarm oluştur"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.8M5 4.5L2.5 7M19 4.5L21.5 7"/></svg><span>Alarm</span></button>
     <button class="tb-btn" id="replayBtn" title="Bar tekrarı (replay): geçmişi bar bar oynat"><svg viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M19 5L8 12l11 7z"/></svg><span>Tekrar</span></button>
     <button class="tb-btn" id="scanBtn" title="Kripto piyasa tarayıcısı"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span>Tarayıcı</span></button>
+    <button class="tb-btn" id="stratBtn" title="Strateji test aracı ve kendi göstergen"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>Strateji</span></button>
     <div class="tb-spacer"></div>
     <button class="tb-btn icon" id="undoBtn" title="Geri al (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -5)"/></svg></button>
     <button class="tb-btn icon" id="shotBtn" title="Ekran görüntüsü al"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
@@ -116,13 +117,14 @@
 <div id="toasts"></div>
 <div id="ctxMenu" class="ctx hidden"></div>
 
-<script src="js/i18n.js?v=17"></script>
-<script src="js/util.js?v=17"></script>
-<script src="js/indicators.js?v=17"></script>
-<script src="js/indicators2.js?v=17"></script>
-<script src="js/data.js?v=17"></script>
-<script src="js/drawings.js?v=17"></script>
-<script src="js/chart.js?v=17"></script>
-<script src="js/app.js?v=17"></script>
+<script src="js/i18n.js?v=18"></script>
+<script src="js/util.js?v=18"></script>
+<script src="js/indicators.js?v=18"></script>
+<script src="js/indicators2.js?v=18"></script>
+<script src="js/scripts.js?v=18"></script>
+<script src="js/data.js?v=18"></script>
+<script src="js/drawings.js?v=18"></script>
+<script src="js/chart.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
 </body>
 </html>
