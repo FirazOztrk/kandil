@@ -284,6 +284,23 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .toast.ok { border-left-color: var(--up); }
 @keyframes tin { from { transform: translateY(8px); opacity: 0; } }
 
+/* dar ekran düğmeleri (yalnızca medya sorgularında görünür) */
+#moreBtn { display: none; }
+.draw-fab { display: none; place-items: center; position: absolute; left: 8px; bottom: 34px; z-index: 6; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--bg2); color: var(--text); box-shadow: var(--shadow); cursor: pointer; }
+.draw-fab svg { width: 20px; height: 20px; }
+.draw-fab.active { color: var(--accent); border-color: var(--accent); }
+.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.more-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg3); color: var(--text); cursor: pointer; font-size: 12px; text-align: center; }
+.more-btn svg { width: 22px; height: 22px; }
+.more-btn.active { color: var(--accent); border-color: var(--accent); }
+.more-label { margin: 14px 0 6px; font-size: 12px; color: var(--muted); }
+.more-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.more-chips .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--bg3); color: var(--text); cursor: pointer; font-size: 12px; }
+.more-chips .chip svg { width: 16px; height: 16px; }
+.more-chips .chip.active { color: var(--accent); border-color: var(--accent); }
 /* dar ekranlar */
 @media (max-width: 1100px) {
   #indBtn span, #alertBtn span { display: none; }
@@ -294,7 +311,11 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 860px) {
   /* tablet / telefon: sağ panel grafiğin üstünde açılır */
   #rightpanel { position: fixed; top: calc(46px + env(safe-area-inset-top)); right: 48px; bottom: env(safe-area-inset-bottom); width: min(380px, calc(100vw - 48px)); z-index: 60; box-shadow: var(--shadow); }
-  .ranges .rg-btn:nth-child(n+6) { display: none; }
+  #bottombar .ranges { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  #bottombar .ranges::-webkit-scrollbar { display: none; }
+  #bottombar .bb-spacer { display: none; }
+  #moreBtn { display: inline-flex; position: sticky; right: 0; z-index: 2; background: var(--bg); box-shadow: -10px 0 10px var(--bg); }
+  #helpBtn { display: none; }
   .brand span { display: none; }
   #topbar { overflow-x: auto; scrollbar-width: none; }
   #topbar::-webkit-scrollbar { display: none; }
@@ -308,7 +329,11 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   #rightpanel { right: 44px; width: calc(100vw - 44px); }
   #clock, .bb-sep { display: none; }
   #bottombar { overflow-x: auto; scrollbar-width: none; }
-  .ranges .rg-btn:nth-child(n+4) { display: none; }
+  .status { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+  .draw-fab { display: grid; }
+  #app.tools-open #lefttools { display: flex; position: fixed; z-index: 55; left: env(safe-area-inset-left); width: 44px;
+    top: calc(50px + env(safe-area-inset-top)); bottom: calc(42px + env(safe-area-inset-bottom)); border-right: 1px solid var(--border); box-shadow: var(--shadow); }
+  #app.tools-open .draw-fab { left: 52px; }
   .tb-btn span:not(#symText) { display: none; }
   #fsBtn, #shotBtn { display: none; }
   .modal-back { padding-top: 4vh; }

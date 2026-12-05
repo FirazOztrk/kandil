@@ -504,6 +504,8 @@
   function renderDetails() {
     const sym = curSym;
     if (!sym) return;
+    // Günlük mumun açılış saati yerel saatle (Türkiye'de 03:00)
+    const dayHM = () => new Date(K.dayStartUTC()).toLocaleTimeString(K.locale, { hour: '2-digit', minute: '2-digit' });
     const d = ticks[sym.s], live = K.feed.isLive(sym);
     const prec = d ? precOf(sym, d.price) : 2;
     const typeLabel = (K.TYPES.find((t) => t[0] === sym.type) || ['', ''])[1];
@@ -512,11 +514,11 @@
       const cls = d.chg >= 0 ? 'up' : 'down';
       const pos = d.high > d.low ? K.clamp(((d.price - d.low) / (d.high - d.low)) * 100, 0, 100) : 50;
       html += `<div class="det-price"><span class="big">${K.fmtQ(d.price, prec)}</span><span class="cur">${sym.cur}</span></div>` +
-        `<div class="det-chg ${cls}">${K.fmtQ(d.chg, prec, true)} (${K.fmtPct(d.chgPct)}) <span style="color:var(--muted);font-size:12px">${K.t('24 saat')}</span></div>` +
+        `<div class="det-chg ${cls}">${K.fmtQ(d.chg, prec, true)} (${K.fmtPct(d.chgPct)}) <span style="color:var(--muted);font-size:12px" title="${K.t('Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.')}">${K.t('{0} açılışından beri', dayHM())}</span></div>` +
         `<div class="det-badge ${live ? 'live' : 'sim'}">${live ? K.t('● Canlı · ') + K.esc(K.sourceLabel(sym)) : K.t('● Simüle veri — gerçek fiyat değildir')}</div>` +
         `<div class="det-range"><div class="lbl">${K.t('Günlük aralık')}</div><div class="bar"><div class="mk" style="left:${pos}%"></div></div><div class="ends"><span>${K.fmtQ(d.low, prec)}</span><span>${K.fmtQ(d.high, prec)}</span></div></div>` +
-        `<div class="det-grid"><span class="k">${K.t('Açılış (24s)')}</span><span class="v">${K.fmtQ(d.open, prec)}</span>` +
-        `<span class="k">${K.t('Hacim (24s)')}</span><span class="v">${K.fmtVol(d.vol)}${live ? (sym.src === 'binance' && sym.m === 'spot' && sym.cur === 'TRY' ? ' TRY' : ' USDT') : ''}</span>` +
+        `<div class="det-grid"><span class="k">${K.t('Açılış ({0})', dayHM())}</span><span class="v">${K.fmtQ(d.open, prec)}</span>` +
+        `<span class="k">${K.t('Hacim (günlük)')}</span><span class="v">${K.fmtVol(d.vol)}${live ? (sym.src === 'binance' && sym.m === 'spot' && sym.cur === 'TRY' ? ' TRY' : ' USDT') : ''}</span>` +
         `<span class="k">${K.t('Tür')}</span><span class="v">${typeLabel}</span><span class="k">${K.t('Para birimi')}</span><span class="v">${sym.cur}</span></div>`;
     } else html += ('<div class="det-note">' + K.t('Fiyat bekleniyor…') + '</div>');
     if (live && sym.src === 'sim' && sym.yf) html += '<div class="det-note">' + K.t('Fiyatlar Yahoo Finance\'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.') + '</div>';
@@ -915,6 +917,8 @@
     updateTools();
   }
   function updateTools() {
+    const fab = $('#drawFab');
+    if (fab) fab.classList.toggle('active', $('#app').classList.contains('tools-open') || chart.drawings.tool !== 'cross');
     $$('#lefttools [data-tool]').forEach((b) => b.classList.toggle('active', b.dataset.tool === chart.drawings.tool));
     $$('#lefttools [data-tg]').forEach((b) => b.classList.toggle('active', !!chart.drawings[b.dataset.tg]));
   }
@@ -969,7 +973,8 @@
   }
   function applyTheme() {
     document.body.className = 'theme-' + state.theme;
-    $('#app').className = 'theme-' + state.theme;
+    $('#app').classList.remove('theme-dark', 'theme-light');
+    $('#app').classList.add('theme-' + state.theme);
     chart.setTheme(state.theme);
   }
   function toast(title, msg, kind, ms) {
@@ -998,6 +1003,52 @@
   $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); };
   $('#fsBtn').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); };
   $('#helpBtn').onclick = openHelp;
+  // ---------- dar ekran: tüm araçlar menüsü ve çizim araçları düğmesi ----------
+  function toggleTools(force) {
+    $('#app').classList.toggle('tools-open', force != null ? force : !$('#app').classList.contains('tools-open'));
+    if (!$('#app').classList.contains('tools-open') && chart.drawings.tool !== 'cross') chart.drawings.setTool('cross');
+    updateTools();
+  }
+  $('#drawFab').onclick = () => toggleTools();
+  function openMore() {
+    closeMenus();
+    const icoOf = (id) => { const s = $('#' + id + ' svg'); return s ? s.outerHTML : ''; };
+    const wrap = K.h('div', null), grid = K.h('div', { class: 'more-grid' });
+    let m = null;
+    const act = (label, ico, fn, on) => {
+      const b = K.h('button', { class: 'more-btn' + (on ? ' active' : '') }, ico + '<span>' + K.esc(label) + '</span>');
+      b.onclick = () => { m.close(); fn(); };
+      grid.appendChild(b);
+    };
+    act(K.t('Göstergeler'), icoOf('indBtn'), openIndicators);
+    act(K.t('Çizim araçları'), icoOf('drawFab'), () => toggleTools(), $('#app').classList.contains('tools-open'));
+    act(K.t('Alarm'), icoOf('alertBtn'), () => openAlertModal());
+    act(K.t('Tekrar'), icoOf('replayBtn'), () => $('#replayBtn').click(), $('#replayBtn').classList.contains('active'));
+    act(K.t('Tarayıcı'), icoOf('scanBtn'), openScanner);
+    act(K.t('Geri al'), icoOf('undoBtn'), () => $('#undoBtn').click());
+    act(K.t('Ekran görüntüsü al'), icoOf('shotBtn'), () => $('#shotBtn').click());
+    act(K.t('Açık / koyu tema'), icoOf('themeBtn'), () => $('#themeBtn').click());
+    act(K.t('Tam ekran'), icoOf('fsBtn'), () => $('#fsBtn').click(), !!document.fullscreenElement);
+    wrap.appendChild(grid);
+    wrap.appendChild(K.h('div', { class: 'more-label' }, K.esc(K.t('Grafik tipi'))));
+    const types = K.h('div', { class: 'more-chips' });
+    CHART_TYPES.forEach(([id, name, ico]) => {
+      const b = K.h('button', { class: 'chip' + (state.type === id ? ' active' : '') }, svg(ico) + '<span>' + K.esc(name) + '</span>');
+      b.onclick = () => { m.close(); state.type = id; chart.setType(id); saveState(); buildTypeMenu(); };
+      types.appendChild(b);
+    });
+    wrap.appendChild(types);
+    wrap.appendChild(K.h('div', { class: 'more-label' }, K.esc(K.t('Dil'))));
+    const langs = K.h('div', { class: 'more-chips' });
+    Object.keys(K.LANGS).forEach((l) => {
+      const b = K.h('button', { class: 'chip' + (l === K.lang ? ' active' : '') }, K.esc(K.LANGS[l]));
+      b.onclick = () => { m.close(); if (l !== K.lang) K.setLang(l); };
+      langs.appendChild(b);
+    });
+    wrap.appendChild(langs);
+    m = modal({ title: K.t('Tüm araçlar'), body: wrap, cls: 'sm' });
+  }
+  $('#moreBtn').onclick = openMore;
   $('#shotBtn').onclick = () => {
     if (!curSym || !chart.bars.length) return;
     const a = document.createElement('a');
@@ -1389,7 +1440,7 @@
         for (const d of all) {
           const u = map.get(d.s);
           if (!u) continue;
-          u.price = +d.c; u.open = +d.o; u.chgPct = u.open ? ((u.price - u.open) / u.open) * 100 : 0; u.high = +d.h; u.low = +d.l; u.vol = +d.q;
+          u.price = +d.c; u.open = K.feed.dayOpen(d.s) || +d.o; u.chgPct = u.open ? ((u.price - u.open) / u.open) * 100 : 0; u.high = +d.h; u.low = +d.l; u.vol = +d.q;
         }
         dirty = true;
       });

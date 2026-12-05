@@ -566,5 +566,11 @@ K.I18N.ru = {
  "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "Цены поступают из Yahoo Finance и могут задерживаться до 15 минут в зависимости от биржи.",
  "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "В настольном и Android-приложении этот символ показывает реальные (с задержкой) данные и длинную историю.",
  "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "История до листинга контракта дополняется данными Yahoo Finance (разница цен выравнивается коэффициентом).",
- "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Данные этого источника начинаются с даты листинга контракта на Binance. Более длинная история есть в настольном и Android-приложении."
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Данные этого источника начинаются с даты листинга контракта на Binance. Более длинная история есть в настольном и Android-приложении.",
+ "Tüm araçlar": "Все инструменты",
+ "Çizim araçları": "Инструменты рисования",
+ "{0} açılışından beri": "с открытия в {0}",
+ "Açılış ({0})": "Открытие ({0})",
+ "Hacim (günlük)": "Объём (день)",
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Изменение считается от открытия дневной свечи (UTC 00:00)."
 };

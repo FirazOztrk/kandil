@@ -567,5 +567,11 @@ K.I18N.zh = {
  "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "价格来自 Yahoo Finance，视交易所而定可能延迟最多 15 分钟。",
  "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "在桌面版和 Android 应用中，该品种显示真实（延迟）数据和长期历史。",
  "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "合约上市前的历史由 Yahoo Finance 数据补全（价差按比例调整）。",
- "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "此数据源的数据从合约在币安上市之日开始。更长的历史可在桌面版和 Android 应用中查看。"
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "此数据源的数据从合约在币安上市之日开始。更长的历史可在桌面版和 Android 应用中查看。",
+ "Tüm araçlar": "全部工具",
+ "Çizim araçları": "绘图工具",
+ "{0} açılışından beri": "自 {0} 开盘以来",
+ "Açılış ({0})": "开盘 ({0})",
+ "Hacim (günlük)": "成交量（当日）",
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "涨跌幅以日K线开盘价（UTC 00:00）为基准计算。"
 };

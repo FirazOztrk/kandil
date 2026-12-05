@@ -39,7 +39,8 @@
 - **Piyasa tarayıcısı.** Tüm Binance USDT/TRY paritelerini hacme, yükselene veya düşene göre canlı sıralar.
 - **İzleme listeleri.** Sekmeli, birden fazla liste. Listelerinizi dışa/içe aktararak cihazlar arasında taşıyabilirsiniz.
 - **6 dil:** Türkçe, English, Deutsch, Español, Русский ve 中文. Üst çubuktaki 🌐 düğmesinden değiştirin.
-- **Açık ve koyu tema**, iki parmakla yakınlaştırmalı dokunmatik mobil düzen.
+- **Günlük değişim**, kayan 24 saate göre değil, günlük mumun açılışına göre (TSİ 03:00, UTC 00:00) hesaplanır.
+- **Açık ve koyu tema**, iki parmakla yakınlaştırmalı dokunmatik mobil düzen. Telefonda ⋯ düğmesi tüm araçları, kalem düğmesi çizim araçlarını açar.
 - **Hesap yok, takip yok, reklam yok.** Her şey kendi cihazınızda saklanır.
 
 <p align="center"><img src="docs/screenshot-mobile.png" width="300" alt="Kandil telefonda"></p>

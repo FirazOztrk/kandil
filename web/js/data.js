@@ -242,15 +242,32 @@
       }
       return out;
     },
-    async ticker24(m, list) {
-      if (m === 'spot') return this.get('spot', MK.spot.t + '?symbols=' + encodeURIComponent(JSON.stringify(list)));
-      const now = Date.now();
-      if (!this._fut || now - this._futT > 4000) { this._fut = this.get('fut', MK.fut.t); this._futT = now; }
-      const all = await this._fut;
-      const want = new Set(list);
-      return all.filter((t) => want.has(t.symbol));
+    // Günlük ticker: değişim UTC 00:00 (TSİ 03:00) açılışına göredir, 24 saatlik kayan pencereye göre değil
+    async dayTickers(m, list) {
+      if (m === 'spot') {
+        let out = [];
+        for (let i = 0; i < list.length; i += 100) {
+          out = out.concat(await this.get('spot', '/api/v3/ticker/tradingDay?symbols=' + encodeURIComponent(JSON.stringify(list.slice(i, i + 100)))));
+        }
+        return out;
+      }
+      // Vadelide tradingDay yok: sembol başına günlük mum (en fazla 6 istek aynı anda)
+      const out = [], q = list.slice();
+      const worker = async () => {
+        while (q.length) {
+          const s = q.shift();
+          try {
+            const k = (await this.get('fut', `${MK.fut.k}?symbol=${s}&interval=1d&limit=1`))[0];
+            if (k) out.push({ symbol: s, lastPrice: k[4], openPrice: k[1], highPrice: k[2], lowPrice: k[3], quoteVolume: k[7], priceChange: k[4] - k[1], priceChangePercent: +k[1] ? ((k[4] - k[1]) / k[1]) * 100 : 0 });
+          } catch (e) { /* sonraki turda */ }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(6, q.length) }, worker));
+      return out;
     },
   };
+  const dayStartUTC = (t) => { t = t == null ? Date.now() : t; return t - (t % 86400e3); };
+  K.dayStartUTC = dayStartUTC;
 
   // ---------- Binance WebSocket ----------
   class BinanceWS {
@@ -868,12 +885,10 @@
   }
   async function fetchTickers(m, map) {
     const keys = [...map.keys()];
-    for (let i = 0; i < keys.length; i += 150) {
-      try {
-        const arr = await Binance.ticker24(m, keys.slice(i, i + 150));
-        for (const t of arr) { const cbs = map.get(t.symbol); if (cbs) { const d = parseTicker(t); cbs.forEach((cb) => cb(d)); } }
-      } catch (e) { console.warn('Ticker alınamadı', e); }
-    }
+    try {
+      const arr = await Binance.dayTickers(m, keys);
+      for (const t of arr) { const cbs = map.get(t.symbol); if (cbs) { const d = parseTicker(t); cbs.forEach((cb) => cb(d)); } }
+    } catch (e) { console.warn('Ticker alınamadı', e); }
   }
 
   feed.subscribeTicker = function (sym, cb) {
@@ -912,9 +927,10 @@
     if (!tqTimer[m]) tqTimer[m] = setTimeout(() => { const map = tq[m]; tq[m] = new Map(); tqTimer[m] = null; fetchTickers(m, map); }, 40);
     const sub = { sym, cb: guarded, m };
     liveTickSubs.add(sub);
-    const un = ws[m].sub(api.toLowerCase() + '@miniTicker', (d) => {
-      const c = +d.c, o = +d.o;
-      guarded({ price: c, open: o, chg: c - o, chgPct: o ? ((c - o) / o) * 100 : 0, high: +d.h, low: +d.l, vol: +d.q });
+    // Günlük mum akışı: açılış UTC 00:00 (TSİ 03:00), yüksek/düşük/hacim o günün
+    const un = ws[m].sub(api.toLowerCase() + '@kline_1d', (d) => {
+      const k = d.k, c = +k.c, o = +k.o;
+      guarded({ price: c, open: o, chg: c - o, chgPct: o ? ((c - o) / o) * 100 : 0, high: +k.h, low: +k.l, vol: +k.q });
     });
     return () => { alive = false; liveTickSubs.delete(sub); un(); };
   };
@@ -926,10 +942,33 @@
     const arr = await Binance.get('spot', MK.spot.t, 15000);
     universe = arr.filter((t) => /(USDT|TRY)$/.test(t.symbol) && +t.lastPrice > 0 && +t.quoteVolume > 0 && !/(UP|DOWN|BULL|BEAR)(USDT|TRY)$/.test(t.symbol))
       .map((t) => ({ s: t.symbol, price: +t.lastPrice, open: +t.openPrice, chgPct: +t.priceChangePercent, high: +t.highPrice, low: +t.lowPrice, vol: +t.quoteVolume }));
+    // Değişim %: günlük açılışa (UTC 00:00 = TSİ 03:00) göre
+    try {
+      const opens = await feed.dayOpens(universe.map((u) => u.s));
+      universe.forEach((u) => { const o = opens.get(u.s); if (o > 0) { u.open = o; u.chgPct = ((u.price - o) / o) * 100; } });
+    } catch (e) { console.warn('Günlük açılışlar alınamadı', e); }
     universeT = Date.now();
     return universe;
   };
   feed.cachedUniverse = () => universe;
+  // Günlük açılış fiyatları: gün boyunca değişmez, UTC gün başına bir kez alınır
+  let dayOpenMap = null, dayOpenDay = 0, dayOpenP = null;
+  feed.dayOpens = function (syms) {
+    const day = dayStartUTC();
+    if (dayOpenMap && dayOpenDay === day && syms.every((s) => dayOpenMap.has(s))) return Promise.resolve(dayOpenMap);
+    if (dayOpenP) return dayOpenP;
+    dayOpenP = (async () => {
+      const map = dayOpenMap && dayOpenDay === day ? dayOpenMap : new Map(), need = syms.filter((s) => !map.has(s));
+      for (let i = 0; i < need.length; i += 100) {
+        const arr = await Binance.get('spot', '/api/v3/ticker/tradingDay?type=MINI&symbols=' + encodeURIComponent(JSON.stringify(need.slice(i, i + 100))), 15000);
+        arr.forEach((t) => { if (+t.openTime === day) map.set(t.symbol, +t.openPrice); });
+      }
+      dayOpenMap = map; dayOpenDay = day;
+      return map;
+    })().finally(() => { dayOpenP = null; });
+    return dayOpenP;
+  };
+  feed.dayOpen = (s) => (dayOpenMap && dayOpenDay === dayStartUTC() ? dayOpenMap.get(s) : undefined);
   feed.subscribeAllMini = (cb) => (down.spot ? () => {} : ws.spot.sub('!miniTicker@arr', cb));
 
   // Varsayılan izleme listeleri (popüler semboller; kullanıcı kendi listelerini oluşturur / içe aktarır)

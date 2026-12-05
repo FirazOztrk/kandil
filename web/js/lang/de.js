@@ -565,5 +565,11 @@ K.I18N.de = {
  "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "Die Kurse stammen von Yahoo Finance und können je nach Börse bis zu 15 Minuten verzögert sein.",
  "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "In der Desktop- und Android-App zeigt dieses Symbol echte (verzögerte) Daten mit langer Historie.",
  "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "Die Historie vor der Notierung des Kontrakts wird mit Yahoo-Finance-Daten ergänzt (Preisdifferenz per Verhältnis angeglichen).",
- "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Die Daten dieser Quelle beginnen mit der Notierung des Kontrakts bei Binance. Längere Historie gibt es in der Desktop- und Android-App."
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Die Daten dieser Quelle beginnen mit der Notierung des Kontrakts bei Binance. Längere Historie gibt es in der Desktop- und Android-App.",
+ "Tüm araçlar": "Alle Werkzeuge",
+ "Çizim araçları": "Zeichenwerkzeuge",
+ "{0} açılışından beri": "seit Eröffnung {0}",
+ "Açılış ({0})": "Eröffnung ({0})",
+ "Hacim (günlük)": "Volumen (Tag)",
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Die Änderung bezieht sich auf die Eröffnung der Tageskerze (UTC 00:00)."
 };

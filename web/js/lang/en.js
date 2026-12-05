@@ -564,5 +564,11 @@ K.I18N.en = {
  "Fiyatlar Yahoo Finance'ten gelir ve borsaya göre 15 dakikaya kadar gecikmeli olabilir.": "Prices come from Yahoo Finance and may be delayed by up to 15 minutes depending on the exchange.",
  "Masaüstü ve Android uygulamasında bu sembol gerçek (gecikmeli) veri ve uzun geçmişle gösterilir.": "In the desktop and Android apps this symbol shows real (delayed) data with long history.",
  "Kontrat listelenmeden önceki geçmiş Yahoo Finance verisiyle tamamlanır (fiyat farkı oranla eşitlenir).": "History before the contract was listed is filled in with Yahoo Finance data (price difference adjusted by ratio).",
- "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Data from this source starts on the date the contract was listed on Binance. Longer history is available in the desktop and Android apps."
+ "Bu kaynaktaki veri, kontratın Binance'te listelendiği tarihte başlar. Daha uzun geçmiş masaüstü ve Android uygulamasında var.": "Data from this source starts on the date the contract was listed on Binance. Longer history is available in the desktop and Android apps.",
+ "Tüm araçlar": "All tools",
+ "Çizim araçları": "Drawing tools",
+ "{0} açılışından beri": "since the {0} open",
+ "Açılış ({0})": "Open ({0})",
+ "Hacim (günlük)": "Volume (day)",
+ "Değişim, günlük mumun açılış fiyatına (UTC 00:00) göre hesaplanır.": "Change is measured from the daily candle open (UTC 00:00)."
 };

@@ -39,7 +39,8 @@
 - **Market scanner.** Sort every Binance USDT/TRY pair live by volume, gainers or losers.
 - **Watchlists.** Use multiple lists with tabs, and export or import them to move your lists between devices.
 - **6 languages:** English, Türkçe, Deutsch, Español, Русский and 中文. Use the 🌐 button on the top bar to switch.
-- **Light and dark themes** and a touch-friendly mobile layout with pinch-to-zoom.
+- **Daily change** is measured from the daily candle open (UTC 00:00, which is 03:00 in Türkiye), not a rolling 24 hours.
+- **Light and dark themes** and a touch-friendly mobile layout with pinch-to-zoom. On phones, the ⋯ button opens every tool and the pencil button opens the drawing tools.
 - **No account, no tracking, no ads.** Everything is stored on your device.
 
 <p align="center"><img src="docs/screenshot-mobile.png" width="300" alt="Kandil on a phone"></p>
