@@ -4,8 +4,24 @@
 
   const FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
   const FIB_COL = ['#8b93a5', '#ef5350', '#ff9800', '#4caf50', '#26a69a', '#4f8cff', '#8b93a5'];
-  const NPTS = { trend: 2, ray: 2, ext: 2, arrow: 2, hline: 1, hray: 1, vline: 1, channel: 3, rect: 2, ellipse: 2, fib: 2, text: 1, long: 1, short: 1, dprange: 2 };
-  const DEF_COLOR = { trend: '#4f8cff', ray: '#4f8cff', ext: '#4f8cff', arrow: '#f5a524', hline: '#f5a524', hray: '#f5a524', vline: '#8b93a5', channel: '#4f8cff', rect: '#c86bfa', ellipse: '#22c1c3', fib: '#8b93a5', text: '#d6dae3', long: '#26a69a', short: '#ef5350', dprange: '#4f8cff' };
+  const NPTS = {
+    trend: 2, ray: 2, ext: 2, arrow: 2, hline: 1, hray: 1, vline: 1, channel: 3, rect: 2, ellipse: 2, fib: 2, text: 1, long: 1, short: 1, dprange: 2,
+    // ek araçlar (path ve brush serbest sayıda nokta alır)
+    pitchfork: 3, gannfan: 2, fibext: 3, fibtime: 2, fibfan: 2, xabcd: 5, abcd: 4, elliott: 6, elliottabc: 4, hs: 7,
+    triangle: 3, circle: 2, cycle: 2, regtrend: 2, note: 1, pricelabel: 1, arrowup: 1, arrowdown: 1, path: Infinity, brush: Infinity,
+  };
+  const DEF_COLOR = {
+    trend: '#4f8cff', ray: '#4f8cff', ext: '#4f8cff', arrow: '#f5a524', hline: '#f5a524', hray: '#f5a524', vline: '#8b93a5', channel: '#4f8cff', rect: '#c86bfa', ellipse: '#22c1c3', fib: '#8b93a5', text: '#d6dae3', long: '#26a69a', short: '#ef5350', dprange: '#4f8cff',
+    pitchfork: '#c86bfa', gannfan: '#22c1c3', fibext: '#8b93a5', fibtime: '#4f8cff', fibfan: '#f5a524', xabcd: '#4f8cff', abcd: '#26a69a', elliott: '#f5a524', elliottabc: '#ef5350', hs: '#c86bfa',
+    triangle: '#22c1c3', circle: '#f5a524', cycle: '#8b93a5', regtrend: '#4f8cff', note: '#4f8cff', pricelabel: '#4f8cff', arrowup: '#26a69a', arrowdown: '#ef5350', path: '#4f8cff', brush: '#f5a524',
+  };
+  const FIBEXT = [0, 0.618, 1, 1.272, 1.618, 2, 2.618];
+  const FIBTIME = [0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
+  const FIBFAN = [0.236, 0.382, 0.5, 0.618, 0.786];
+  const GANN = [[1, 8], [1, 4], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [4, 1], [8, 1]];
+  // çok noktalı desenlerde nokta etiketleri
+  const LABELS = { xabcd: ['X', 'A', 'B', 'C', 'D'], abcd: ['A', 'B', 'C', 'D'], elliott: ['0', '1', '2', '3', '4', '5'], elliottabc: ['0', 'A', 'B', 'C'] };
+  const POLY = new Set(['xabcd', 'abcd', 'elliott', 'elliottabc', 'hs', 'path', 'brush']);
   const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif';
   K.DRAW_TYPES = Object.keys(NPTS);
 
@@ -36,6 +52,7 @@
 
     setTool(t, keepMeasure) {
       this.tool = t;
+      if (this.pending && this.pending.type === 'path' && this.pending.points.length > 2) { this.finishPath(); return; }
       if (this.pending && this.pending !== this.measure) {
         const i = this.items.indexOf(this.pending);
         if (i >= 0) this.items.splice(i, 1);
@@ -109,7 +126,13 @@
         return false;
       }
       if (!pane || pane.key !== 'main') return false;
-      const pt = this.toPt(x, y);
+      const pt = this.toPt(x, y, this.tool !== 'brush');
+      if (this.tool === 'brush') {
+        const it = { id: K.uid(), type: 'brush', points: [pt], color: DEF_COLOR.brush, width: 2, text: '' };
+        this.snapshot(); this.items.push(it); this.brush = it; this.sel = it;
+        c.invalidate();
+        return true;
+      }
       if (this.tool === 'measure') {
         if (this.pending) { this.pending.points[1] = pt; this.pending = null; this.setTool('cross', true); }
         else { this.measure = { points: [pt, Object.assign({}, pt)] }; this.pending = this.measure; }
@@ -134,7 +157,8 @@
         return true;
       }
       if (NPTS[this.tool] === 1) {
-        if (item.type === 'text') {
+        if (item.type === 'pricelabel') item.color = DEF_COLOR.pricelabel;
+        if (item.type === 'text' || item.type === 'note') {
           this.setTool('cross');
           c.emit('textedit', '', (txt) => {
             if (!txt) return;
@@ -163,6 +187,11 @@
     }
     onMove(x, y) {
       const c = this.c;
+      if (this.brush) {
+        const P = this.brush.points, last = this.toXY(P[P.length - 1]);
+        if (Math.hypot(last.x - x, last.y - y) >= 3) { P.push(this.toPt(x, y, false)); c.invalidate(); }
+        return true;
+      }
       if (this.pending) {
         const pts = this.pending.points;
         pts[pts.length - 1] = this.toPt(x, y);
@@ -188,6 +217,13 @@
       return false;
     }
     onUp(x, y) {
+      if (this.brush) {
+        const it = this.brush;
+        this.brush = null;
+        if (it.points.length < 2) { this.items.splice(this.items.indexOf(it), 1); this.history.pop(); this.c.invalidate(); return true; }
+        this.save(); this.setTool('cross'); this.select(it);
+        return true;
+      }
       if (this.drag) {
         if (!this.drag.moved) this.history.pop(); else this.save();
         this.drag = null;
@@ -203,9 +239,21 @@
       }
       return false;
     }
+    // çoklu çizgi: çift tıklayınca (ya da Esc) biter; hareketli son nokta ve çift tıklamanın tekrar noktası atılır
+    finishPath() {
+      const it = this.pending, P = it.points;
+      P.pop();
+      while (P.length > 2) {
+        const a = this.toXY(P[P.length - 1]), b = this.toXY(P[P.length - 2]);
+        if (Math.hypot(a.x - b.x, a.y - b.y) < 4) P.pop(); else break;
+      }
+      if (P.length < 2) { this.items.splice(this.items.indexOf(it), 1); this.pending = null; this.setTool('cross'); return; }
+      this.finish();
+    }
     onDbl(x, y) {
+      if (this.pending && this.pending.type === 'path') { this.finishPath(); return true; }
       const h = this.hitTest(x, y);
-      if (h && h.item.type === 'text') {
+      if (h && (h.item.type === 'text' || h.item.type === 'note')) {
         this.c.emit('textedit', h.item.text, (txt) => { if (txt) this.update(h.item, { text: txt }); });
         return true;
       }
@@ -220,7 +268,7 @@
         const it = this.items[k];
         if (it === this.pending) continue;
         const P = it.points.map((q) => this.toXY(q));
-        if (it.type !== 'hline' && it.type !== 'vline') {
+        if (it.type !== 'hline' && it.type !== 'vline' && it.type !== 'brush') {
           for (let j = 0; j < P.length; j++) if (Math.hypot(P[j].x - x, P[j].y - y) <= 7) return { item: it, handle: j };
         }
         if (this.hitBody(it, P, x, y)) return { item: it, handle: -1 };
@@ -265,7 +313,29 @@
           const w = ctx.measureText(it.text || '').width;
           return x >= P[0].x - 4 && x <= P[0].x + w + 4 && y >= P[0].y - 18 && y <= P[0].y + 6;
         }
+        case 'note': case 'pricelabel': {
+          const b = this.labelBox(it, P[0]);
+          return x >= b.x - T && x <= b.x + b.w + T && y >= b.y - T && y <= b.y + b.h + T;
+        }
+        case 'arrowup': case 'arrowdown': return Math.abs(x - P[0].x) <= 10 && Math.abs(y - P[0].y - (it.type === 'arrowup' ? 14 : -14)) <= 16;
+        case 'triangle': return P.length === 3 && (inPoly(x, y, P) || [0, 1, 2].some((k) => distSeg(x, y, P[k], P[(k + 1) % 3]) <= T));
+        case 'circle': { const r = Math.hypot(P[1].x - P[0].x, P[1].y - P[0].y); return Math.hypot(x - P[0].x, y - P[0].y) <= r + T; }
+        case 'pitchfork': {
+          if (P.length < 3) return distSeg(x, y, P[0], P[1]) <= T;
+          const f = forkLines(P);
+          return f.some(([a, b]) => distSeg(x, y, a, b) <= T);
+        }
+        case 'gannfan': return gannRays(P).some((b) => distSeg(x, y, P[0], b) <= T);
+        case 'fibfan': return fanRays(it, P, c).some((b) => distSeg(x, y, P[0], b) <= T);
+        case 'fibtime': case 'cycle': return this.vlines(it, P).some((vx) => Math.abs(x - vx) <= T);
+        case 'fibext': {
+          if (P.length < 3) return distSeg(x, y, P[0], P[1]) <= T;
+          const { x0, x1, ys } = this.extLevels(it, P);
+          return x >= x0 - T && x <= x1 + T && y >= Math.min(...ys) - T && y <= Math.max(...ys) + T;
+        }
+        case 'regtrend': { const r = this.regLines(it); return !!r && inPoly(x, y, [r.up[0], r.up[1], r.dn[1], r.dn[0]]); }
       }
+      if (POLY.has(it.type)) for (let k = 1; k < P.length; k++) if (distSeg(x, y, P[k - 1], P[k]) <= T) return true;
       return false;
     }
 
@@ -343,6 +413,101 @@
           line(P[0], P[1]); ctx.setLineDash([]);
           break;
         }
+        case 'pitchfork': {
+          if (P.length < 3) { line(P[0], P[1]); break; }
+          const f = forkLines(P);
+          ctx.fillStyle = K.hexA(it.color, 0.08);
+          ctx.beginPath(); ctx.moveTo(f[1][0].x, f[1][0].y); ctx.lineTo(f[1][1].x, f[1][1].y); ctx.lineTo(f[2][1].x, f[2][1].y); ctx.lineTo(f[2][0].x, f[2][0].y); ctx.closePath(); ctx.fill();
+          f.forEach(([a, b]) => line(a, b));
+          ctx.setLineDash([4, 4]); ctx.lineWidth = 1; line(P[1], P[2]); ctx.setLineDash([]);
+          break;
+        }
+        case 'gannfan': {
+          ctx.lineWidth = 1; ctx.font = `10px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+          gannRays(P).forEach((b, k) => { line(P[0], b); const [a, z] = GANN[k], q = { x: P[0].x + (P[1].x - P[0].x), y: P[0].y + ((P[1].y - P[0].y) * a) / z }; ctx.fillText(`${a}/${z}`, q.x + 3, q.y - 2); });
+          break;
+        }
+        case 'fibfan': {
+          ctx.lineWidth = 1; ctx.font = `10px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+          fanRays(it, P, c).forEach((b, k) => { ctx.strokeStyle = FIB_COL[k + 1]; line(P[0], b); ctx.fillStyle = FIB_COL[k + 1]; ctx.fillText(String(FIBFAN[k]), P[1].x + 3, c.yOf(c.panes[0], it.points[0].p + (it.points[1].p - it.points[0].p) * FIBFAN[k]) - 2); });
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = K.hexA('#8b93a5', 0.8); line(P[0], P[1]); ctx.setLineDash([]);
+          break;
+        }
+        case 'fibtime': case 'cycle': {
+          const xs = this.vlines(it, P);
+          ctx.lineWidth = 1; ctx.font = `10px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          xs.forEach((vx, k) => {
+            ctx.strokeStyle = it.type === 'fibtime' ? FIB_COL[k % FIB_COL.length] : it.color;
+            line({ x: vx, y: 0 }, { x: vx, y: c.panes[0].top + c.panes[0].h });
+            if (it.type === 'fibtime') { ctx.fillStyle = ctx.strokeStyle; ctx.fillText(String(FIBTIME[k]), vx + 3, 4); }
+          });
+          break;
+        }
+        case 'fibext': {
+          if (P.length < 3) { ctx.setLineDash([4, 4]); line(P[0], P[1]); ctx.setLineDash([]); break; }
+          const { x0, x1, ys, vals } = this.extLevels(it, P);
+          ctx.font = `11px ${FONT}`; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
+          FIBEXT.forEach((f, k) => {
+            const col = FIB_COL[k % FIB_COL.length];
+            ctx.strokeStyle = col; ctx.lineWidth = 1; line({ x: x0, y: ys[k] }, { x: x1, y: ys[k] });
+            ctx.fillStyle = col; ctx.fillText(`${f} (${K.fmt(vals[k], c.prec)})`, x0 + 4, ys[k] - 2);
+          });
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = K.hexA('#8b93a5', 0.8); ctx.lineWidth = 1;
+          line(P[0], P[1]); line(P[1], P[2]); ctx.setLineDash([]);
+          break;
+        }
+        case 'xabcd': case 'abcd': case 'elliott': case 'elliottabc': case 'hs': case 'path': case 'brush': {
+          if (it.type === 'xabcd' && P.length >= 3) {
+            ctx.fillStyle = K.hexA(it.color, 0.12);
+            ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y); ctx.lineTo(P[1].x, P[1].y); ctx.lineTo(P[2].x, P[2].y); ctx.closePath(); ctx.fill();
+            if (P.length >= 5) { ctx.beginPath(); ctx.moveTo(P[2].x, P[2].y); ctx.lineTo(P[3].x, P[3].y); ctx.lineTo(P[4].x, P[4].y); ctx.closePath(); ctx.fill(); }
+          }
+          ctx.lineJoin = 'round';
+          ctx.beginPath(); P.forEach((q, k) => (k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.stroke();
+          if (it.type === 'hs' && P.length >= 5) {
+            const a = P[2], b = P[4], x0 = P[0].x, x1 = P[P.length - 1].x, k = (b.y - a.y) / ((b.x - a.x) || 1e-6);
+            ctx.setLineDash([5, 4]); ctx.lineWidth = 1;
+            line({ x: x0, y: a.y + k * (x0 - a.x) }, { x: x1, y: a.y + k * (x1 - a.x) }); ctx.setLineDash([]);
+          }
+          this.patternLabels(ctx, it, P);
+          break;
+        }
+        case 'triangle': {
+          ctx.beginPath(); P.forEach((q, k) => (k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath();
+          ctx.fillStyle = K.hexA(it.color, 0.14); ctx.fill(); ctx.stroke();
+          break;
+        }
+        case 'circle': {
+          ctx.beginPath(); ctx.arc(P[0].x, P[0].y, Math.hypot(P[1].x - P[0].x, P[1].y - P[0].y), 0, Math.PI * 2);
+          ctx.fillStyle = K.hexA(it.color, 0.12); ctx.fill(); ctx.stroke();
+          break;
+        }
+        case 'regtrend': {
+          const r = this.regLines(it);
+          if (!r) break;
+          ctx.fillStyle = K.hexA(it.color, 0.08);
+          ctx.beginPath(); ctx.moveTo(r.up[0].x, r.up[0].y); ctx.lineTo(r.up[1].x, r.up[1].y); ctx.lineTo(r.dn[1].x, r.dn[1].y); ctx.lineTo(r.dn[0].x, r.dn[0].y); ctx.closePath(); ctx.fill();
+          ctx.lineWidth = 1; line(r.up[0], r.up[1]); line(r.dn[0], r.dn[1]);
+          ctx.lineWidth = it.width || 2; ctx.setLineDash([6, 4]); line(r.mid[0], r.mid[1]); ctx.setLineDash([]);
+          break;
+        }
+        case 'note': case 'pricelabel': {
+          const b = this.labelBox(it, P[0]);
+          ctx.fillStyle = it.color;
+          roundRect(ctx, b.x, b.y, b.w, b.h, 4); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y); ctx.lineTo(b.x + 6, b.y + b.h); ctx.lineTo(b.x + 16, b.y + b.h); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText(b.text, b.x + 8, b.y + b.h / 2 + 0.5);
+          break;
+        }
+        case 'arrowup': case 'arrowdown': {
+          const up = it.type === 'arrowup', d = up ? 1 : -1, x = P[0].x, y = P[0].y + d * 4;
+          ctx.beginPath();
+          ctx.moveTo(x, y); ctx.lineTo(x + 9, y + d * 11); ctx.lineTo(x + 4, y + d * 11); ctx.lineTo(x + 4, y + d * 24);
+          ctx.lineTo(x - 4, y + d * 24); ctx.lineTo(x - 4, y + d * 11); ctx.lineTo(x - 9, y + d * 11); ctx.closePath();
+          ctx.fill();
+          break;
+        }
         case 'text': {
           ctx.font = `600 14px ${FONT}`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
           ctx.fillText(it.text || '', P[0].x, P[0].y);
@@ -355,7 +520,7 @@
         }
       }
       if ((sel || hov) && it.type !== 'text') {
-        const pts = it.type === 'hline' ? [{ x: c.plotW / 2, y: P[0].y }] : it.type === 'vline' ? [{ x: P[0].x, y: c.panes[0].top + c.panes[0].h / 2 }] : P;
+        const pts = it.type === 'hline' ? [{ x: c.plotW / 2, y: P[0].y }] : it.type === 'vline' ? [{ x: P[0].x, y: c.panes[0].top + c.panes[0].h / 2 }] : it.type === 'brush' ? [P[0], P[P.length - 1]] : P;
         for (const q of pts) {
           ctx.beginPath(); ctx.arc(q.x, q.y, 4.5, 0, Math.PI * 2);
           ctx.fillStyle = sel ? th.bg : th.bg; ctx.fill();
@@ -363,6 +528,80 @@
         }
       }
       ctx.restore();
+    }
+    // not / fiyat etiketi kutusu (noktanın sağ üstünde)
+    labelBox(it, a) {
+      const ctx = this.c.ctx;
+      ctx.font = `600 12px ${FONT}`;
+      const text = it.type === 'pricelabel' ? K.fmt(it.points[0].p, this.c.prec) : it.text || '';
+      const w = ctx.measureText(text).width + 16;
+      return { x: a.x + 8, y: a.y - 34, w, h: 24, text };
+    }
+    // Fibonacci zaman bölgeleri ve döngü çizgilerinin x konumları
+    vlines(it, P) {
+      const dx = P[1].x - P[0].x, out = [];
+      if (Math.abs(dx) < 2) return [P[0].x];
+      if (it.type === 'fibtime') FIBTIME.forEach((f) => out.push(P[0].x + dx * f));
+      else for (let k = 0; k < 60; k++) { const vx = P[0].x + dx * k; if (vx < -10 || vx > this.c.plotW + 10) { if (k > 1) break; continue; } out.push(vx); }
+      return out;
+    }
+    // Trend tabanlı Fibonacci uzatma: C noktasından (B − A) farkının katları
+    extLevels(it, P) {
+      const [a, b, cc] = it.points, d = b.p - a.p, c = this.c;
+      const vals = FIBEXT.map((f) => cc.p + d * f), ys = vals.map((v) => c.yOf(c.panes[0], v));
+      const x0 = Math.min(P[1].x, P[2].x), x1 = Math.max(P[2].x + Math.abs(P[2].x - P[1].x), P[2].x + 60);
+      return { x0, x1, ys, vals };
+    }
+    // Regresyon trendi: iki zaman noktası arasındaki kapanışlara doğrusal regresyon ± 2 standart sapma
+    regLines(it) {
+      const c = this.c, b = c.bars, p = c.panes[0];
+      let i0 = Math.round(c.timeToIdx(it.points[0].t)), i1 = Math.round(c.timeToIdx(it.points[1].t));
+      if (i0 > i1) [i0, i1] = [i1, i0];
+      i0 = K.clamp(i0, 0, b.length - 1); i1 = K.clamp(i1, 0, b.length - 1);
+      const n = i1 - i0 + 1;
+      if (n < 2) return null;
+      let sx = 0, sy = 0, sxy = 0, sxx = 0;
+      for (let k = 0; k < n; k++) { const y = b[i0 + k].c; sx += k; sy += y; sxy += k * y; sxx += k * k; }
+      const m = (n * sxy - sx * sy) / (n * sxx - sx * sx), q = (sy - m * sx) / n;
+      let dv = 0;
+      for (let k = 0; k < n; k++) { const e = b[i0 + k].c - (q + m * k); dv += e * e; }
+      const sd = Math.sqrt(dv / n) * 2, v0 = q, v1 = q + m * (n - 1);
+      const X0 = c.xOf(i0), X1 = c.xOf(i1), Y = (v) => c.yOf(p, v);
+      // tutamaçlar regresyon çizgisinin uçlarında dursun
+      it.points[0].p = v0; it.points[0].t = b[i0].t; it.points[1].p = v1; it.points[1].t = b[i1].t;
+      return { mid: [{ x: X0, y: Y(v0) }, { x: X1, y: Y(v1) }], up: [{ x: X0, y: Y(v0 + sd) }, { x: X1, y: Y(v1 + sd) }], dn: [{ x: X0, y: Y(v0 - sd) }, { x: X1, y: Y(v1 - sd) }] };
+    }
+    // Desen etiketleri (X A B C D, Elliott 1-5, omuz-baş-omuz) ve harmonik oranlar
+    patternLabels(ctx, it, P) {
+      const names = it.type === 'hs' ? ['', K.t('Sol omuz'), '', K.t('Baş'), '', K.t('Sağ omuz'), ''] : LABELS[it.type];
+      ctx.font = `600 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const tag = (q, txt, above) => {
+        if (!txt) return;
+        const w = ctx.measureText(txt).width + 10, y = q.y + (above ? -14 : 14);
+        ctx.fillStyle = it.color; roundRect(ctx, q.x - w / 2, y - 9, w, 18, 3); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText(txt, q.x, y + 0.5);
+      };
+      if (names) P.forEach((q, k) => {
+        const prev = P[k - 1], next = P[k + 1];
+        const above = (prev ? q.y <= prev.y : true) && (next ? q.y <= next.y : true) ? true : (prev ? q.y < prev.y : next ? q.y < next.y : true);
+        tag(q, names[k], above);
+      });
+      const pts = it.points, ratio = (a, b, c2, d) => { const r = Math.abs(pts[c2].p - pts[d].p) / (Math.abs(pts[a].p - pts[b].p) || 1e-12); return r.toFixed(3); };
+      const mid = (a, b, txt) => {
+        ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.strokeStyle = K.hexA(it.color, 0.7);
+        ctx.beginPath(); ctx.moveTo(P[a].x, P[a].y); ctx.lineTo(P[b].x, P[b].y); ctx.stroke(); ctx.setLineDash([]);
+        const w = ctx.measureText(txt).width + 8, x = (P[a].x + P[b].x) / 2, y = (P[a].y + P[b].y) / 2;
+        ctx.fillStyle = K.hexA('#14161c', 0.75); roundRect(ctx, x - w / 2, y - 8, w, 16, 3); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText(txt, x, y + 0.5);
+      };
+      if (it.type === 'xabcd') {
+        if (P.length >= 3) mid(0, 2, ratio(0, 1, 1, 2));
+        if (P.length >= 4) mid(1, 3, ratio(1, 2, 2, 3));
+        if (P.length >= 5) { mid(2, 4, ratio(2, 3, 3, 4)); mid(0, 4, ratio(0, 1, 1, 4)); }
+      } else if (it.type === 'abcd') {
+        if (P.length >= 3) mid(0, 2, ratio(0, 1, 1, 2));
+        if (P.length >= 4) mid(1, 3, ratio(1, 2, 2, 3));
+      }
     }
     drawPosition(ctx, it, P) {
       const c = this.c, x0 = Math.min(P[0].x, P[1].x), x1 = Math.max(P[0].x, P[1].x), w = x1 - x0;
@@ -417,7 +656,7 @@
       if (this.hidden) return out;
       for (const it of this.items) {
         if (it.type === 'hline' || it.type === 'hray') out.push({ v: it.points[0].p, bg: it.color });
-        else if (it === this.sel && it.type !== 'vline' && it.type !== 'text') it.points.forEach((q) => out.push({ v: q.p, bg: it.color }));
+        else if (it === this.sel && !['vline', 'text', 'note', 'fibtime', 'cycle', 'brush'].includes(it.type)) it.points.forEach((q) => out.push({ v: q.p, bg: it.color }));
       }
       return out;
     }
@@ -429,6 +668,19 @@
     const yA = Math.abs(dx) < 1e-6 ? P[0].y : P[0].y + ((P[1].y - P[0].y) * (P[2].x - P[0].x)) / dx;
     const dy = P[2].y - yA;
     return [{ x: P[0].x, y: P[0].y + dy }, { x: P[1].x, y: P[1].y + dy }];
+  }
+  // Andrews çatalı: orta çizgi P0'dan P1-P2 ortasına; kollar P1 ve P2'den paralel
+  function forkLines(P) {
+    const m = { x: (P[1].x + P[2].x) / 2, y: (P[1].y + P[2].y) / 2 }, dx = m.x - P[0].x, dy = m.y - P[0].y;
+    const far = (a) => extend(a, { x: a.x + dx, y: a.y + dy });
+    return [[P[0], far(P[0])], [P[1], far(P[1])], [P[2], far(P[2])]];
+  }
+  function gannRays(P) {
+    const dx = P[1].x - P[0].x, dy = P[1].y - P[0].y;
+    return GANN.map(([a, z]) => extend(P[0], { x: P[0].x + dx, y: P[0].y + (dy * a) / z }));
+  }
+  function fanRays(it, P, c) {
+    return FIBFAN.map((f) => extend(P[0], { x: P[1].x, y: c.yOf(c.panes[0], it.points[0].p + (it.points[1].p - it.points[0].p) * f) }));
   }
   function inPoly(x, y, poly) {
     let inside = false;

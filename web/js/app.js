@@ -48,7 +48,38 @@
     { tg: 'hidden', t: K.t('Çizimleri gizle'), i: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' },
     { act: 'clear', t: K.t('Tüm çizimleri kaldır'), i: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' },
   ];
+  // Sol araç çubuğu grupları: her grup son seçilen aracı gösterir, köşe üçgeni tüm araçları açar
+  const NEW_TOOLS = {
+    path: [K.t('Çoklu çizgi (çift tıklayınca biter)'), '<path d="M3 18l5-9 5 5 4-8 4 4"/><circle cx="3" cy="18" r="1.5"/><circle cx="21" cy="10" r="1.5"/>'],
+    cycle: [K.t('Döngü çizgileri'), '<path d="M5 4v16M12 4v16M19 4v16"/><path d="M5 12h14" stroke-dasharray="2 2"/>'],
+    pitchfork: [K.t('Andrews çatalı'), '<path d="M3 12l8-1M11 5l10-2M11 11l10-1M11 18l10 1M11 5v13"/>'],
+    regtrend: [K.t('Regresyon trendi'), '<path d="M3 17L21 7"/><path d="M3 13L21 3M3 21L21 11" stroke-dasharray="3 2"/>'],
+    fibext: [K.t('Fibonacci uzatma (3 nokta)'), '<path d="M3 20l5-10 5 6"/><path d="M13 4h8M13 8h8M13 12h8"/>'],
+    fibtime: [K.t('Fibonacci zaman bölgeleri'), '<path d="M4 4v16M7 4v16M10 4v16M15 4v16M22 4v16"/>'],
+    fibfan: [K.t('Fibonacci yelpazesi'), '<path d="M3 20L21 4M3 20l18-7M3 20l18-3M3 20h18"/>'],
+    gannfan: [K.t('Gann yelpazesi'), '<path d="M3 21L21 3M3 21l18-9M3 21l9-18M3 21h18M3 21V3"/>'],
+    xabcd: [K.t('XABCD harmonik desen'), '<path d="M3 17l4-11 5 7 4-9 5 13"/>'],
+    abcd: [K.t('ABCD deseni'), '<path d="M4 17l5-10 5 7 6-10"/>'],
+    hs: [K.t('Omuz-baş-omuz'), '<path d="M2 18l4-7 3 4 3-11 3 11 3-4 4 7"/><path d="M5 15h14" stroke-dasharray="2 2"/>'],
+    elliott: [K.t('Elliott itki dalgası (1-5)'), '<path d="M2 19l4-7 3 3 5-11 3 5 5-6"/>'],
+    elliottabc: [K.t('Elliott düzeltme dalgası (ABC)'), '<path d="M3 6l6 10 5-6 7 10"/>'],
+    circle: [K.t('Daire'), '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'],
+    triangle: [K.t('Üçgen'), '<path d="M12 4l9 16H3z"/>'],
+    brush: [K.t('Fırça (serbest çizim)'), '<path d="M4 19c3 0 4-2 4-4 0-1.5 1-3 3-3"/><path d="M11 12l8-8 2 2-8 8z"/>'],
+    note: [K.t('Not'), '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l3-4M7 9h10M7 12h6"/>'],
+    pricelabel: [K.t('Fiyat etiketi'), '<path d="M3 8h13l5 4-5 4H3z"/><path d="M7 12h5"/>'],
+    arrowup: [K.t('Yukarı ok'), '<path d="M12 4l7 8h-4v8H9v-8H5z"/>'],
+    arrowdown: [K.t('Aşağı ok'), '<path d="M12 20l7-8h-4V4H9v8H5z"/>'],
+  };
+  const toolDef = (id) => { const o = TOOLS.find((x) => x && x.id === id); return o ? { id, t: o.t, i: o.i } : { id, t: NEW_TOOLS[id][0], i: NEW_TOOLS[id][1] }; };
+  const TOOL_GROUPS = [
+    ['cursor', ['cross']], ['lines', ['trend', 'ray', 'ext', 'hline', 'hray', 'vline', 'arrow', 'path', 'cycle']],
+    ['channels', ['channel', 'pitchfork', 'regtrend']], ['fib', ['fib', 'fibext', 'fibtime', 'fibfan', 'gannfan']],
+    ['patterns', ['xabcd', 'abcd', 'hs', 'elliott', 'elliottabc']], ['shapes', ['rect', 'ellipse', 'circle', 'triangle', 'brush']],
+    ['text', ['text', 'note', 'pricelabel', 'arrowup', 'arrowdown']], ['measure', ['long', 'short', 'dprange', 'measure']],
+  ].map(([g, ids]) => ({ g, tools: ids.map(toolDef) }));
   const DRAW_NAMES = { trend: K.t('Trend çizgisi'), ray: K.t('Işın'), ext: K.t('Uzatılmış çizgi'), arrow: K.t('Ok'), hline: K.t('Yatay çizgi'), hray: K.t('Yatay ışın'), vline: K.t('Dikey çizgi'), channel: K.t('Paralel kanal'), rect: K.t('Dikdörtgen'), ellipse: K.t('Elips'), fib: 'Fibonacci', text: K.t('Metin'), long: K.t('Uzun pozisyon'), short: K.t('Kısa pozisyon'), dprange: K.t('Tarih/fiyat aralığı') };
+  Object.keys(NEW_TOOLS).forEach((k) => { DRAW_NAMES[k] = NEW_TOOLS[k][0].replace(/ \(.*\)$/, ''); });
   const SWATCHES = ['#f5a524', '#4f8cff', '#26a69a', '#ef5350', '#c86bfa', '#22c1c3', '#d6dae3', '#8b93a5'];
   const RANGES = [
     [K.t('1G'), K.t('1 gün (5dk)'), '5m', K.DAY], [K.t('5G'), K.t('5 gün (15dk)'), '15m', 5 * K.DAY], [K.t('1A'), K.t('1 ay (1s)'), '1h', 30 * K.DAY],
@@ -114,6 +145,7 @@
   state.layout = LAYOUTS[saved.layout] ? saved.layout : '1';
   state.sync = Object.assign({ symbol: false, tf: false, cross: true }, saved.sync || {});
   state.slots = Array.isArray(saved.slots) ? saved.slots : [];
+  state.toolPick = saved.toolPick && typeof saved.toolPick === 'object' ? saved.toolPick : {};
   const slots = [], chartHandlers = [];
   let active = null, chart = null;
   const indCfg = (c) => c.indicators.map((i) => ({ id: i.id, params: i.params, visible: i.visible, uid: i.uid }));
@@ -1057,7 +1089,7 @@
       bar.appendChild(sw);
     });
     bar.appendChild(K.h('span', { class: 'db-sep' }));
-    if (it.type === 'text') {
+    if (it.type === 'text' || it.type === 'note') {
       const b = K.h('button', { class: 'db-btn', title: K.t('Metni düzenle') }, svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>'));
       b.onclick = () => chart.emit('textedit', it.text, (txt) => { if (txt) chart.drawings.update(it, { text: txt }); });
       bar.appendChild(b);
@@ -1215,13 +1247,52 @@
     $('#typeBtn').innerHTML = svg(cur[2]);
     $('#typeBtn').title = K.t('Grafik tipi: ') + cur[1];
   }
+  function pickTool(G, id) {
+    state.toolPick[G.g] = id;
+    saveState();
+    chart.drawings.setTool(id);
+  }
+  let toolFly = null;
+  function closeToolFly() { if (toolFly) { toolFly.remove(); toolFly = null; document.removeEventListener('pointerdown', flyOutside, true); } }
+  function flyOutside(e) { if (toolFly && !e.target.closest('.tool-fly') && !e.target.closest('#lefttools .has-more')) closeToolFly(); }
+  function openToolFly(G, btn) {
+    const same = toolFly && toolFly.dataset.g === G.g;
+    closeToolFly();
+    if (same) return;
+    toolFly = K.h('div', { class: 'tool-fly' });
+    toolFly.dataset.g = G.g;
+    G.tools.forEach((t) => {
+      const it = K.h('button', { class: 'dd-item' + (t.id === chart.drawings.tool ? ' active' : '') }, svg(t.i) + `<span>${K.esc(t.t)}</span>`);
+      it.onclick = () => { closeToolFly(); pickTool(G, t.id); };
+      toolFly.appendChild(it);
+    });
+    document.body.appendChild(toolFly);
+    const r = btn.getBoundingClientRect();
+    toolFly.style.left = Math.min(r.right + 6, innerWidth - toolFly.offsetWidth - 6) + 'px';
+    toolFly.style.top = Math.max(6, Math.min(r.top, innerHeight - toolFly.offsetHeight - 8)) + 'px';
+    document.addEventListener('pointerdown', flyOutside, true);
+  }
   function buildTools() {
     const el = $('#lefttools');
     el.innerHTML = '';
+    TOOL_GROUPS.forEach((G, gi) => {
+      const b = K.h('button', { class: 'tool-btn' + (G.tools.length > 1 ? ' has-more' : '') });
+      b.dataset.group = G.g;
+      b.onclick = (e) => {
+        const act = G.tools.some((t) => t.id === chart.drawings.tool && t.id !== 'cross');
+        if (G.tools.length > 1 && (act || e.target.closest('.more'))) { openToolFly(G, b); return; }
+        closeToolFly();
+        const cur = G.tools.find((t) => t.id === state.toolPick[G.g]) || G.tools[0];
+        pickTool(G, cur.id);
+      };
+      if (G.tools.length > 1) b.oncontextmenu = (e) => { e.preventDefault(); openToolFly(G, b); };
+      el.appendChild(b);
+      if (gi === 0) el.appendChild(K.h('div', { class: 'tool-sep' }));
+    });
+    el.appendChild(K.h('div', { class: 'tool-sep' }));
     TOOLS.forEach((t) => {
-      if (!t) { el.appendChild(K.h('div', { class: 'tool-sep' })); return; }
+      if (!t || t.id) return;
       const b = K.h('button', { class: 'tool-btn', title: t.t }, svg(t.i));
-      if (t.id) { b.dataset.tool = t.id; b.onclick = () => chart.drawings.setTool(chart.drawings.tool === t.id && t.id !== 'cross' ? 'cross' : t.id); }
       if (t.tg) {
         b.dataset.tg = t.tg;
         b.onclick = () => {
@@ -1240,6 +1311,17 @@
     updateTools();
   }
   function updateTools() {
+    $$('#lefttools [data-group]').forEach((b) => {
+      const G = TOOL_GROUPS.find((x) => x.g === b.dataset.group);
+      const act = G.tools.find((t) => t.id === chart.drawings.tool);
+      const cur = act || G.tools.find((t) => t.id === state.toolPick[G.g]) || G.tools[0];
+      b.classList.toggle('active', !!act);
+      if (b.dataset.cur !== cur.id) {
+        b.dataset.cur = cur.id;
+        b.title = cur.t + (G.tools.length > 1 ? ' — ' + K.t('diğer araçlar için köşedeki üçgene tıklayın') : '');
+        b.innerHTML = svg(cur.i) + (G.tools.length > 1 ? '<span class="more"></span>' : '');
+      }
+    });
     const fab = $('#drawFab');
     if (fab) fab.classList.toggle('active', $('#app').classList.contains('tools-open') || chart.drawings.tool !== 'cross');
     $$('#lefttools [data-tool]').forEach((b) => b.classList.toggle('active', b.dataset.tool === chart.drawings.tool));

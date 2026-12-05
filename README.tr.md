@@ -34,7 +34,7 @@
   - Trend: Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolik SAR, Pivot, Zarf, Doğrusal Regresyon Kanalı, ZigZag, Chandelier Çıkışı, Williams Fraktalları.
   - Osilatörler: RSI, Stokastik, Stoch RSI, MACD, CCI, Williams %R, ROC, AO, Aroon, ADX/DMI, TRIX, DPO, KST, Ultimate, Vortex, Choppiness, Mass Index, Coppock, CMO, Momentum, Elder Ray, Fisher, RVI, PPO, TSI, Bollinger %B, Güç Dengesi.
   - Hacim ve oynaklık: Hacim, Hacim Profili, OBV, MFI, CMF, ATR, A/D, Chaikin Osilatörü, EOM, Kuvvet Endeksi, PVT, Hacim Osilatörü, Bollinger Bant Genişliği, Tarihsel Oynaklık, Standart Sapma.
-- **Çizim araçları:** trend, ışın, yatay ve dikey çizgi, paralel kanal, Fibonacci, dikdörtgen, elips, metin, risk/ödül gösteren uzun/kısa pozisyon, tarih/fiyat aralığı ve ölçüm. Mıknatıs, kilit, gizleme ve geri alma da var.
+- **40 çizim aracı**, gruplu menülerde: trend, ışın, uzatılmış çizgi, yatay ve dikey çizgi, ok, çoklu çizgi, döngü çizgileri, paralel kanal, Andrews çatalı, regresyon trendi, Fibonacci düzeltme, uzatma, zaman bölgeleri ve yelpaze, Gann yelpazesi, XABCD ve ABCD harmonik desenleri, omuz-baş-omuz, Elliott itki ve düzeltme dalgaları, dikdörtgen, elips, daire, üçgen, fırça, metin, not, fiyat etiketi, ok işaretleri, risk/ödül gösteren uzun/kısa pozisyon, tarih/fiyat aralığı ve ölçüm. Mıknatıs, kilit, gizleme ve geri alma da var.
 - **Fiyat ve gösterge alarmları**, sesli ve masaüstü bildirimli; ör. "RSI 70'i yukarı keserse" ya da "fiyat EMA 50'yi keserse".
 - **Bar tekrarı.** Herhangi bir bardan başlayıp geçmişi bar bar, 0,5×–10× hızla oynatın.
 - **Sanal işlem.** 100.000 $'lık sanal hesapla piyasa, limit ve stop emirleri verin, kaldıraç kullanın; pozisyonlar ve kâr/zarar çizgileri grafikte görünür. Gerçek para kullanılmaz.

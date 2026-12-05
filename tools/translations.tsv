@@ -715,3 +715,27 @@ Tarihsel Oynaklık	Historical Volatility	Historische Volatilität	Volatilidad hi
 Logaritmik getirilerin yıllıklandırılmış standart sapması (%)	Annualized standard deviation of log returns (%)	Annualisierte Standardabweichung der Log-Renditen (%)	Desviación estándar anualizada de los rendimientos logarítmicos (%)	Годовое стандартное отклонение лог-доходностей (%)	对数收益率的年化标准差 (%)
 Standart Sapma	Standard Deviation	Standardabweichung	Desviación estándar	Стандартное отклонение	标准差
 Kapanışın N bar standart sapması	Standard deviation of the close over N bars	Standardabweichung des Schlusskurses über N Balken	Desviación estándar del cierre en N barras	Стандартное отклонение закрытия за N баров	N 根K线收盘价的标准差
+Çoklu çizgi (çift tıklayınca biter)	Polyline (double-click to finish)	Polylinie (Doppelklick beendet)	Polilínea (doble clic para terminar)	Ломаная (двойной щелчок — завершить)	折线（双击结束）
+Döngü çizgileri	Cyclic lines	Zyklische Linien	Líneas cíclicas	Циклические линии	周期线
+Andrews çatalı	Andrews' Pitchfork	Andrews' Pitchfork	Tridente de Andrews	Вилы Эндрюса	安德鲁音叉线
+Regresyon trendi	Regression trend	Regressionstrend	Tendencia de regresión	Тренд регрессии	回归趋势
+Fibonacci uzatma (3 nokta)	Fibonacci extension (3 points)	Fibonacci-Extension (3 Punkte)	Extensión de Fibonacci (3 puntos)	Расширение Фибоначчи (3 точки)	斐波那契扩展（3 点）
+Fibonacci zaman bölgeleri	Fibonacci time zones	Fibonacci-Zeitzonen	Zonas temporales de Fibonacci	Временные зоны Фибоначчи	斐波那契时间周期
+Fibonacci yelpazesi	Fibonacci fan	Fibonacci-Fächer	Abanico de Fibonacci	Веер Фибоначчи	斐波那契扇形
+Gann yelpazesi	Gann fan	Gann-Fächer	Abanico de Gann	Веер Ганна	江恩扇形
+XABCD harmonik desen	XABCD harmonic pattern	XABCD-harmonisches Muster	Patrón armónico XABCD	Гармонический паттерн XABCD	XABCD 谐波形态
+ABCD deseni	ABCD pattern	ABCD-Muster	Patrón ABCD	Паттерн ABCD	ABCD 形态
+Omuz-baş-omuz	Head and shoulders	Kopf-Schulter-Formation	Hombro-cabeza-hombro	Голова и плечи	头肩形态
+Elliott itki dalgası (1-5)	Elliott impulse wave (1-5)	Elliott-Impulswelle (1-5)	Onda impulsiva de Elliott (1-5)	Импульсная волна Эллиотта (1-5)	艾略特推动浪 (1-5)
+Elliott düzeltme dalgası (ABC)	Elliott correction wave (ABC)	Elliott-Korrekturwelle (ABC)	Onda correctiva de Elliott (ABC)	Коррекционная волна Эллиотта (ABC)	艾略特调整浪 (ABC)
+Daire	Circle	Kreis	Círculo	Круг	圆形
+Üçgen	Triangle	Dreieck	Triángulo	Треугольник	三角形
+Fırça (serbest çizim)	Brush (freehand)	Pinsel (freihand)	Pincel (mano alzada)	Кисть (от руки)	画笔（自由绘制）
+Not	Note	Notiz	Nota	Заметка	注释
+Fiyat etiketi	Price label	Preisetikett	Etiqueta de precio	Ценовая метка	价格标签
+Yukarı ok	Arrow up	Pfeil nach oben	Flecha arriba	Стрелка вверх	向上箭头
+Aşağı ok	Arrow down	Pfeil nach unten	Flecha abajo	Стрелка вниз	向下箭头
+diğer araçlar için köşedeki üçgene tıklayın	click the corner triangle for more tools	für weitere Werkzeuge auf das Eckdreieck klicken	haz clic en el triángulo de la esquina para más herramientas	нажмите на треугольник в углу, чтобы открыть другие инструменты	点击角落的三角形查看更多工具
+Sol omuz	Left shoulder	Linke Schulter	Hombro izquierdo	Левое плечо	左肩
+Baş	Head	Kopf	Cabeza	Голова	头部
+Sağ omuz	Right shoulder	Rechte Schulter	Hombro derecho	Правое плечо	右肩
